@@ -712,7 +712,7 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     expect((await falado(page)).join(' | ')).toContain('Xavier wins!')
   })
 
-  test('«Quem joga?»: adicionar jogador até 4 e o campo desaparece com quatro', async ({ page }) => {
+  test('«Quem joga?»: adicionar jogador até 4 guardados e extras até 10', async ({ page }) => {
     await duasCriancas(page)
     await page.locator('#entrada a[href="#letras"]').click()
     await page.locator('#modoCompanhia').click()
@@ -744,12 +744,13 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     expect(s3.players).toHaveLength(3)
     expect(s3.players[2].name).toBe('Rita')
 
-    // o quarto jogador faz desaparecer o campo (limite de 4)
+    // o quarto jogador fica guardado (4 de sistema): o campo continua aberto para extras
     await page.locator('#quemNome').fill('João')
     await page.locator('#quemAdd').click()
     await expect(jogadores).toHaveCount(4)
-    await expect(page.locator('#quemNovo')).toBeHidden()
-    await expect(add).toBeHidden()
+    await expect(page.locator('#quemNovo')).toBeVisible()
+    await expect(add).toBeVisible()
+    await expect(page.locator('#quemConta')).toHaveText('4 de 10 jogadores')
     await expect(page.locator('#quemComecar')).toBeEnabled()
 
     // e o jogo começa com as 4 selecionadas
@@ -971,7 +972,7 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
       await page.locator('#modoCompanhia').click()
       await expect(page.locator('#companhia')).toBeVisible()
       await expect(page.locator('#quemLista .quemJogador')).toHaveCount(4)
-      await expect(page.locator('#quemAdd')).toBeHidden()
+      await expect(page.locator('#quemAdd')).toBeVisible()
       await page.locator('#quemComecar').click()
       await expect(page.locator('#jogo')).toBeVisible()
       await expect(page.locator('#jogoTitulo')).toHaveText(g.pt)

@@ -237,7 +237,7 @@ test.describe('Acessibilidade (axe)', () => {
     await auditar(page, 'falta-erro', p)
   })
 
-  test('quatro jogadores: «Quem joga?» a 4 (campo fechado) e ronda de companhia sem violações', async ({
+  test('quatro jogadores: «Quem joga?» a 4 (campo aberto para extras) e ronda de companhia sem violações', async ({
     page,
   }, testInfo) => {
     const p = testInfo.project.name
@@ -250,13 +250,14 @@ test.describe('Acessibilidade (axe)', () => {
       faixa: ['7+', '5-6', '3-4', '5-6'],
     })
 
-    // «Quem joga?» com os quatro jogadores selecionados e o campo de novo jogador fechado
+    // «Quem joga?» com os quatro jogadores guardados selecionados; o campo fica aberto para extras (JGP-52)
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
     await page.locator('#modoCompanhia').click()
     await expect(page.locator('#companhia')).toBeVisible()
     await expect(page.locator('#quemLista .quemJogador')).toHaveCount(4)
-    await expect(page.locator('#quemNovo')).toBeHidden()
+    await expect(page.locator('#quemNovo')).toBeVisible()
+    await expect(page.locator('#quemConta')).toHaveText('4 de 10 jogadores')
     await auditar(page, 'companhia-4', p)
 
     // ronda de companhia com 4 jogadores no placar

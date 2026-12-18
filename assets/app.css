@@ -146,6 +146,14 @@ a.jogador{text-decoration:none}
 .quemJogador .av .des{width:44px;height:44px;vertical-align:0}
 .quemJogador .quemMar{font-family:var(--display);font-weight:800;font-size:22px;width:1.2em;text-align:center;color:var(--tecla)}
 .quemJogador.sel{box-shadow:0 8px 0 var(--sombra),inset 0 0 0 4px var(--estrela)}
+/* Jogadores (JGP-52): nome + selo discreto «guardado» (de sistema) ou «extra» (só na sessão) */
+.quemTxt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;text-align:left}
+.marcaJog{font-family:var(--letras);font-weight:700;font-size:11px;line-height:1;letter-spacing:.03em;
+  padding:3px 8px;border-radius:999px;white-space:nowrap;text-transform:uppercase;
+  background:rgba(19,32,58,.08);color:var(--tecla)}
+.marcaJog.extra{background:transparent;border:1px dashed rgba(19,32,58,.45);color:var(--tinta)}
+.contaJog{font-family:var(--letras);font-weight:700;font-size:14px;line-height:1.25;margin:0;text-align:center;color:var(--luz-fraca);font-variant-numeric:tabular-nums}
+.limiteJog{max-width:36ch;color:var(--estrela)}
 .nivelbtn[disabled]{opacity:.55;cursor:default}
 .placar.placarJogo{flex-wrap:wrap;row-gap:6px;margin:0;justify-content:center;width:100%}
 .jogador:active,.carta:active,.grande:active{transform:translateY(4px);box-shadow:0 3px 0 var(--sombra)}

@@ -361,7 +361,7 @@ const ui={
   repetirAria:'Ouvir outra vez a pergunta',repetir:'Ouvir outra vez',
   outra:'Jogar outra vez',outroJogo:'Escolher outro jogo',trocar:'Trocar de jogador',demoFechar:'Voltar ao jogo',
   nivelH:'Nível de dificuldade',fechar:'Fechar',
-  jogadoresH:'Jogadores',jogadoresP:'Até 4 jogadores. Toca no animal para o trocar.',addJog:'Adicionar jogador',
+  jogadoresH:'Jogadores de sistema',jogadoresP:'Até 4 jogadores guardados. Toca no animal para o trocar. Ao abrir um jogo podes escolher estes ou escrever outros até 10; quem não está guardado aqui só joga nessa sessão.',addJog:'Adicionar jogador',
   difH:'Dificuldade',
   difP:'Em automático, o nível sobe após 3 respostas certas à primeira e desce após 2 rondas com erro. Podes fixar um nível por jogo e por jogador.',
   letrasH:'Letras em jogo na Caça às Letras',
@@ -389,6 +389,10 @@ const ui={
   /* Escolher quem joga (ao abrir um jogo) */
   pickNome:'Nome do jogador',pickNomeAria:'Nome do novo jogador',
   soloAdd:'Adicionar e jogar',soloSub:'Escolhe um jogador ou cria um novo.',
+  /* Jogadores de sistema (guardados, até 4) + extras da sessão (até 10 no total) — JGP-52 */
+  marcaSistema:'guardado',marcaExtra:'extra',
+  elencoConta:(n,t)=>n+' de '+t+' jogadores',
+  elencoLimite:'Já estão 10 jogadores nesta sessão. Para escolher outro nome, volta ao início e entra noutra vez no jogo.',
   /* Resultado */
   dueloOutra:'Jogar outra vez',
   companhiaHist:(jogo,pares)=>'Último jogo com companhia: '+jogo+' — '+pares.join(', ')+'.',
@@ -797,7 +801,7 @@ const ui={
   repetirAria:'Hear it again, the question',repetir:'Hear it again',
   outra:'Play again',outroJogo:'Choose another game',trocar:'Change player',demoFechar:'Back to the game',
   nivelH:'Difficulty level',fechar:'Close',
-  jogadoresH:'Players',jogadoresP:'Up to 4 players. Tap the animal to change it.',addJog:'Add player',
+  jogadoresH:'System players',jogadoresP:'Up to 4 saved players. Tap the animal to change it. When you open a game you can pick these or type others up to 10; anyone not saved here only plays that session.',addJog:'Add player',
   difH:'Difficulty',
   difP:'In automatic mode, the level goes up after 3 answers right first time and down after 2 rounds with a mistake. You can fix a level for each game and each player.',
   letrasH:'Letters in play in Letter Hunt',
@@ -825,6 +829,10 @@ const ui={
   /* Choosing who plays (when a game is opened) */
   pickNome:'Player name',pickNomeAria:'New player name',
   soloAdd:'Add and play',soloSub:'Choose a player or create a new one.',
+  /* System players (saved, up to 4) + session extras (up to 10 in total) — JGP-52 */
+  marcaSistema:'saved',marcaExtra:'extra',
+  elencoConta:(n,t)=>n+' of '+t+' players',
+  elencoLimite:'There are already 10 players in this session. To choose another name, go back to the start and open the game again.',
   /* Result */
   dueloOutra:'Play again',
   companhiaHist:(jogo,pares)=>'Last game with company: '+jogo+' — '+pares.join(', ')+'.',
@@ -1514,9 +1522,20 @@ const GK=()=>LANG==='en'?'ge':'g';
 const LK=()=>LANG==='en'?'lettersEn':'letters';
 const gsDe=(p,k)=>p[GK()][k];
 const letras=()=>S[LK()];
-const nomeJ=i=>S.players[i].name||P.ui.jogador(i+1);
+/* Jogadores (JGP-52): S.players são os jogadores de sistema (até SYS_MAX=4, guardados no
+   aparelho e editáveis nas definições). Os «extras» vivem em EXTRAS durante a sessão de
+   jogo: jogam normalmente (vez, placar, progresso só em memória) mas não entram em S nem
+   são gravados — desaparecem ao voltar ao início ou ao recarregar a página. O elenco
+   (sistema + extras) tem no máximo ELENCO_MAX=10 jogadores. As contas online e o histórico
+   de companhia são só dos jogadores de sistema. */
+const SYS_MAX=4, ELENCO_MAX=10;
+let EXTRAS=[];
+const elenco=()=>S.players.concat(EXTRAS);
+const eExtra=i=>i>=S.players.length;
+const pjAt=i=>eExtra(i)?(EXTRAS[i-S.players.length]||S.players[S.players.length-1]):S.players[i];
+const nomeJ=i=>{const p=pjAt(i);return (p&&p.name)||P.ui.jogador(i+1)};
 /* sem nome, o rótulo «Jogador N» é masculino: «Vez do Jogador 1», «O Jogador 1 ganhou!» */
-const sexJ=i=>(S.players[i].name&&S.players[i].sexo==='f')?'f':'m';
+const sexJ=i=>{const p=pjAt(i);return (p&&p.name&&p.sexo==='f')?'f':'m'};
 
 /* Voz */
 const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
@@ -1817,35 +1836,53 @@ function openModo(k,silent){
   try{$('modoSozinho').focus({preventScroll:true})}catch(e){}
   if(!silent)say(P.ui.modoH);
 }
-/* Há lugar para um jogador novo? (menos de 4 guardados, ou um sem nome por baptizar) */
-const podeJogadorNovo=()=>S.players.length<4||S.players.some(p=>p.name==='');
-/* Cria um jogador a partir do nome escrito no ecrã de escolha. Se houver um jogador por
-   omissão sem nome («Jogador 1»), dá-lhe esse nome em vez de criar um duplicado.
-   Devolve o índice ou -1 se o nome estiver vazio / não houver lugar. */
+/* Há lugar para mais um jogador no elenco (sistema + extras, até 10)? */
+const podeJogadorNovo=()=>elenco().length<ELENCO_MAX;
+/* Selo discreto de cada jogador: «guardado» (de sistema) ou «extra» (só desta sessão). */
+function marcaJogador(i){
+  const m=el('span','marcaJog '+(eExtra(i)?'extra':'sistema'));
+  m.textContent=eExtra(i)?P.ui.marcaExtra:P.ui.marcaSistema;
+  return m;
+}
+/* Cria ou reencontra um jogador a partir do nome escrito no ecrã de escolha (JGP-52):
+   - nome já existente no elenco (sistema ou extra): devolve esse índice (sem duplicar);
+   - lugar livre entre os jogadores de sistema (por baptizar, ou menos de 4): fica guardado;
+   - os 4 de sistema já estão cheios mas o elenco tem lugar: entra como «extra» só desta
+     sessão (não grava nada no aparelho);
+   - elenco nos 10: devolve -1. */
 function novoJogadorNoPicker(nome){
   const bruto=String(nome||'').trim().slice(0,NOME_MAX);
   if(!bruto)return -1;
+  const lista=elenco();
+  const igual=lista.findIndex(p=>String(p.name||'').trim().toLowerCase()===bruto.toLowerCase());
+  if(igual>=0)return igual;
   let i=S.players.findIndex(p=>p.name==='');
-  if(i>=0)S.players[i].name=bruto;
-  else{
-    if(S.players.length>=4)return -1;
-    i=S.players.length;S.players.push(fixP({name:bruto},i));
+  if(i>=0){S.players[i].name=bruto;save();return i}
+  if(S.players.length<SYS_MAX){
+    i=S.players.length;S.players.push(fixP({name:bruto},i));save();return i;
   }
-  save();
+  if(lista.length>=ELENCO_MAX)return -1;
+  i=lista.length;EXTRAS.push(fixP({name:bruto},i));
   return i;
 }
-/* Escolha de quem joga sozinho: 1 dos jogadores guardados ou um novo (que começa já) */
+/* Escolha de quem joga sozinho: 1 dos jogadores do elenco (sistema + extras) ou um novo
+   (que começa já; se for extra só joga nesta sessão) */
 function renderEscolha(){
   const box=$('jogadores');box.innerHTML='';
-  S.players.forEach((p,i)=>{
+  const lista=elenco();
+  lista.forEach((p,i)=>{
     const b=el('button','jogador');b.type='button';b.dataset.jogador=String(i);
+    b.dataset.extra=eExtra(i)?'1':'0';
     const a=el('span','av');a.innerHTML=avHTML(p.av);a.setAttribute('aria-hidden','true');
     const n=el('span');n.textContent=nomeJ(i);
-    b.append(a,n);
+    b.append(a,n,marcaJogador(i));
     b.addEventListener('click',()=>{CUR=i;startGame(PEND||S.lastGame||'letras')});
     box.append(b)});
+  const pode=podeJogadorNovo();
+  $('escolhaConta').textContent=P.ui.elencoConta(lista.length,ELENCO_MAX);
+  $('escolhaLimite').hidden=pode;
   $('escolhaNome').value='';
-  $('escolhaNovo').hidden=!podeJogadorNovo();
+  $('escolhaNovo').hidden=!pode;
   escolhaForm();
 }
 function escolhaForm(){const inp=$('escolhaNome');$('escolhaAdd').disabled=!inp.value.trim()}
@@ -1856,11 +1893,11 @@ $('escolhaNovo').addEventListener('submit',e=>{
   if(i<0)return;
   CUR=i;startGame(PEND||S.lastGame||'letras');
 });
-/* Escolha de quem joga no modo companhia (2 a 4 jogadores) */
+/* Escolha de quem joga no modo companhia (2 a 4 jogadores, misturando sistema e extras) */
 function openQuem(aviso){
   quiet();
   const k=PEND||S.lastGame||'letras';
-  QUEM={jogo:k,sel:new Set(S.players.slice(0,4).map((_,i)=>i))};
+  QUEM={jogo:k,sel:new Set(S.players.map((_,i)=>i))};
   $('compH').textContent=P.ui.compH;
   $('quemNome').value='';
   renderQuem();
@@ -1870,33 +1907,40 @@ function openQuem(aviso){
 }
 function renderQuem(){
   const box=$('quemLista');box.innerHTML='';
-  S.players.forEach((p,i)=>{
+  const lista=elenco();
+  lista.forEach((p,i)=>{
     const on=QUEM.sel.has(i);
     const b=el('button','jogador quemJogador');b.type='button';b.dataset.jogador=String(i);
+    b.dataset.extra=eExtra(i)?'1':'0';
     b.setAttribute('aria-pressed',String(on));if(on)b.classList.add('sel');
     const a=el('span','av');a.innerHTML=avHTML(p.av);a.setAttribute('aria-hidden','true');
+    const txt=el('span','quemTxt');
     const n=el('span');n.textContent=nomeJ(i);
+    txt.append(n,marcaJogador(i));
     const m=el('span','quemMar');m.setAttribute('aria-hidden','true');m.textContent=on?'✓':'';
-    b.append(a,n,m);
+    b.append(a,txt,m);
     b.addEventListener('click',()=>toggleQuem(i));
     box.append(b)});
+  const pode=podeJogadorNovo();
+  $('quemConta').textContent=P.ui.elencoConta(lista.length,ELENCO_MAX);
+  $('quemLimite').hidden=pode;
   $('quemComecar').disabled=QUEM.sel.size<2;
-  $('quemNovo').hidden=!podeJogadorNovo();
+  $('quemNovo').hidden=!pode;
   quemForm();
 }
 function quemForm(){const inp=$('quemNome');$('quemAdd').disabled=!inp.value.trim()}
 $('quemNome').addEventListener('input',quemForm);
-/* acrescenta o jogador escrito no campo e deixa-o escolhido */
+/* acrescenta o jogador escrito no campo e deixa-o escolhido (se ainda houver lugar nos 4) */
 function addJogadorQuem(){
   if(!QUEM)return;
   const i=novoJogadorNoPicker($('quemNome').value);
   if(i<0)return;
   $('quemNome').value='';
-  if(QUEM.sel.size<4)QUEM.sel.add(i);
+  if(QUEM.sel.size<4){QUEM.sel.add(i);$('vivo').textContent=P.ui.compSel(QUEM.sel.size)}
+  else $('vivo').textContent=P.ui.compMax;
   renderQuem();
   const b=$('quemLista').querySelector('[data-jogador="'+i+'"]');
   if(b)b.focus({preventScroll:true});
-  $('vivo').textContent=P.ui.compSel(QUEM.sel.size);
 }
 $('quemNovo').addEventListener('submit',e=>{e.preventDefault();addJogadorQuem()});
 function toggleQuem(i){
@@ -1973,8 +2017,11 @@ function setHash(k){try{
 /* cada jogo tinge o céu, as colinas e o acento da sua cor */
 function tema(k){const st=document.body.style,c=k&&GAMES[k]?GAMES[k].cor:null;
   ['--noite','--colina1','--colina2','--acento'].forEach((v,i)=>{if(c)st.setProperty(v,c[i]);else st.removeProperty(v)})}
-function setQuem(){const q=$('quem');q.innerHTML=avHTML(S.players[CUR].av);q.append(nomeJ(CUR))}
-function goHome(){pararPrefetch();quiet();G=null;PEND=null;QUEM=null;TOK++;tema(null);setHash('');renderHome();
+function setQuem(){const q=$('quem');q.innerHTML=avHTML(pjAt(CUR).av);q.append(nomeJ(CUR))}
+function goHome(){pararPrefetch();quiet();G=null;PEND=null;QUEM=null;TOK++;tema(null);setHash('');
+  /* extras só duram a sessão de jogo: voltar ao início limpa-os */
+  EXTRAS=[];if(CUR>=S.players.length)CUR=0;
+  renderHome();
   $('placarJogo').hidden=true;$('placarJogo').innerHTML='';$('estrelas').hidden=false;$('nivel').disabled=false;show('inicio')}
 function chooseGame(k,silent){
   pararPrefetch();quiet();G=null;TOK++;PEND=k;S.lastGame=k;save();tema(k);setHash(k);
@@ -1990,7 +2037,7 @@ function route(first){const k=location.hash.slice(1);
   else if(!first&&$('inicio').hidden&&$('onboarding').hidden)goHome()}
 function openMenu(pi){
   tema(null);
-  quiet();G=null;TOK++;CUR=Math.min(pi,S.players.length-1);
+  quiet();G=null;TOK++;CUR=Math.max(0,Math.min(pi,elenco().length-1));
   $('placarJogo').hidden=true;$('placarJogo').innerHTML='';$('estrelas').hidden=false;$('nivel').disabled=false;
   $('menuTitulo').textContent=P.m.menu(nomeJ(CUR));
   const box=$('jogos');box.innerHTML='';
@@ -2045,7 +2092,7 @@ function quadro(t){
 
 /* Motor comum das rondas */
 const COMP_RONDAS=5;
-const gsAtual=()=>gsDe(S.players[CUR],G.game);
+const gsAtual=()=>gsDe(pjAt(CUR),G.game);
 function startGame(game){PEND=game;tema(game);setHash(game);
   loadManifest(game);
   G={game,mode:'solo',round:0,stars:[],last:null,tok:0,count:0,okCard:null};
@@ -2077,7 +2124,7 @@ function drawPlacar(){
   box.hidden=false;box.innerHTML='';
   G.jog.forEach((pi,slot)=>{
     const s=el('span','placarItem'+(slot===G.turn?' agora':''));
-    const a=el('span','av');a.innerHTML=avHTML(S.players[pi].av);
+    const a=el('span','av');a.innerHTML=avHTML(pjAt(pi).av);
     const n=el('span','placarNome');n.textContent=nomeJ(pi);
     const p=el('b');p.textContent=G.pts[slot];
     s.append(a,n,p);box.append(s)});
@@ -2096,7 +2143,7 @@ function startCompanhia(game,jog){
   prefetchJogo(game);
   if(game==='memoria'){
     /* tabuleiro partilhado: nível mais baixo entre os jogadores, par = ponto e mantém a vez */
-    const minL=Math.min(...jog.map(pi=>{const g=gsDe(S.players[pi],game);return g.fixed||g.level}));
+    const minL=Math.min(...jog.map(pi=>{const g=gsDe(pjAt(pi),game);return g.fixed||g.level}));
     resetRonda();
     GAMES.memoria.round({level:minL,fixed:minL,m:{}},minL);
     $('opcoes').dataset.n=$('opcoes').children.length;
@@ -2209,7 +2256,7 @@ function endGame(){
   $('fimTitulo').textContent=G.fimTitulo||P.m.fimT(nomeJ(CUR));
   const pr=$('premio');pr.innerHTML='';
   G.stars.forEach(x=>{const s=el(x?'span':'i');s.textContent='★';pr.append(s)});
-  $('trocar').hidden=S.players.length<2;show('fim');
+  $('trocar').hidden=elenco().length<2;show('fim');
   say(G.fimFala||P.m.fimS(nomeJ(CUR),n));
 }
 /* Ecrã final do modo companhia: ranking com todos os jogadores.
@@ -2224,7 +2271,7 @@ function fimRanking(o){
   ordem.forEach(s=>{
     const pi=jog[s];
     const c=el('div','placarLado'+(venc===s?' venceu':''));
-    const a=el('span','av');a.innerHTML=avHTML(S.players[pi].av);
+    const a=el('span','av');a.innerHTML=avHTML(pjAt(pi).av);
     const n=el('span','placarNome');n.textContent=nomeJ(pi);
     const p=el('span','placarPontos');p.textContent=pts[s]+'/'+o.max;
     c.append(a,n,p);
@@ -2245,7 +2292,9 @@ function fimCompanhia(){
   REPLAY={tipo:'jogo',game,jog:jog.slice()};
   const venc=fimRanking({jog,pts,max});
   const t=Date.now(),nomes=jog.map(pi=>nomeJ(pi));
-  jog.forEach((pi,slot)=>{const p=S.players[pi];
+  /* histórico de companhia só para os jogadores de sistema: os extras não deixam rasto */
+  jog.forEach((pi,slot)=>{if(eExtra(pi))return;
+    const p=S.players[pi];
     p.companhia=(p.companhia||[]).concat({t,jogo:game,pontos:pts[slot],max,jogadores:nomes,venceu:venc===slot}).slice(-10)});
   save();
 }
@@ -3050,7 +3099,7 @@ function renderVoz(foco){
 function openPais(){quiet();renderPais();$('pais').hidden=false;abrirModal($('pais'),$('config'))}
 function fecharPais(){$('pais').hidden=true;fecharModal($('pais'));renderHome();
   /* se o ecrã «Quem joga?» estiver aberto, a lista e a seleção seguem o estado atual */
-  if(QUEM&&!$('companhia').hidden){QUEM.sel=new Set(S.players.slice(0,4).map((_,i)=>i));renderQuem()}}
+  if(QUEM&&!$('companhia').hidden){QUEM.sel=new Set(S.players.map((_,i)=>i));renderQuem()}}
 $('addJog').addEventListener('click',()=>{if(S.players.length<4){S.players.push(fixP({},S.players.length));save();renderPais('#nome'+(S.players.length-1))}});
 document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{S.rounds=+b.dataset.r;save();renderPais()}));
 /* Áudio: biblioteca gravada (por omissão) ou voz do aparelho (TTS). Vale para a fala seguinte. */

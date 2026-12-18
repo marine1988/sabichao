@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-18T19:44:01.507Z",
+  "timestamp": "2026-12-18T20:59:04.182Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -2832,7 +2832,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"jogador\" type=\"button\" data-jogador=\"0\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span><span>Xavier</span></button>",
+          "html": "<button class=\"jogador\" type=\"button\" data-jogador=\"0\" data-extra=\"0\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span><span>Xavier</span><span class=\"marcaJog sistema\">guardado</span></button>",
           "target": [
             "button[data-jogador=\"0\"]"
           ]
@@ -2850,7 +2850,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"jogador\" type=\"button\" data-jogador=\"1\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span><span>Maria</span></button>",
+          "html": "<button class=\"jogador\" type=\"button\" data-jogador=\"1\" data-extra=\"0\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span><span>Maria</span><span class=\"marcaJog sistema\">guardado</span></button>",
           "target": [
             "button[data-jogador=\"1\"]"
           ]
@@ -3874,7 +3874,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"jogador\" type=\"button\" data-jogador=\"0\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span><span>Xavier</span></button>",
+          "html": "<button class=\"jogador\" type=\"button\" data-jogador=\"0\" data-extra=\"0\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span><span>Xavier</span><span class=\"marcaJog sistema\">guardado</span></button>",
           "target": [
             "button[data-jogador=\"0\"]"
           ]
@@ -3892,7 +3892,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"jogador\" type=\"button\" data-jogador=\"1\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span><span>Maria</span></button>",
+          "html": "<button class=\"jogador\" type=\"button\" data-jogador=\"1\" data-extra=\"0\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span><span>Maria</span><span class=\"marcaJog sistema\">guardado</span></button>",
           "target": [
             "button[data-jogador=\"1\"]"
           ]
@@ -4057,6 +4057,38 @@
             {
               "id": "color-contrast",
               "data": {
+                "contrastRatio": 0,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "bold",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<body class=\"\" style=\"--noite: #1B2A4A; --colina1: #15233C; --colina2: #0C1526; --acento: #FFD479;\">",
+                  "target": [
+                    "body"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<p class=\"contaJog\" id=\"escolhaConta\">2 de 10 jogadores</p>",
+          "target": [
+            "#escolhaConta"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
                 "fontSize": "18.8pt (25px)",
                 "fontWeight": "bold",
                 "messageKey": "pseudoContent",
@@ -4064,7 +4096,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"jogador\" type=\"button\" data-jogador=\"0\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span><span>Xavier</span></button>",
+                  "html": "<button class=\"jogador\" type=\"button\" data-jogador=\"0\" data-extra=\"0\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span><span>Xavier</span><span class=\"marcaJog sistema\">guardado</span></button>",
                   "target": [
                     "button[data-jogador=\"0\"]"
                   ]
@@ -4088,6 +4120,37 @@
             {
               "id": "color-contrast",
               "data": {
+                "fontSize": "8.3pt (11px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<button class=\"jogador\" type=\"button\" data-jogador=\"0\" data-extra=\"0\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span><span>Xavier</span><span class=\"marcaJog sistema\">guardado</span></button>",
+                  "target": [
+                    "button[data-jogador=\"0\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"marcaJog sistema\">guardado</span>",
+          "target": [
+            "button[data-jogador=\"0\"] > .marcaJog.sistema"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
                 "fontSize": "18.8pt (25px)",
                 "fontWeight": "bold",
                 "messageKey": "pseudoContent",
@@ -4095,7 +4158,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"jogador\" type=\"button\" data-jogador=\"1\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span><span>Maria</span></button>",
+                  "html": "<button class=\"jogador\" type=\"button\" data-jogador=\"1\" data-extra=\"0\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span><span>Maria</span><span class=\"marcaJog sistema\">guardado</span></button>",
                   "target": [
                     "button[data-jogador=\"1\"]"
                   ]
@@ -4111,6 +4174,37 @@
           "html": "<span>Maria</span>",
           "target": [
             "button[data-jogador=\"1\"] > span:nth-child(2)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "8.3pt (11px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<button class=\"jogador\" type=\"button\" data-jogador=\"1\" data-extra=\"0\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span><span>Maria</span><span class=\"marcaJog sistema\">guardado</span></button>",
+                  "target": [
+                    "button[data-jogador=\"1\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"marcaJog sistema\">guardado</span>",
+          "target": [
+            "button[data-jogador=\"1\"] > .marcaJog.sistema"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         },

@@ -91,6 +91,11 @@ interface, os 14 jogos, **entrada** (`tests/onboarding.spec.ts`: apresentação 
 perguntas nem nomes, marca `sabichao-onb-v2`, migração de `v1` sem repetir a apresentação,
 escolha de quem joga ao abrir o jogo — sozinho e com companhia —, nomes até 12 letras com
 acentos e HTML como texto, teclado, PT/EN e painel dos pais com «Jogador N»),
+**jogadores de sistema e extras** (`tests/jogadores.spec.ts`: 4 de sistema guardados +
+extras até 10, o extra joga em sozinho e em companhia, o seu progresso e histórico não ficam
+gravados, desaparece ao voltar ao início, limite aos 10 com aviso e campo fechado, nome
+repetido não duplica, editar um jogador de sistema nas definições e extras ausentes do
+painel, PT/EN),
 **Memória** e **Formas** (`tests/novos-jogos.spec.ts`: pares iguais e diferentes,
 volta a virar aos 800 ms, teclado, níveis 1–3, formas rodadas, PT/EN e a
 demonstração da lâmpada), os seis jogos de apoio à aprendizagem
@@ -102,7 +107,7 @@ cartão de Duelo, ecrã de modo só com «Sozinho» e «Com companhia» nos 14 j
 «Sozinho» como antes e escolha de quem joga (1 dos guardados ou um novo), companhia 2–4 jogadores por turnos,
 arranque com 4 jogadores em cada um dos 13 jogos (cada um ao seu nível, progresso intacto),
 jogos completos a 2, 3 e 4 jogadores com ranking e «Jogar outra vez»,
-campo **Adicionar jogador** em «Quem joga?» (desaparece às 4), nomes por omissão «Jogador N»
+campo **Adicionar jogador** em «Quem joga?» (aberto até 10 no elenco), nomes por omissão «Jogador N»
 («Vez do Jogador 1», «O Jogador 1 ganhou!»),
 histórico do último jogo com companhia no painel dos pais,
 5 rondas cada, os 13 jogos, Memória com tabuleiro partilhado ao nível mais baixo dos dois,
@@ -136,9 +141,9 @@ português, `?lang` com prioridade), PWA (manifest,
 ícones, service worker) e acessibilidade com `@axe-core/playwright` em todos os
 viewports.
 
-A suite tem **232 testes por viewport** — **696 no total** com mobile, tablet e
-desktop —, todos verdes na última verificação (suite completa + reexecução dos três
-specs cujas expectativas de jogadores/`CACHE` foram acertadas no JGP-51).
+A suite tem **238 testes por viewport** — **714 no total** com mobile, tablet e
+desktop —, todos verdes na última verificação (suite completa no JGP-52; os specs de
+jogadores/`CACHE` acertados no JGP-51 e os novos `tests/jogadores.spec.ts`).
 
 O E2E ao vivo contra um deployment de preview (API real e Neon real) vive em
 `tests/live-ranking.spec.ts` e tem config próprio, `playwright.live.config.ts` (a suite
@@ -224,8 +229,8 @@ A marca da apresentação fica em `sabichao-onb-v2`. Quem já tinha concluído o
 antigo (`sabichao-onb-v1`) **não volta a ver** a apresentação: a marca migra para `v2` no
 arranque.
 
-Os nomes, o menino/menina e a idade continuam a ser editáveis na secção **Jogadores** do
-painel dos pais. O artigo das vozes segue o menino/menina escolhido («O Xavier ganhou!» /
+Os nomes, o menino/menina e a idade continuam a ser editáveis na secção **Jogadores de
+sistema** do painel dos pais (até 4; ver «Jogadores de sistema e extras» abaixo). O artigo das vozes segue o menino/menina escolhido («O Xavier ganhou!» /
 «A Maria ganhou!»); os nomes por omissão, «Jogador N», são masculinos («Vez do Jogador 1»,
 «O Jogador 1 ganhou!»).
 
@@ -234,20 +239,38 @@ painel dos pais. O artigo das vozes segue o menino/menina escolhido («O Xavier 
 O ecrã inicial tem **catorze cartões**, só com o ícone e o nome. Tocar num jogo abre o
 ecrã **«Quem vai jogar?»** com dois botões:
 
-- **Sozinho** — abre o ecrã **«Quem joga sozinho?»** com os jogadores guardados (1 botão
-  cada) e um campo **«Nome do jogador» + «Adicionar e jogar»**. Escolher um jogador
-  começa logo; escrever um nome novo cria o jogador (ou dá nome ao `Jogador 1` por
-  omissão, em vez de criar um duplicado) e começa logo com ele.
-- **Com companhia** — abre **«Quem joga?»** com os jogadores guardados (2 a 4
-  selecionados; mínimo 2, máximo 4) e o campo **«Nome do jogador» + «Adicionar jogador»**
-  para escrever outros nomes ali mesmo, sem ir às definições. O jogador novo fica logo
-  escolhido; enquanto houver menos de 4 guardados o campo aparece, com 4 desaparece. Ao
-  fechar o painel dos pais a lista e a seleção são atualizadas.
+- **Sozinho** — abre o ecrã **«Quem joga sozinho?»** com os jogadores do elenco (sistema +
+  extras desta sessão; 1 botão cada), um contador (**«N de 10 jogadores»**) e um campo
+  **«Nome do jogador» + «Adicionar e jogar»**. Escolher um jogador começa logo; escrever
+  um nome novo cria o jogador (ou dá nome ao `Jogador 1` por omissão, em vez de criar um
+  duplicado) e começa logo com ele.
+- **Com companhia** — abre **«Quem joga?»** com o mesmo elenco (2 a 4 selecionados;
+  mínimo 2, máximo 4), o contador **«N de 10 jogadores»** e o campo **«Nome do jogador» +
+  «Adicionar jogador»** para escrever outros nomes ali mesmo, sem ir às definições. O
+  jogador novo fica logo escolhido (se já houver 4 escolhidos, o ecrã avisa que o máximo
+  é 4); o campo só desaparece aos **10** jogadores do elenco. Ao fechar o painel dos pais
+  a lista e a seleção são atualizadas.
 - **Voltar** ao início.
 
 O botão **Adicionar jogador** só é ativado depois de escrever um nome (até 12 letras); os
-nomes são mostrados sempre como texto. O ecrã de modo tem só os dois botões **Sozinho** e
-**Com companhia**.
+nomes são mostrados sempre como texto. Cada jogador leva um selo discreto: **guardado**
+(jogador de sistema) ou **extra** (só joga nesta sessão). O ecrã de modo tem só os dois
+botões **Sozinho** e **Com companhia**.
+
+### Jogadores de sistema e extras (até 10)
+
+O guardado no aparelho tem até **4 jogadores de sistema** (`S.players`): são os que
+persistem, os que aparecem nas definições e os únicos com conta online e ranking público.
+Os restantes lugares do elenco são **extras** (`EXTRAS`, só em memória): escreve-se o nome
+no ecrã de quem joga — com os 4 de sistema cheios é logo um extra —, joga-se normalmente
+(vez, placar, ranking da sessão, progresso em memória) e **nada é gravado**: nem o
+progresso, nem o histórico de companhia, nem uma conta. Ao voltar ao início ou ao recarregar
+a página os extras desaparecem; um nome repetido (sem contar maiúsculas) reutiliza o
+jogador que já existe. O nome novo só fica guardado enquanto houver lugar entre os 4 de
+sistema: se houver um por baptizar, recebe esse lugar. Não há promoção de extra a jogador
+de sistema — nas definições os 4 lugares editam-se à mão (nome, animal, menino/menina e
+idade). Limite: **4 de sistema + até 6 extras = 10** por sessão; aos 10 o campo fecha e
+aparece um aviso para voltar ao início para trocar de extra (`CACHE` `sabichao-v29`).
 
 O endereço direto continua a funcionar: `#letras`, `#contar`… abrem o jogo e o ecrã de
 quem joga sozinho.
@@ -501,7 +524,7 @@ interface segue as WCAG 2.2 AA no que o axe consegue verificar automaticamente
 inicial sem bandeiras, roda dentada e conta de adulto, painel dos pais com a secção
 Idioma, secção Conta online (sem conta e com conta ligada), diálogos de criar conta e
 entrar, ranking com dados, vazio e erro, apresentação de entrada (ecrã único), ecrã de
-modo, escolha de quem joga (sozinho e companhia, 2 e 4 jogadores), ronda de
+modo, escolha de quem joga (sozinho e companhia, 2 e 4 jogadores, com selos «guardado»/«extra» e contador), ronda de
 companhia (2 e 4 jogadores), resultado de companhia, memória, memória com duas cartas abertas,
 formas, Bater Palmas, Começa Por…, Rimar, Lê e Escolhe, Pontinhos e Qual Falta?
 (estes seis últimos com a ronda normal e uma resposta errada), nos três

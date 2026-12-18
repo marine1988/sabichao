@@ -159,12 +159,14 @@
     <h1 id="compH" data-t="compH"></h1>
   </div>
   <p class="sub" id="compSub" data-t="compSub"></p>
+  <p class="contaJog" id="quemConta"></p>
   <div class="jogadores" id="quemLista"></div>
   <form class="novoJogador" id="quemNovo" novalidate>
     <label class="sr-only" for="quemNome" data-t="pickNomeAria"></label>
     <input id="quemNome" type="text" maxlength="12" autocomplete="off" spellcheck="false" data-tp="pickNome">
     <button class="acao" id="quemAdd" type="submit" data-t="addJog"></button>
   </form>
+  <p class="contaJog limiteJog" id="quemLimite" role="status" hidden data-t="elencoLimite"></p>
   <button class="grande" id="quemComecar" type="button" data-t="compComecar"></button>
   <button class="fino" id="quemVoltar" type="button" data-t="voltarBtn"></button>
 </section>
@@ -176,12 +178,14 @@
   </div>
   <p class="sub" id="escolhaJogo"></p>
   <p class="sub" id="escolhaSub" data-t="soloSub"></p>
+  <p class="contaJog" id="escolhaConta"></p>
   <div class="jogadores" id="jogadores"></div>
   <form class="novoJogador" id="escolhaNovo" novalidate>
     <label class="sr-only" for="escolhaNome" data-t="pickNomeAria"></label>
     <input id="escolhaNome" type="text" maxlength="12" autocomplete="off" spellcheck="false" data-tp="pickNome">
     <button class="acao" id="escolhaAdd" type="submit" data-t="soloAdd"></button>
   </form>
+  <p class="contaJog limiteJog" id="escolhaLimite" role="status" hidden data-t="elencoLimite"></p>
   <button class="fino" id="escolhaVoltar" type="button" data-t="voltar"></button>
 </section>
 

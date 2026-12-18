@@ -158,13 +158,14 @@ test.describe('Entrada (apresentação breve, nomes só ao abrir o jogo)', () =>
     await expect(page.locator('#quemComecar')).toBeEnabled()
     await expect(page.locator('#vivo')).toHaveText('2 jogadores escolhidos')
 
-    // até 4: ao 4.º jogador o campo de novo jogador desaparece
+    // os 4 de sistema ficam guardados; o campo continua aberto para extras até 10 (JGP-52)
     await page.locator('#quemNome').fill('Rita')
     await page.locator('#quemAdd').click()
     await page.locator('#quemNome').fill('João')
     await page.locator('#quemAdd').click()
     await expect(page.locator('#quemLista button.jogador')).toHaveCount(4)
-    await expect(page.locator('#quemNovo')).toBeHidden()
+    await expect(page.locator('#quemConta')).toHaveText('4 de 10 jogadores')
+    await expect(page.locator('#quemNovo')).toBeVisible()
 
     // desmarcar 1 (fica 3) e começar
     await page.locator('#quemLista button.jogador').nth(3).click()

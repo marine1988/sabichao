@@ -83,22 +83,14 @@
 </div>
 
 <main id="principal">
-<!-- Onboarding: três perguntas, sem contas e sem servidor. Aparece na primeira utilização. -->
+<!-- Apresentação (primeira utilização): sem perguntas, só um «Começar». Os nomes pedem-se ao abrir um jogo. -->
 <section class="ecra" id="onboarding" hidden aria-labelledby="onbTitulo">
   <div class="cabecaMenu">
     <span class="mascote miudo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mocho"/></svg></span>
     <h1 id="onbTitulo" data-t="onbTitulo"></h1>
   </div>
   <p class="sub" id="onbSub" data-t="onbSub"></p>
-  <p class="onbPasso" id="onbPasso"></p>
-  <form id="onbForm" novalidate>
-    <div id="onbCorpo"></div>
-    <div class="onbRodape">
-      <button class="fino" id="onbVoltar" type="button" data-t="onbVoltar" hidden></button>
-      <button class="fino" id="onbSaltar" type="button" data-t="onbSaltar"></button>
-      <button class="grande" id="onbSeguir" type="submit"></button>
-    </div>
-  </form>
+  <button class="grande" id="onbComecar" type="button" data-t="onbComecar"></button>
 </section>
 
 <section class="ecra" id="inicio">
@@ -167,19 +159,33 @@
     <h1 id="compH" data-t="compH"></h1>
   </div>
   <p class="sub" id="compSub" data-t="compSub"></p>
+  <p class="contaJog" id="quemConta"></p>
   <div class="jogadores" id="quemLista"></div>
-  <button class="acao" id="quemAdd" type="button" data-t="compAdd"></button>
+  <form class="novoJogador" id="quemNovo" novalidate>
+    <label class="sr-only" for="quemNome" data-t="pickNomeAria"></label>
+    <input id="quemNome" type="text" maxlength="12" autocomplete="off" spellcheck="false" data-tp="pickNome">
+    <button class="acao" id="quemAdd" type="submit" data-t="addJog"></button>
+  </form>
+  <p class="contaJog limiteJog" id="quemLimite" role="status" hidden data-t="elencoLimite"></p>
   <button class="grande" id="quemComecar" type="button" data-t="compComecar"></button>
   <button class="fino" id="quemVoltar" type="button" data-t="voltarBtn"></button>
 </section>
 
-<section class="ecra" id="escolha" hidden>
+<section class="ecra" id="escolha" hidden aria-labelledby="escolhaH">
   <div class="cabecaMenu">
     <span class="mascote miudo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mocho"/></svg></span>
-    <h1 data-t="quemSoH"></h1>
+    <h1 id="escolhaH" data-t="quemSoH"></h1>
   </div>
   <p class="sub" id="escolhaJogo"></p>
+  <p class="sub" id="escolhaSub" data-t="soloSub"></p>
+  <p class="contaJog" id="escolhaConta"></p>
   <div class="jogadores" id="jogadores"></div>
+  <form class="novoJogador" id="escolhaNovo" novalidate>
+    <label class="sr-only" for="escolhaNome" data-t="pickNomeAria"></label>
+    <input id="escolhaNome" type="text" maxlength="12" autocomplete="off" spellcheck="false" data-tp="pickNome">
+    <button class="acao" id="escolhaAdd" type="submit" data-t="soloAdd"></button>
+  </form>
+  <p class="contaJog limiteJog" id="escolhaLimite" role="status" hidden data-t="elencoLimite"></p>
   <button class="fino" id="escolhaVoltar" type="button" data-t="voltar"></button>
 </section>
 

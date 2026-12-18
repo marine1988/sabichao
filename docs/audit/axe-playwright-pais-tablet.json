@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-18T19:29:03.189Z",
+  "timestamp": "2026-12-18T20:45:27.207Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -11969,7 +11969,7 @@
                   ]
                 },
                 {
-                  "html": "<h3 data-t=\"jogadoresH\">Jogadores</h3>",
+                  "html": "<h3 data-t=\"jogadoresH\">Jogadores de sistema</h3>",
                   "target": [
                     "h3[data-t=\"jogadoresH\"]"
                   ]
@@ -12417,7 +12417,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h3 data-t=\"jogadoresH\">Jogadores</h3>",
+          "html": "<h3 data-t=\"jogadoresH\">Jogadores de sistema</h3>",
           "target": [
             "h3[data-t=\"jogadoresH\"]"
           ]
@@ -12442,7 +12442,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p data-t=\"jogadoresP\">Até 4 jogadores. Toca no animal para o trocar.</p>",
+          "html": "<p data-t=\"jogadoresP\">Até 4 jogadores guardados. Toca no animal para o trocar. Ao abrir um jogo podes escolher estes ou escrever outros até 10; quem não está guardado aqui só joga nessa sessão.</p>",
           "target": [
             "p[data-t=\"jogadoresP\"]"
           ]
@@ -12870,31 +12870,6 @@
           "html": "<li>Também da imagem para a letra</li>",
           "target": [
             ".bloco:nth-child(1) > ol > li:nth-child(4)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#fbf7ec",
-                "contrastRatio": 15.74,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.74"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"quemdif\">Jogador 1</span>",
-          "target": [
-            "label[for=\"dif-letras-0\"] > .quemdif"
           ]
         },
         {

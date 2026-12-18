@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-18T19:16:38.559Z",
+  "timestamp": "2026-12-18T20:32:35.185Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -13095,7 +13095,7 @@
                   ]
                 },
                 {
-                  "html": "<h3 data-t=\"jogadoresH\">Jogadores</h3>",
+                  "html": "<h3 data-t=\"jogadoresH\">Jogadores de sistema</h3>",
                   "target": [
                     "h3[data-t=\"jogadoresH\"]"
                   ]
@@ -13643,7 +13643,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h3 data-t=\"jogadoresH\">Jogadores</h3>",
+          "html": "<h3 data-t=\"jogadoresH\">Jogadores de sistema</h3>",
           "target": [
             "h3[data-t=\"jogadoresH\"]"
           ]
@@ -13668,7 +13668,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p data-t=\"jogadoresP\">Até 4 jogadores. Toca no animal para o trocar.</p>",
+          "html": "<p data-t=\"jogadoresP\">Até 4 jogadores guardados. Toca no animal para o trocar. Ao abrir um jogo podes escolher estes ou escrever outros até 10; quem não está guardado aqui só joga nessa sessão.</p>",
           "target": [
             "p[data-t=\"jogadoresP\"]"
           ]
@@ -13753,16 +13753,11 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#ffffff",
-                "contrastRatio": 16.85,
-                "fontSize": "12.0pt (16px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
+                "messageKey": "hidden"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 16.85"
+              "message": "Element is hidden"
             }
           ],
           "all": [],
@@ -13778,16 +13773,11 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#ffffff",
-                "contrastRatio": 16.85,
-                "fontSize": "12.0pt (16px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
+                "messageKey": "hidden"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 16.85"
+              "message": "Element is hidden"
             }
           ],
           "all": [],
@@ -13796,31 +13786,6 @@
           "html": "<select id=\"sexo1\" aria-label=\"Menino ou menina: jogador 2\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
           "target": [
             "#sexo1"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#a32a16",
-                "bgColor": "#ffffff",
-                "contrastRatio": 7.24,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 7.24"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"acao perigo\" type=\"button\">Remover</button>",
-          "target": [
-            ".linha:nth-child(2) > .perigo.acao[type=\"button\"]"
           ]
         },
         {
