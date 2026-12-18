@@ -4,21 +4,23 @@ import { abs, fakeResponse, loadSw, newStore, swSource } from './sw-harness'
 
 const SW_SRC = swSource()
 const SW_CACHE = /const CACHE = '([^']+)'/.exec(SW_SRC)?.[1] || ''
-const AUDIO_CACHE = /const AUDIO_CACHE = '([^']+)'/.exec(SW_SRC)?.[1] || 'sabichao-audio'
+const AUDIO_CACHE = /const AUDIO_CACHE = '([^']+)'/.exec(SW_SRC)?.[1] || 'sabichao-audio-v2'
 /** Próxima versão da cache de casca, para simular um bump de CACHE. */
 const nextCache = (v: string): string => v.replace(/^sabichao-v(\d+)$/, (_, n) => `sabichao-v${Number(n) + 1}`)
 
-test.describe('Service worker — cache de áudio persistente (JGP-45)', () => {
-  test('bump de CACHE (duas versões) mantém sabichao-audio e migra o áudio da cache de casca', async () => {
-    expect(SW_CACHE, 'CACHE em sw.js').toBe('sabichao-v28')
-    expect(AUDIO_CACHE, 'cache de áudio dedicada').toBe('sabichao-audio')
+test.describe('Service worker — cache de áudio persistente (JGP-45, áudio v2 JGP-50)', () => {
+  test('bump de CACHE (duas versões) mantém sabichao-audio-v2 e apaga caches antigas', async () => {
+    expect(SW_CACHE, 'CACHE em sw.js').toBe('sabichao-v29')
+    expect(AUDIO_CACHE, 'cache de áudio dedicada (v2, voz Edge TTS)').toBe('sabichao-audio-v2')
 
     const store = newStore()
     const mp3 = (c: string) => abs(`/assets/audio/pt/${c.repeat(40)}.mp3`)
-    const novo = mp3('a') // já na biblioteca persistente
+    const novo = mp3('a') // já na biblioteca persistente v2
     const daCasca = mp3('b') // numa versão v25 da cache de casca (código antigo)
     const daAntiga = mp3('c') // numa cache versionada antiga (v24)
+    const vozVelha = mp3('d') // na cache 'sabichao-audio' antiga (voz OmniVoice/Dora)
     store.set(AUDIO_CACHE, new Map([[novo, fakeResponse(200, 'mp3-novo')]]))
+    store.set('sabichao-audio', new Map([[vozVelha, fakeResponse(200, 'mp3-voz-velha')]]))
     store.set(SW_CACHE, new Map([[daCasca, fakeResponse(200, 'mp3-casca')]]))
     store.set('sabichao-v24', new Map([[daAntiga, fakeResponse(200, 'mp3-antiga')]]))
 
@@ -32,11 +34,13 @@ test.describe('Service worker — cache de áudio persistente (JGP-45)', () => {
     expect(keys.sort()).toEqual([AUDIO_CACHE, v2].sort())
     expect(keys, 'a cache de casca antiga é apagada').not.toContain(SW_CACHE)
     expect(keys, 'cache de versão antiga apagada').not.toContain('sabichao-v24')
+    expect(keys, 'cache de áudio antiga (voz OmniVoice) apagada').not.toContain('sabichao-audio')
 
     const audio = sw.entries(AUDIO_CACHE)
-    expect(audio, 'áudio já na biblioteca sobrevive ao bump').toContain(novo)
-    expect(audio, 'áudio da cache de casca é migrado').toContain(daCasca)
-    expect(audio, 'áudio de versão antiga é migrado').toContain(daAntiga)
+    expect(audio, 'áudio já na biblioteca v2 sobrevive ao bump').toContain(novo)
+    expect(audio, 'áudio da cache antiga não é migrado (voz velha)').not.toContain(vozVelha)
+    expect(audio, 'áudio da cache de casca antiga não é migrado').not.toContain(daCasca)
+    expect(audio, 'áudio de versão antiga não é migrado').not.toContain(daAntiga)
     expect(sw.store.get(AUDIO_CACHE)?.get(novo)?.body).toBe('mp3-novo')
 
     // a cache nova só tem a casca (precache dos ASSETS), nunca MP3
@@ -46,19 +50,19 @@ test.describe('Service worker — cache de áudio persistente (JGP-45)', () => {
     expect(casca, 'precache da casca EN').toContain(abs('/assets/audio/en/manifest.comum.json'))
     expect(casca.some((k) => k.endsWith('.mp3')), 'MP3 fora da cache versionada').toBe(false)
 
-    // 2.º bump (v2 → v2+1) continua a preservar a biblioteca
+    // 2.º bump (v2 → v2+1) continua a preservar a biblioteca de áudio v2
     const v3 = nextCache(v2)
     const sw3 = loadSw(SW_SRC.replace(SW_CACHE, v3), store)
     await sw3.install()
     await sw3.activate()
     expect((await sw3.cacheKeys()).sort()).toEqual([AUDIO_CACHE, v3].sort())
-    for (const u of [novo, daCasca, daAntiga]) {
+    for (const u of [novo]) {
       expect(sw3.entries(AUDIO_CACHE), `áudio preservado após 2.º bump: ${u}`).toContain(u)
       expect(sw3.store.get(AUDIO_CACHE)?.has(u)).toBe(true)
     }
   })
 
-  test('fetch /assets/audio: Range pede o ficheiro inteiro, guarda o 200 em sabichao-audio e serve cache-first', async () => {
+  test('fetch /assets/audio: Range pede o ficheiro inteiro, guarda o 200 em sabichao-audio-v2 e serve cache-first', async () => {
     const store = newStore()
     const sw = loadSw(SW_SRC, store)
     await sw.install()

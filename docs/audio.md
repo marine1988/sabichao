@@ -1,21 +1,30 @@
 # Biblioteca de áudio (PT-PT e EN) + fallback TTS
 
 O Sabichão fala por defeito com uma **biblioteca de áudio gravada** (gerada fora do jogo,
-custo 0): em PT-PT voz **OmniVoice** no VoiceStudio (`dora`, `language="Portuguese (Portugal)"`)
-em `assets/audio/pt/`; em inglês (`?lang=en`) voz **Edge TTS `en-GB-SoniaNeural`** em
-`assets/audio/en/`. O `speechSynthesis` do aparelho
+custo 0): em PT-PT voz **Edge TTS `pt-PT-DuarteNeural`** em `assets/audio/pt/`; em inglês
+(`?lang=en`) voz **Edge TTS `en-GB-SoniaNeural`** em `assets/audio/en/` — as duas bibliotecas
+usam o mesmo gerador (`tools/audio/gen_audio_edge.py`), vozes neurais nativas gratuitas, sem
+clonagem nem GPU. O `speechSynthesis` do aparelho
 continua a existir como **fallback**: quando a frase não está na biblioteca, o ficheiro não
 carrega/toca, ou o modo é «voz do aparelho» (`S.audio === 'tts'`), a fala volta ao TTS nativo
 exatamente como antes.
 
 > **Nota (17/Dez):** a primeira geração PT-PT usou `voxcpm2-tts` do llama-swap (`gen_audio.py`), que
-> **não tem opção de idioma** e saía **pt-BR**. A biblioteca PT-PT foi regenerada com
-> `gen_audio_omnivoice.py` (VoiceStudio/OmniVoice + `Portuguese (Portugal)`). Não voltar a usar
-> o `gen_audio.py` para PT-PT.
+> **não tem opção de idioma** e saía **pt-BR**. A biblioteca PT-PT foi depois regenerada com
+> `gen_audio_omnivoice.py` (VoiceStudio/OmniVoice + `Portuguese (Portugal)`), e em 18/Dez
+> substituída por Edge TTS pt-PT nativa (JGP-50). Não voltar a usar o `gen_audio.py` para PT-PT
+> (é pt-BR) nem o `gen_audio_omnivoice.py` (voz clonada `dora`, descontinuada).
 >
 > **Nota (18/Dez, JGP-47):** a biblioteca EN foi gerada com `gen_audio_edge.py`
 > (Edge TTS `en-GB-SoniaNeural`), escolhida entre OmniVoice clonado com referência EN (Sonia) e
 > Edge TTS — ver [Biblioteca EN](#biblioteca-en-inglês-jgp-47).
+>
+> **Nota (18/Dez, JGP-50):** a biblioteca PT-PT foi regenerada **toda** com Edge TTS
+> `pt-PT-DuarteNeural` (vozes testadas com Whisper: Raquel e Duarte; ver
+> [Biblioteca PT-PT com Edge TTS](#biblioteca-pt-pt-com-edge-tts-jgp-50)). A voz OmniVoice/Dora
+> deixa de existir na biblioteca; a cache de áudio do service worker passa a chamar-se
+> **`sabichao-audio-v2`** e a antiga `sabichao-audio` é apagada no `activate` (senão quem já
+> tinha os MP3 em cache continuaria a ouvir a voz velha).
 
 Nada é pedido a APIs externas em runtime: o jogo só lê ficheiros estáticos do próprio site
 (`assets/audio/<idioma>/<sha1>.mp3` + manifests), tal como os restantes assets. Desde o JGP-44 a app
@@ -91,11 +100,17 @@ mono 32 kbps**).
 - `assets/audio/pt/manifest.json`: **6 841 entradas** (exatamente as 6 841 frases únicas do
   inventário; chaves = `sha1(frase)`, sem colisões); **738 831 bytes** — é o manifest completo,
   usado por QA/compatibilidade, e **nunca é pedido pela app** (ver abaixo);
-- **6 841 ficheiros MP3** em `assets/audio/pt/`, **76 502 880 bytes** (~76,5 MB);
-- duração estimada a 32 kbps: ~5,31 h.
-- JGP-43: +44 frases `A_voz_pais` (letraFrase) geradas com VoiceStudio/OmniVoice (~81 s).
+- **6 841 ficheiros MP3** em `assets/audio/pt/`, **110 433 888 bytes** (~110,4 MB), mono 48 kHz
+  32 kbps, voz **Edge TTS `pt-PT-DuarteNeural`** (JGP-50; a biblioteca OmniVoice/Dora tinha
+  76 502 880 bytes e ~5,31 h; a Edge TTS tem ~7,67 h — a Duarte fala um pouco mais devagar);
+- duração estimada a 32 kbps: ~7,67 h.
+- JGP-43: +44 frases `A_voz_pais` (letraFrase) geradas com VoiceStudio/OmniVoice (~81 s; hoje
+  tudo regenerado com Edge TTS, JGP-50).
 - JGP-44: manifest dividido em **15 parciais** — `manifest.comum.json` (62 entradas, 6 699 bytes)
   + um `manifest.<jogo>.json` por jogo (ver tabela abaixo; união == manifest completo).
+- JGP-50: biblioteca PT-PT **toda** regenerada com Edge TTS `pt-PT-DuarteNeural` (6 841 MP3,
+  0 falhados, 670,7 s a 10,4 frases/s com 16 workers); mesmas chaves `sha1`, `manifest.json`
+  (738 831 B) e os 15 parciais ficaram **byte-a-byte iguais**.
 
 ## Biblioteca EN (inglês) (JGP-47)
 
@@ -201,6 +216,108 @@ uv run --with edge-tts python tools/audio/gen_audio_edge.py \
 
   O comum EN tem 94 entradas (`A_fixas` + `A_voz_pais` + 22 frases partilhadas; ex.:
   `A. Letter A.`).
+
+## Biblioteca PT-PT com Edge TTS (JGP-50)
+
+**Problema (18/Dez):** «a voz não fica boa… há partes que usa a voz TTS, outra parte usa a voz
+da Dora (VoiceStudio) e não fica nada bom». O Rogério pediu **voz TTS gratuita sem clonagem**
+(Edge TTS pt-PT nativa, como o EN) e confirmou que se regenere a **biblioteca PT toda** (6 841
+MP3). O fallback `speechSynthesis` continua igual para frases fora do inventário.
+
+### Escolha da voz PT-PT (Raquel vs Duarte, Whisper + amostras)
+
+Amostra fixa de **12 frases PT** (saudação, `bê. Letra bê.`, números por extenso `catorze`/`vinte`,
+soma, palmas, hifenização `ga-to`, rima, formas), sintetizadas com as duas vozes pt-PT do
+`edge-tts` e transcritas com `faster-whisper large-v3` (int8 CPU, `language='pt'`), normalizadas
+como no `asr_qa.py` (números por extenso → dígitos, nomes de letras → letras; difflib ratio e
+WER por palavras). Amostras e resultados em
+`~/.hermes/profiles/coder/cache/scratch/jgp50_pt_test/` (`edge/<voz>/*.mp3`,
+`edge-results-norm.json`):
+
+| Opção | Ratio médio | WER médio | Quase-iguais (≥0,9) |
+| --- | ---: | ---: | ---: |
+| Edge TTS `pt-PT-RaquelNeural` (fem.) | **0,998** | **0,033** | 12/12 |
+| Edge TTS `pt-PT-DuarteNeural` (masc.) | 0,990 | 0,061 | 11/12 |
+
+A única diferença da Duarte foi `Quem vai jogar?` → ASR `Quem vai julgar?`; o resto (letras
+`bê`, `catorze`/`vinte`/`dois`, `ga-to`, `três maçãs são mais do que…`, `círculo`) saiu igual.
+**Estabilidade/velocidade** (edge-tts 7.4.2, 100 frases do inventário, 16 workers):
+
+| Voz | Sucessos | Tempo | Ritmo | Falhas |
+| --- | ---: | ---: | ---: | --- |
+| `pt-PT-DuarteNeural` | 100/100 | 13,1 s | 7,65 frases/s | 0 |
+| `pt-PT-RaquelNeural` | 93/100 | 224,6 s | 0,41 frases/s | `ConnectionClosedBeforeAudio` (~60 % dos pedidos) |
+
+**Escolha: `pt-PT-DuarteNeural`.** As duas são vozes neurais nativas pt-PT com qualidade ASR
+equivalente (1,00 vs 0,99; a diferença no WER é uma palavra em 12 frases). A Raquel é feminina e
+teve o ratio marginalmente melhor, mas o serviço da Microsoft fecha ~60 % dos pedidos antes de
+enviar áudio (com 7.3.1 era `NoAudioReceived` em 50–65 %; 7.4.2 já repete internamente e mesmo
+assim falha ~7 %) e é ~30× mais lenta — 6 841 frases levariam ~4,6 h com falhas, contra **11 min**
+da Duarte. Fica como alternativa caso o Edge estabilize
+(`--voice pt-PT-RaquelNeural`; a biblioteca teria de ser regenerada toda e o `AUDIO_CACHE`
+reapontado outra vez).
+
+`edge-tts --list-voices` lista exatamente estas duas vozes pt-PT (`pt-PT-RaquelNeural`,
+`pt-PT-DuarteNeural`; as `pt-BR-*` ficam de fora). Requer **`edge-tts` >= 7.4.2** (a 7.4.1+
+deteta o fecho precoce do websocket e repete o pedido; a 7.2.7/7.3.1 são instáveis). O Edge TTS só corre
+no build; em runtime nada sai do site.
+
+### Gerador (`tools/audio/gen_audio_edge.py`)
+
+O mesmo gerador do EN, agora com `--lang` (`en` por omissão; `pt` escolhe
+`phrases_pt.json`, `assets/audio/pt` e `pt-PT-DuarteNeural`):
+
+```bash
+uv run --with 'edge-tts==7.4.2' python tools/audio/gen_audio_edge.py \
+  --lang pt --force --workers 16
+```
+
+Opções: `--lang en|pt`, `--inventory`, `--out`, `--voice`, `--bitrate`, `--limit`, `--force`,
+`--from-index`, `--workers`, `--attempts` (tentativas externas, default 5),
+`--internal-retries` (retries internos do `edge-tts`, default 2), `--retry-delay`, `--timeout`,
+`--progress`. Idempotente e retomável: salta ficheiros existentes não vazios; `--force` refaz
+todos (é o que se usa ao mudar de voz, para não misturar vozes); no fim reescreve `manifest.json`
+com `{ "sha1(frase)": "assets/audio/pt/<sha1>.mp3" }` para os ficheiros existentes. Cada MP3 é
+normalizado com `ffmpeg` loudnorm `-16 LUFS` → mono 48 kHz 32 kbps, igual à biblioteca EN.
+
+**Geração real (18/Dez, JGP-50):** 6 841 gerados, **0 falhados**, **670,7 s (~11,2 min)** a
+**10,4 frases/s** (16 workers); `assets/audio/pt/` fica com **110 433 888 bytes** (~110,4 MB) e
+`manifest.json` com 6 841 entradas / 738 831 bytes (**as mesmas chaves `sha1`** e o mesmo ficheiro
+que antes — só o conteúdo dos MP3 mudou). Os 15 parciais (`split_manifest.py`) ficaram
+byte-a-byte iguais e `--check` sai 0.
+
+### Pronúncia PT-PT (JGP-50)
+
+Amostra dirigida de **253 clips** das frases mais sensíveis com a voz nova (todas as 44
+`A_voz_pais` `letraFrase` = «`<v>` . Letra `<v>` .», 44 de `B_letras` estratificadas, 80 de
+`E_numeros`, e todas as 85 com hifenização silábica de `M_ler`/`J_palmas`), transcritas com
+Whisper large-v3 e comparadas com o inventário (norm do `asr_qa.py`: números→dígitos,
+nomes de letras→letras):
+
+| Categoria | Clips | OK (≥0,9) | Ratio médio |
+| --- | ---: | ---: | ---: |
+| `A_voz_pais` (letraFrase) | 44 | 37 (84 %) | 0,939 |
+| `B_letras` (amostra 44) | 44 | 44 (100 %) | 0,989 |
+| `E_numeros` (amostra 80) | 80 | 79 (99 %) | 0,995 |
+| Hifenizações (`M_ler` + `J_palmas`, todas as 85) | 85 | 70 (82 %) | 0,926 |
+| **Total** | **253** | **230 (90,9 %)** | **0,961** |
+
+A primeira passagem empacotada deu 87 clips != OK por desalinhamento dos segmentos do Whisper
+entre clips vizinhos; esses 87 foram **re-transcritos individualmente** (beam 5) e a tabela já
+usa essa revisão (`pron_check.jsonl` + `pron_check2.jsonl`; final `pron_final.json`). Os 23 que
+continuam abaixo de 0,9 são confusões do ASR, não da síntese:
+- **nomes de letras** (`e`→"I", `sê`→"C", `esse`→"S", `o`→"U", `é`/`ô`→"E"/"O", `erre`→"Erg") —
+  o Whisper não distingue nomes de letras falados (a mesma limitação já vista no QA JGP-48 em
+  `A_voz_pais`, ~50 % por esta razão); a amostra de 12 frases confirmou `bê`/`vê` corretos;
+- **homófonos** (`Ouve outra vez`→"Houve outra vez") e números próximos
+  (`quinze… treze`→"15… 3", treze vs três);
+- **hifenizações** lidas como palavra única estranha (`va-ca`→"vá-se-á", `ba-la`→"dê aula",
+  `ca-va-lo`→"se hávalo", `bi-ci-cle-ta`→"disse Isselieta", `ma-ca-co`→"mas se aceou") — o
+  áudio tem as sílabas separadas em pt-PT; o ASR não reconhece sílabas isoladas.
+Nada indica pronúncia errada em pt-PT: números por extenso (`catorze`, `vinte`, `dois`,
+`quinze`, `treze`), `B_letras` inteiro e as 44 `A_voz_pais` saem como o texto. O detalhe por
+clip fica em `~/.hermes/profiles/coder/cache/scratch/jgp50_pt_test/pron_check.jsonl`
+(primeira passagem), `pron_check2.jsonl` (revisão individual) e `pron_final.json`.
 
 ## Manifest por jogo (JGP-44)
 
@@ -328,24 +445,30 @@ parciais EN estão na tabela da [Biblioteca EN](#biblioteca-en-inglês-jgp-47).
 ## Service Worker (`sw.js`)
 
 - Duas caches: **`CACHE`** (`sabichao-vN`) só com a casca versionada (HTML/CSS/JS/fontes/ícones
-  e `manifest.comum.json`) e **`sabichao-audio`** (JGP-45) para a biblioteca de áudio
-  (`/assets/audio/…`, conteúdo endereçado por sha1, imutável). `CACHE` sobe a cada alteração ao
-  site: **`sabichao-v18`** na biblioteca de áudio, **`sabichao-v19`** com a roda dentada, a conta
-  de adulto e a opção de áudio, **`sabichao-v20`** com o idioma nas definições e o idioma inicial
-  pelo browser, **`sabichao-v21`** com o ranking público e as contas online (`/api/` nunca entra
-  na cache), **`sabichao-v22`** com a biblioteca PT-PT regenerada (OmniVoice),
-  **`sabichao-v23`** com as 44 frases `A_voz_pais` (JGP-43), **`sabichao-v24`** com os manifests
-  por jogo (`manifest.comum.json` entra no `ASSETS` de precache, 6 699 B; os
+  e `manifest.comum.json`) e **`sabichao-audio-v2`** (JGP-45; v2 desde o JGP-50) para a
+  biblioteca de áudio (`/assets/audio/…`, conteúdo endereçado por sha1). `CACHE` sobe a cada
+  alteração ao site: **`sabichao-v18`** na biblioteca de áudio, **`sabichao-v19`** com a roda
+  dentada, a conta de adulto e a opção de áudio, **`sabichao-v20`** com o idioma nas definições
+  e o idioma inicial pelo browser, **`sabichao-v21`** com o ranking público e as contas online
+  (`/api/` nunca entra na cache), **`sabichao-v22`** com a biblioteca PT-PT regenerada
+  (OmniVoice), **`sabichao-v23`** com as 44 frases `A_voz_pais` (JGP-43), **`sabichao-v24`** com
+  os manifests por jogo (`manifest.comum.json` entra no `ASSETS` de precache, 6 699 B; os
   `manifest.<jogo>.json` e os MP3 ficam em cache on-demand), **`sabichao-v25`** com a cache de
   áudio persistente e o prefetch do jogo (JGP-45), **`sabichao-v26`** com a velocidade da fala
-  e o botão de silenciar (JGP-46) e **`sabichao-v27`** com a biblioteca EN (`manifest.comum.json`
-  EN também entra no `ASSETS` de precache; JGP-47).
-- No `activate`, as versões antigas de `CACHE` são apagadas, mas **`sabichao-audio` nunca é**;
-  o áudio que estava nas caches versionadas antigas (v24 e anteriores guardavam os MP3 na cache
-  de casca) é copiado para `sabichao-audio` antes de a cache velha ser apagada.
+  e o botão de silenciar (JGP-46), **`sabichao-v27`** com a biblioteca EN (`manifest.comum.json`
+  EN também entra no `ASSETS` de precache; JGP-47) e **`sabichao-v28`** com a biblioteca PT-PT
+  Edge TTS (JGP-50) e **`sabichao-v29`** (JGP-52).
+- **Mudar o conteúdo dos MP3 obriga a reapontar `AUDIO_CACHE`** (JGP-50): o áudio é
+  endereçado pelo `sha1` da frase, por isso quando a **voz** muda os URLs ficam iguais mas o
+  conteúdo muda — uma cache persistente antiga serviria sempre a voz velha em cache-first. Por
+  isso a cache de áudio passou a **`sabichao-audio-v2`**: no `activate`, todas as caches que não
+  sejam `CACHE` nem `AUDIO_CACHE` (incluindo a antiga **`sabichao-audio`** da voz OmniVoice e as
+  caches de casca antigas) são **apagadas**; deixa de haver migração de áudio antigo. Num bump
+  normal de `CACHE` (ex.: v28→v29) a `sabichao-audio-v2` mantém-se (o áudio ouvido fica em cache
+  entre versões da casca).
 - Os 6 841 MP3 PT e os 7 432 MP3 EN **não** entram no `ASSETS` de precache: o handler de `fetch` (cache-first)
-  procura primeiro em `sabichao-audio` e depois na `CACHE` de casca (compatibilidade), e guarda
-  as respostas 200 inteiras do site em `sabichao-audio` (áudio) ou em `CACHE` (casca). O
+  procura primeiro em `sabichao-audio-v2` e depois na `CACHE` de casca (compatibilidade), e guarda
+  as respostas 200 inteiras do site em `sabichao-audio-v2` (áudio) ou em `CACHE` (casca). O
   elemento `<audio>` pede com `Range`: se não estiver em cache, o SW vai à rede **sem `Range`**
   (um 206 parcial não entra no Cache Storage) e guarda o 200. `/api/` nunca é intercetado nem
   guardado. O jogo continua a abrir offline (com o comum em precache) e o áudio ouvido fica em
@@ -353,7 +476,7 @@ parciais EN estão na tabela da [Biblioteca EN](#biblioteca-en-inglês-jgp-47).
 - **Prefetch ao entrar num jogo (JGP-45):** depois de o `manifest.<jogo>.json` chegar,
   `prefetchJogo(jogo)` em `assets/app.js` pede em fundo os MP3 desse manifest com `fetch(url)`
   (sem `Range`), 3 em paralelo e arranque por `requestIdleCallback` (fallback `setTimeout`); o
-  SW guarda-os em `sabichao-audio`. Não bloqueia o jogo nem o `min` de `say()`, falhas são
+  SW guarda-os em `sabichao-audio-v2`. Não bloqueia o jogo nem o `min` de `say()`, falhas são
   ignoradas, para quando o jogo fecha (`goHome`/`chooseGame`/`openModo`/`openRanking`/`abrirOnb`)
   ou se abre outro jogo, e não corre com `navigator.connection.saveData` ou `effectiveType`
   `2g`/`slow-2g`.
@@ -444,12 +567,13 @@ JGP-46 acrescentou 4 e JGP-47 acrescentou 8 (2 estáticos EN + 6 de app EN):
   `axe-playwright-audio-en-{home,jogo}-<viewport>.json`).
 
 `tests/pwa.spec.ts` cobre o próprio `sw.js` (JGP-45, harness Node `tests/sw-harness.ts` que corre
-o ficheiro real com Cache Storage/`fetch` simulados, 3 testes novos): bump de `CACHE` entre duas
-versões (v27→v28→v29) preserva `sabichao-audio`, migra o áudio que estava nas caches de casca
-antigas e apaga-as; `Range` pede o ficheiro inteiro sem `Range`, guarda o 200 em
-`sabichao-audio`, serve cache-first; um 206 parcial não é guardado; uma entrada antiga na
-`CACHE` de casca continua a ser servida; `/api/` não é intercetado. O precache da casca inclui
-os dois manifest comum (PT e EN).
+o ficheiro real com Cache Storage/`fetch` simulados, 3 testes): bump de `CACHE` entre duas
+versões (v28→v29→v30) preserva `sabichao-audio-v2`; `Range` pede o ficheiro inteiro sem `Range`,
+guarda o 200 em `sabichao-audio-v2`, serve cache-first; um 206 parcial não é guardado; uma
+entrada antiga na `CACHE` de casca continua a ser servida; `/api/` não é intercetado. JGP-50:
+as caches antigas (casca e a `sabichao-audio` da voz OmniVoice) são apagadas no `activate` e
+não há migração de áudio velho; a biblioteca `sabichao-audio-v2` sobrevive aos bumps de
+`CACHE`. O precache da casca inclui os dois manifest comum (PT e EN).
 
 Os testes que atrasam/abortam manifests usam `test.use({ serviceWorkers: 'block' })`: com o SW
 a controlar a página, `page.route` não vê os pedidos que ele faz (cache-first).
@@ -465,6 +589,12 @@ env -u PYTHONPATH npx playwright test tests/audio.spec.ts
 ```
 
 ## QA de conteúdo por ASR (JGP-48)
+
+> **Nota (JGP-50):** este QA foi feito sobre a biblioteca **OmniVoice/Dora**; em 18/Dez a
+> biblioteca PT foi regenerada toda com Edge TTS `pt-PT-DuarteNeural` (ver
+> [Biblioteca PT-PT com Edge TTS](#biblioteca-pt-pt-com-edge-tts-jgp-50), onde está a amostra
+> dirigida de pronúncia com a voz nova). Os números abaixo não se aplicam à voz nova; o QA em
+> lote pode ser re-corrido com `asr_qa.py run` (o jsonl antigo fica como histórico).
 
 Verificação automática do **conteúdo** dos MP3 PT-PT com `faster-whisper large-v3` (int8, CPU)
 empacotado em janelas de ~29 s com alinhamento DP dos segmentos. Relatório completo:
@@ -514,8 +644,9 @@ MP3 em `docs/audit/audio-asr-2026-12-17.jsonl`, 6 841 linhas — reaproveitávei
    tools/audio/phrases_en.json --manifest assets/audio/en/manifest.json --out assets/audio/en`
    (EN, e `--check`) e `python3 -m unittest discover -s tools/audio -p 'test_*.py'`.
 6. Subir `CACHE` em `sw.js` se a biblioteca mudou de forma visível (frases novas/regravadas) e
-   sempre que `app.js`/`sw.js` mudam de comportamento; `sabichao-audio` não é versionada nem
-   apagada nos bumps (`sabichao-v27` no JGP-47).
+   sempre que `app.js`/`sw.js` mudam de comportamento. Se o **conteúdo** dos MP3 mudou (ex.: voz
+   nova), reapontar `AUDIO_CACHE` em `sw.js` (`sabichao-audio` → `sabichao-audio-v2`; as caches
+   antigas são apagadas no `activate`); `sabichao-v28` no JGP-50.
 7. `python3 android-app/tool/sync_web_assets.py` e `--check` (o APK embute as bibliotecas — rebuild
-   do APK se o áudio mudou; o APK 1.0.4 já tem PT 6 841 + EN 7 432).
+   do APK se o áudio mudou; o próximo rebuild do APK (1.0.5+) embute PT Edge TTS 6 841 + EN 7 432).
 8. QA: `env -u PYTHONPATH npx playwright test tests/audio.spec.ts` e a suite completa.

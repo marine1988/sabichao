@@ -2,14 +2,16 @@
    Objetivo: o jogo abre e funciona sem rede, tal como em file://.
    Ao mudar ficheiros, subir a versão em CACHE para os clientes apanharem a nova cópia.
 
-   Duas caches separadas (JGP-45):
+   Duas caches separadas (JGP-45; áudio revisto no JGP-50):
    - CACHE (sabichao-vN): só a casca versionada (HTML/CSS/JS/fontes/ícones + manifest comum).
      Quando CACHE sobe, as versões antigas são apagadas.
-   - AUDIO_CACHE ('sabichao-audio'): biblioteca de áudio (manifests e MP3), conteúdo
-     endereçado por sha1 e imutável — NUNCA é apagada num bump de CACHE. As entradas de
-     áudio que estavam nas caches versionadas antigas são migradas para aqui no activate. */
-const CACHE = 'sabichao-v28';
-const AUDIO_CACHE = 'sabichao-audio';
+   - AUDIO_CACHE ('sabichao-audio-v2'): biblioteca de áudio (manifests e MP3), conteúdo
+     endereçado por sha1. É persistente entre bumps de CACHE (não é apagada quando a casca
+     muda), mas TEM de ser reapontada quando o conteúdo dos MP3 muda (JGP-50: voz PT trocada
+     de OmniVoice/Dora para Edge TTS pt-PT; a 'sabichao-audio' antiga é apagada no activate,
+     senão os clientes existentes continuariam a ouvir a voz velha em cache-first). */
+const CACHE = 'sabichao-v29';
+const AUDIO_CACHE = 'sabichao-audio-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -35,25 +37,11 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    /* apaga as caches de casca antigas (sabichao-vNN), mas nunca a cache de áudio;
-       antes de apagar cada versão antiga, salva o áudio que lá esteja (v23/v24 e anteriores
-       guardavam os MP3 na cache de casca) para a biblioteca persistente. */
+    /* apaga as caches antigas (casca sabichao-vNN e a antiga cache de áudio 'sabichao-audio'
+       da voz OmniVoice, JGP-50); a cache de áudio nova nunca é apagada num bump de CACHE. */
     const keys = await caches.keys();
     for (const k of keys) {
       if (k === CACHE || k === AUDIO_CACHE) continue;
-      try {
-        const velha = await caches.open(k);
-        for (const req of await velha.keys()) {
-          let u;
-          try { u = new URL(req.url); } catch (e) { continue; }
-          if (!u.pathname.includes('/assets/audio/')) continue;
-          /* só cria sabichao-audio se houver mesmo áudio para migrar */
-          const audio = await caches.open(AUDIO_CACHE);
-          if (await audio.match(req, { ignoreSearch: true })) continue;
-          const res = await velha.match(req);
-          if (res && res.status === 200) await audio.put(req, res);
-        }
-      } catch (e) {}
       await caches.delete(k);
     }
     /* recheio de segurança: se a cache de casca ficou incompleta (navegador que apagou dados,
@@ -73,7 +61,7 @@ self.addEventListener('fetch', event => {
   if (url.pathname.startsWith('/api/')) return;
 
   /* cache-first também para assets/audio/ (manifests e MP3), agora na cache dedicada
-     sabichao-audio (primeiro) e na CACHE de casca por compatibilidade com arranques antigos.
+     sabichao-audio-v2 (primeiro) e na CACHE de casca por compatibilidade com arranques antigos.
      O prefetch do jogo (app.js) e os pedidos do <audio> guardam aqui os ficheiros à medida
      que são pedidos; os 6,8k ficheiros não entram no ASSETS de precache.
      O elemento <audio> pede com Range: se não estiver em cache, vai-se buscar o ficheiro

@@ -14,6 +14,11 @@ import { falado, GAMES, gotoHome, openParents, startGame, stubVoz, swCacheVersio
  */
 const OUT = join(process.cwd(), 'docs', 'audit')
 const SW_CACHE = swCacheVersion()
+/** Cache de áudio do SW (const AUDIO_CACHE em sw.js; v2 desde o JGP-50). */
+const AUDIO_CACHE = /const AUDIO_CACHE = '([^']+)'/.exec(
+  readFileSync(join(process.cwd(), 'sw.js'), 'utf8'),
+)?.[1]
+if (!AUDIO_CACHE) throw new Error('const AUDIO_CACHE não encontrado em sw.js')
 const AUDIO_DIR = join(process.cwd(), 'assets', 'audio', 'pt')
 const INVENTARIO = JSON.parse(
   readFileSync(join(process.cwd(), 'tools', 'audio', 'phrases_pt.json'), 'utf8'),
@@ -492,7 +497,7 @@ test.describe('Biblioteca de áudio PT-PT', () => {
     )
 
     const doc = readFileSync(join(process.cwd(), 'docs', 'audio.md'), 'utf8')
-    for (const marca of ['6 841', '76 502 880', '32 kbps', 'manifest.json']) {
+    for (const marca of ['6 841', '110 433 888', '32 kbps', 'manifest.json', 'pt-PT-DuarteNeural']) {
       expect(doc, `docs/audio.md contém «${marca}»`).toContain(marca)
     }
   })
@@ -820,12 +825,15 @@ test.describe('Biblioteca de áudio PT-PT', () => {
     await startGame(page, 'formas')
     const rels = [...urlsDoParcial('formas')]
     const naCache = () =>
-      page.evaluate(async (urls) => {
-        const c = await caches.open('sabichao-audio')
-        let n = 0
-        for (const u of urls) if (await c.match(new URL(u, location.href).href, { ignoreSearch: true })) n++
-        return n
-      }, rels)
+      page.evaluate(
+        async ({ urls, cacheName }) => {
+          const c = await caches.open(cacheName)
+          let n = 0
+          for (const u of urls) if (await c.match(new URL(u, location.href).href, { ignoreSearch: true })) n++
+          return n
+        },
+        { urls: rels, cacheName: AUDIO_CACHE },
+      )
     await expect.poll(naCache, { timeout: 20_000 }).toBe(rels.length)
 
     await context.setOffline(true)

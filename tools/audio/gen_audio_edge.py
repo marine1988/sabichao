@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
-"""Gera a biblioteca de áudio EN do Sabichão com Edge TTS (Microsoft Neural voices).
+"""Gera a biblioteca de áudio do Sabichão com Edge TTS (Microsoft Neural voices).
 
-Alternativa ao gen_audio_omnivoice.py para inglês: vozes neurais nativas en-GB (sem GPU,
-sem VoiceStudio). Requer `edge-tts` (pip/uv) e `ffmpeg`.
+Vozes neurais nativas gratuitas (sem GPU, sem VoiceStudio/clonagem):
+- EN (default): `en-GB-SoniaNeural` → `assets/audio/en/`
+- PT-PT (`--lang pt`): `pt-PT-DuarteNeural` → `assets/audio/pt/` (escolhida contra
+  `pt-PT-RaquelNeural` via Whisper; ver docs/audio.md, secção JGP-50)
 
-  edge-tts --list-voices | grep en-GB
-  uv run --with edge-tts python tools/audio/gen_audio_edge.py --inventory tools/audio/phrases_en.json --out assets/audio/en
+Requer `edge-tts` >= 7.4.2 (a 7.3.1 falha ~50% dos pedidos com `NoAudioReceived` em
+vozes como `pt-PT-RaquelNeural`; a 7.4.1+ deteta o fecho precoce do websocket e
+repete o pedido) e `ffmpeg`:
 
-Cada frase vira `assets/audio/en/<sha1(frase)>.mp3` (MP3 mono 32 kbps 48 kHz, loudnorm
--16 LUFS, igual à biblioteca PT). Idempotente e retomável: salta ficheiros existentes não
-vazios (use --force para refazer); no fim reescreve `manifest.json` com as frases cujos
-ficheiros existem, no mesmo formato do PT: { "<sha1>": "<caminho relativo>" }.
+  uv run --with 'edge-tts==7.4.2' python tools/audio/gen_audio_edge.py --lang pt --workers 16
+
+Cada frase vira `<out>/<sha1(frase)>.mp3` (MP3 mono 48 kHz 32 kbps, loudnorm
+-16 LUFS, igual às duas bibliotecas). Idempotente e retomável: salta ficheiros
+existentes não vazios (use `--force` para refazer); no fim reescreve `manifest.json`
+com as frases cujos ficheiros existem, no mesmo formato do PT: { "<sha1>": "<caminho
+relativo>" }.
 """
 from __future__ import annotations
 
@@ -28,10 +34,24 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
-DEFAULT_INV = HERE / "phrases_en.json"
-DEFAULT_OUT = REPO / "assets" / "audio" / "en"
-DEFAULT_VOICE = "en-GB-SoniaNeural"
+SCRATCH = Path.home() / ".hermes/cache/scratch"
 DEFAULT_BITRATE = "32k"
+
+# Idiomas suportados: inventário, pasta de saída, voz e ficheiro de progresso.
+LANG_DEFAULTS: dict[str, dict] = {
+    "en": {
+        "inventory": HERE / "phrases_en.json",
+        "out": REPO / "assets" / "audio" / "en",
+        "voice": "en-GB-SoniaNeural",
+        "progress": SCRATCH / "sabichao-edge-en-progress.json",
+    },
+    "pt": {
+        "inventory": HERE / "phrases_pt.json",
+        "out": REPO / "assets" / "audio" / "pt",
+        "voice": "pt-PT-DuarteNeural",
+        "progress": SCRATCH / "sabichao-edge-pt-progress.json",
+    },
+}
 
 
 def sha1(text: str) -> str:
@@ -103,45 +123,56 @@ def escrever_manifest(out_dir: Path, hashes: dict[str, str]) -> tuple[int, int]:
     return len(entradas), manifest.stat().st_size
 
 
-async def _uma(sem, edge_tts_mod, voice: str, frase: str, destino: Path, bitrate: str, estado: dict) -> bool:
+async def _uma(sem, edge_tts_mod, args, frase: str, destino: Path) -> bool:
+    """Sintetiza uma frase com tentativas (externas + retry interno do edge-tts)."""
     err = None
-    for tent in range(4):
+    for tent in range(max(1, args.attempts)):
         tmpdir = destino.parent / f".edge-{os.getpid()}-{sha1(frase)[:8]}"
         tmp_mp3 = tmpdir / "edge.mp3"
         try:
             tmpdir.mkdir(parents=True, exist_ok=True)
             async with sem:
-                comm = edge_tts_mod.Communicate(frase, voice)
-                await asyncio.wait_for(comm.save(str(tmp_mp3)), timeout=60)
+                try:
+                    comm = edge_tts_mod.Communicate(
+                        frase, args.voice,
+                        max_retries=max(0, args.internal_retries),
+                        retry_delay=args.retry_delay,
+                    )
+                except TypeError:  # edge-tts antiga sem max_retries/retry_delay
+                    comm = edge_tts_mod.Communicate(frase, args.voice)
+                await asyncio.wait_for(comm.save(str(tmp_mp3)), timeout=args.timeout)
             if not tmp_mp3.is_file() or tmp_mp3.stat().st_size == 0:
                 raise RuntimeError("edge-tts devolveu ficheiro vazio")
-            await asyncio.to_thread(mp3_para_saida, tmp_mp3, destino, bitrate=bitrate)
+            await asyncio.to_thread(mp3_para_saida, tmp_mp3, destino, bitrate=args.bitrate)
             return True
         except Exception as e:  # noqa: BLE001
             err = f"{type(e).__name__}: {e}"
-            await asyncio.sleep(1.5 * (tent + 1))
+            await asyncio.sleep(min(5.0, 1.0 + 0.7 * tent))
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
     print(f"ERRO {frase!r}: {err}", file=sys.stderr, flush=True)
     return False
 
 
-async def correr(args, frases: list[str], trabalho: list[tuple[str, str, Path]], hashes: dict[str, str]) -> tuple[int, int, list[str]]:
-    import edge_tts
+async def correr(args, trabalho: list[tuple[str, str, Path]]) -> tuple[int, int, list[str]]:
+    try:
+        import edge_tts
+    except ImportError:
+        raise SystemExit(
+            "edge-tts não está instalado; correr com: uv run --with 'edge-tts==7.4.2' python ..."
+        )
 
     sem = asyncio.Semaphore(max(1, args.workers))
     feitos = 0
     falhados: list[str] = []
-    bytes_gerados = 0
     t0 = time.time()
     tarefas = []
-    for idx, (h, frase, destino) in enumerate(trabalho):
-        tarefas.append(_uma(sem, edge_tts, args.voice, frase, destino, args.bitrate, {}))
+    for h, frase, destino in trabalho:
+        tarefas.append(_uma(sem, edge_tts, args, frase, destino))
     for fut in asyncio.as_completed(tarefas):
         ok = await fut
         if ok:
             feitos += 1
-            # bytes contados no fim (mp3s existentes)
         else:
             falhados.append("?")
         if feitos and feitos % 100 == 0:
@@ -153,7 +184,7 @@ async def correr(args, frases: list[str], trabalho: list[tuple[str, str, Path]],
                 args.progress.parent.mkdir(parents=True, exist_ok=True)
                 args.progress.write_text(json.dumps({
                     "done": feitos, "failed": len(falhados), "total": len(trabalho),
-                    "elapsed_s": round(dt), "rate_per_s": round(ritmo, 2)}), encoding="utf-8")
+                    "voice": args.voice, "elapsed_s": round(dt), "rate_per_s": round(ritmo, 2)}), encoding="utf-8")
             except OSError:
                 pass
     bytes_gerados = sum(p.stat().st_size for _, _, p in trabalho if p.is_file())
@@ -162,25 +193,37 @@ async def correr(args, frases: list[str], trabalho: list[tuple[str, str, Path]],
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--inventory", type=Path, default=DEFAULT_INV)
-    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    ap.add_argument("--voice", default=os.environ.get("EDGE_VOICE", DEFAULT_VOICE))
+    ap.add_argument("--lang", choices=sorted(LANG_DEFAULTS), default="en",
+                    help="idioma (default: %(default)s): escolhe inventário, pasta e voz por omissão")
+    ap.add_argument("--inventory", type=Path, default=None)
+    ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--voice", default=None)
     ap.add_argument("--bitrate", default=DEFAULT_BITRATE)
     ap.add_argument("--limit", type=int, default=0, help="gerar só as primeiras N frases (prova)")
     ap.add_argument("--force", action="store_true", help="refazer ficheiros existentes")
     ap.add_argument("--from-index", type=int, default=0, help="começar no índice N (retoma manual)")
     ap.add_argument("--workers", type=int, default=8, help="pedidos em paralelo (default: %(default)s)")
-    ap.add_argument("--progress", type=Path,
-                    default=Path(os.environ.get("SABICHAO_EDGE_PROGRESS",
-                                                str(Path.home() / ".hermes/cache/scratch/sabichao-edge-en-progress.json"))))
+    ap.add_argument("--attempts", type=int, default=5, help="tentativas externas por frase (default: %(default)s)")
+    ap.add_argument("--internal-retries", type=int, default=2,
+                    help="retries internos do edge-tts por tentativa (default: %(default)s)")
+    ap.add_argument("--retry-delay", type=float, default=0.5, help="espera base entre retries internos")
+    ap.add_argument("--timeout", type=float, default=60.0, help="timeout por pedido em segundos")
+    ap.add_argument("--progress", type=Path, default=None)
     args = ap.parse_args()
+
+    cfg = LANG_DEFAULTS[args.lang]
+    args.inventory = args.inventory or cfg["inventory"]
+    out_dir: Path = args.out or cfg["out"]
+    args.voice = args.voice or os.environ.get("EDGE_VOICE") or cfg["voice"]
+    args.progress = args.progress or Path(
+        os.environ.get("SABICHAO_EDGE_PROGRESS", str(cfg["progress"])))
+    out_dir = Path(out_dir)
 
     frases = load_phrases(args.inventory)
     if args.limit > 0:
         frases = frases[: args.limit]
     if args.from_index:
         frases = frases[args.from_index:]
-    out_dir: Path = args.out
     out_dir.mkdir(parents=True, exist_ok=True)
 
     try:
@@ -200,15 +243,22 @@ def main() -> int:
         trabalho.append((h, frase, destino))
 
     total = len(hashes)
-    print(f"inventário: {total} frases únicas; a gerar {len(trabalho)} (edge-tts {args.voice}, {args.bitrate}) → {out_dir}", flush=True)
+    print(
+        f"[{args.lang}] inventário: {total} frases únicas; a gerar {len(trabalho)} "
+        f"(edge-tts {args.voice}, {args.bitrate}) → {out_dir}",
+        flush=True,
+    )
     t0 = time.time()
     if trabalho:
-        feitos, bytes_gerados, falhados = asyncio.run(correr(args, frases, trabalho, hashes))
+        feitos, bytes_gerados, falhados = asyncio.run(correr(args, trabalho))
         n_falhados = len(trabalho) - feitos
     else:
         feitos, bytes_gerados, n_falhados = 0, 0, 0
     if n_falhados:
-        print(f"{n_falhados} frase(s) falharam; manifest fica sem elas (re-executar retoma)", file=sys.stderr)
+        print(
+            f"{n_falhados} frase(s) falharam; manifest fica sem elas (re-executar retoma)",
+            file=sys.stderr,
+        )
 
     n_manifest, b_manifest = escrever_manifest(out_dir, hashes)
     mp3s = sorted(out_dir.glob("*.mp3"))
