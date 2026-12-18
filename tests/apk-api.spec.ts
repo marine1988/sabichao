@@ -192,7 +192,8 @@ test.describe('APK Android — API de produção via shim de fetch', () => {
       const S = (0, eval)('S') as { players: { online?: unknown }[] }
       return S.players.map((p) => p.online ?? null)
     })
-    expect(online).toEqual([null, null])
+    // sem a apresentação a criar jogadores, há só o Jogador 1 por omissão
+    expect(online).toEqual([null])
 
     // os pedidos falhados foram todos para a API de produção (nunca para o servidor local)
     expect(pedidos.length).toBeGreaterThan(0)

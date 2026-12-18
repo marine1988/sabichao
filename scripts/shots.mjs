@@ -21,9 +21,12 @@ function ligarErros(page, tag) {
     if (m.type() === 'error') problemas.push(`${tag} console.error: ${m.text()}`)
   })
   page.on('pageerror', (e) => problemas.push(`${tag} pageerror: ${e.message}`))
-  page.on('requestfailed', (r) =>
-    problemas.push(`${tag} requestfailed: ${r.url()} — ${r.failure()?.errorText ?? '?'}`),
-  )
+  page.on('requestfailed', (r) => {
+    // o prefetch do áudio é cancelado pela navegação entre ecrãs: um ERR_ABORTED em
+    // /assets/audio/ é esperado e não é um pedido falhado a sério
+    if (r.failure()?.errorText === 'net::ERR_ABORTED' && r.url().includes('/assets/audio/')) return
+    problemas.push(`${tag} requestfailed: ${r.url()} — ${r.failure()?.errorText ?? '?'}`)
+  })
 }
 
 /** Responde a uma ronda de companhia no Caça às Letras e espera pela ronda seguinte ou pelo fim. */
@@ -83,29 +86,15 @@ for (const [w, h] of SIZES) {
   })
   const ver = (sel) => page.locator(sel).first().isVisible()
 
-  // 0. onboarding (primeira utilização, com os três passos)
+  // 0. apresentação de entrada (primeira utilização): um só ecrã, sem perguntas
   await page.goto(BASE + '/', { waitUntil: 'load' })
   await page.evaluate(() => document.fonts.ready)
   await page.locator('#onboarding').waitFor({ state: 'visible' })
   await page.waitForTimeout(400)
-  await page.screenshot({ path: `${OUT}/sabichao-onboarding-1-${tag}.png` })
-
-  await page.getByRole('radio', { name: 'Duas crianças' }).check()
-  await page.locator('#onbSeguir').click()
-  await page.locator('#onbNome0').fill('Xavier')
-  await page.locator('#onbNome1').fill('Maria')
-  await page.locator('.onbPessoa').nth(1).locator('button[data-sexo="f"]').click()
-  await page.waitForTimeout(250)
-  await page.screenshot({ path: `${OUT}/sabichao-onboarding-2-${tag}.png` })
-
-  await page.locator('#onbSeguir').click()
-  // cada criança com a sua idade: Xavier 7+, Maria 3-4
-  await page.locator('.onbIdade').nth(0).getByRole('radio', { name: '7 anos ou mais' }).check()
-  await page.locator('.onbIdade').nth(1).getByRole('radio', { name: '3 a 4 anos' }).check()
-  await page.waitForTimeout(250)
-  await page.screenshot({ path: `${OUT}/sabichao-onboarding-3-${tag}.png` })
-  await page.locator('#onbSeguir').click()
-  await page.waitForTimeout(600)
+  await page.screenshot({ path: `${OUT}/sabichao-onboarding-${tag}.png` })
+  await page.locator('#onbComecar').click()
+  await page.locator('#inicio').waitFor({ state: 'visible' })
+  await page.waitForTimeout(400)
 
   // 1. página inicial
   await page.screenshot({ path: `${OUT}/sabichao-home-${tag}.png` })
@@ -119,13 +108,18 @@ for (const [w, h] of SIZES) {
   await page.locator('#rankVoltar').click()
   await page.waitForTimeout(300)
 
-  // 2. ecrã de modo + ecrã de jogo
+  // 2. ecrã de modo → escolha de quem joga sozinho (o 1.º nome é escrito aqui) → jogo
   await page.locator('#entrada a[href="#letras"]').click()
   await page.locator('#modo').waitFor({ state: 'visible' })
   await page.waitForTimeout(250)
   await page.screenshot({ path: `${OUT}/sabichao-modo-${tag}.png` })
   await page.locator('#modoSozinho').click()
-  if (await ver('#jogadores button.jogador')) await page.locator('#jogadores button.jogador').first().click()
+  await page.locator('#escolha').waitFor({ state: 'visible' })
+  await page.waitForTimeout(250)
+  await page.screenshot({ path: `${OUT}/sabichao-escolha-${tag}.png` })
+  await page.locator('#escolhaNome').fill('Xavier')
+  await page.locator('#escolhaAdd').click()
+  await page.locator('#jogo').waitFor({ state: 'visible' })
   await page.waitForTimeout(900)
   await page.screenshot({ path: `${OUT}/sabichao-jogo-${tag}.png` })
 
@@ -204,6 +198,9 @@ for (const [w, h] of SIZES) {
   await page.screenshot({ path: `${OUT}/sabichao-companhia-modo-${tag}.png` })
   await page.locator('#modoCompanhia').click()
   await page.locator('#companhia').waitFor({ state: 'visible' })
+  // Xavier já está guardado; Maria é escrita aqui mesmo, no ecrã de quem joga
+  await page.locator('#quemNome').fill('Maria')
+  await page.locator('#quemAdd').click()
   await page.waitForTimeout(300)
   await page.screenshot({ path: `${OUT}/sabichao-companhia-escolha-${tag}.png` })
   await page.locator('#quemComecar').click()
@@ -220,7 +217,7 @@ for (const [w, h] of SIZES) {
   await page.locator('#entrada a[href="#contar"]').click()
   await page.locator('#modo').waitFor({ state: 'visible' })
   await page.locator('#modoSozinho').click()
-  if (await ver('#jogadores button.jogador')) await page.locator('#jogadores button.jogador').first().click()
+  await page.locator('#jogadores button.jogador').first().click()
   await page.locator('#jogo').waitFor()
   for (let ronda = 0; ronda < 8; ronda++) {
     if (await ver('#fim')) break
@@ -276,46 +273,34 @@ for (const [w, h] of SIZES) {
     await page.locator(`#entrada a[href="#${jogo}"]`).click()
     await page.waitForSelector('#modo:not([hidden])')
     await page.locator('#modoSozinho').click()
-    if (await ver('#escolha')) await page.locator('#jogadores button.jogador').first().click()
+    await page.locator('#jogadores button.jogador').first().click()
     await page.locator('#jogo').waitFor()
     await page.waitForTimeout(700)
     await page.screenshot({ path: `${OUT}/sabichao-${jogo}-${tag}.png` })
   }
 
-  // 8. Quatro crianças: questionário 1–4, modo sem «Contas» e «Quem joga?» a 4
+  // 8. Quatro jogadores: apresentação → início → modo sem «Contas» → «Quem joga?» a 4
   {
     const ctx4 = await browser.newContext({ viewport: { width: w, height: h }, locale: 'pt-PT' })
     const p4 = await ctx4.newPage()
-    ligarErros(p4, `${tag} (4 crianças)`)
+    ligarErros(p4, `${tag} (4 jogadores)`)
     await p4.goto(BASE + '/', { waitUntil: 'load' })
     await p4.evaluate(() => document.fonts.ready)
     await p4.locator('#onboarding').waitFor({ state: 'visible' })
-    await p4.getByRole('radio', { name: 'Quatro crianças' }).check()
-    await p4.waitForTimeout(300)
-    await p4.screenshot({ path: `${OUT}/sabichao-onboarding-quatro-1-${tag}.png` })
-    await p4.locator('#onbSeguir').click()
-    const nomes4 = ['Xavier', 'Maria', 'Rita', 'João']
-    for (let i = 0; i < 4; i++) await p4.locator(`#onbNome${i}`).fill(nomes4[i])
-    await p4.locator('.onbPessoa').nth(1).locator('button[data-sexo="f"]').click()
-    await p4.locator('.onbPessoa').nth(2).locator('button[data-sexo="f"]').click()
-    await p4.waitForTimeout(250)
-    await p4.screenshot({ path: `${OUT}/sabichao-onboarding-quatro-2-${tag}.png` })
-    await p4.locator('#onbSeguir').click()
-    await p4.locator('.onbIdade').nth(0).getByRole('radio', { name: '7 anos ou mais' }).check()
-    await p4.locator('.onbIdade').nth(3).getByRole('radio', { name: '3 a 4 anos' }).check()
-    await p4.waitForTimeout(250)
-    await p4.screenshot({ path: `${OUT}/sabichao-onboarding-quatro-3-${tag}.png` })
-    await p4.locator('#onbSeguir').click()
+    await p4.locator('#onbComecar').click()
     await p4.locator('#inicio').waitFor({ state: 'visible' })
-    await p4.waitForTimeout(400)
     // ecrã de modo: só «Sozinho» e «Com companhia» (sem «Contas»)
     await p4.locator('#entrada a[href="#letras"]').click()
     await p4.locator('#modo').waitFor({ state: 'visible' })
     await p4.waitForTimeout(250)
     await p4.screenshot({ path: `${OUT}/sabichao-modo-sem-contas-${tag}.png` })
-    // «Quem joga?» com as quatro crianças selecionadas
+    // «Quem joga?»: os quatro nomes escrevem-se aqui, um a um (o 1.º dá nome ao Jogador 1)
     await p4.locator('#modoCompanhia').click()
     await p4.locator('#companhia').waitFor({ state: 'visible' })
+    for (const nome of ['Xavier', 'Maria', 'Rita', 'João']) {
+      await p4.locator('#quemNome').fill(nome)
+      await p4.locator('#quemAdd').click()
+    }
     await p4.waitForTimeout(250)
     await p4.screenshot({ path: `${OUT}/sabichao-companhia-4-${tag}.png` })
     await ctx4.close()

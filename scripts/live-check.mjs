@@ -1,4 +1,4 @@
-// Verificação do site em produção: sabichão no ar, catorze jogos, onboarding, modo e companhia.
+// Verificação do site em produção: sabichão no ar, catorze jogos, apresentação, modo e companhia.
 // Uso: node scripts/live-check.mjs [URL] [pasta-de-saída]
 // Falha (exit 1) se houver erros de consola, pedidos falhados ou contagens erradas.
 import { chromium } from '@playwright/test'
@@ -26,16 +26,17 @@ for (const [w, h] of SIZES) {
     if (m.type() === 'error') problemas.push(`${tag} console.error: ${m.text()}`)
   })
   page.on('pageerror', (e) => problemas.push(`${tag} pageerror: ${e.message}`))
-  page.on('requestfailed', (r) =>
-    problemas.push(`${tag} requestfailed: ${r.url()} — ${r.failure()?.errorText ?? '?'}`),
-  )
+  page.on('requestfailed', (r) => {
+    // prefetch de áudio cancelado pela navegação entre ecrãs (ERR_ABORTED) não é erro
+    if (r.failure()?.errorText === 'net::ERR_ABORTED' && r.url().includes('/assets/audio/')) return
+    problemas.push(`${tag} requestfailed: ${r.url()} — ${r.failure()?.errorText ?? '?'}`)
+  })
 
-  // 1. primeira utilização: o questionário aparece antes da página inicial
+  // 1. primeira utilização: a apresentação curta (sem perguntas) aparece antes da página inicial
   await page.goto(BASE + '/', { waitUntil: 'load' })
   await page.locator('#onboarding').waitFor({ state: 'visible', timeout: 15_000 })
   await page.screenshot({ path: `${OUT}/live-sabichao-onboarding-${tag}.png` })
-  // Saltar usa os valores por omissão: duas crianças, 5–6 anos (já podem jogar com companhia)
-  await page.locator('#onbSaltar').click()
+  await page.locator('#onbComecar').click()
 
   // 2. página inicial com os catorze jogos
   await page.locator('#inicio').waitFor({ state: 'visible' })
@@ -49,9 +50,8 @@ for (const [w, h] of SIZES) {
   await page.locator('#entrada a[href="#memoria"]').click()
   await page.locator('#modo').waitFor({ state: 'visible' })
   await page.locator('#modoSozinho').click()
-  if (await page.locator('#escolha').isVisible()) {
-    await page.locator('#jogadores button.jogador').first().click()
-  }
+  await page.locator('#escolha').waitFor({ state: 'visible' })
+  await page.locator('#jogadores button.jogador').first().click()
   await page.locator('#jogo').waitFor({ state: 'visible' })
   const cartas = await page.locator('#opcoes .carta').count()
   if (cartas < 8) problemas.push(`${tag} memória com ${cartas} cartas (esperava ≥8)`)
@@ -66,9 +66,8 @@ for (const [w, h] of SIZES) {
     await page.locator(`#entrada a[href="#${id}"]`).click()
     await page.locator('#modo').waitFor({ state: 'visible' })
     await page.locator('#modoSozinho').click()
-    if (await page.locator('#escolha').isVisible()) {
-      await page.locator('#jogadores button.jogador').first().click()
-    }
+    await page.locator('#escolha').waitFor({ state: 'visible' })
+    await page.locator('#jogadores button.jogador').first().click()
     await page.locator('#jogo').waitFor({ state: 'visible' })
     await page.locator('#opcoes > *').first().waitFor({ state: 'visible', timeout: 10_000 })
     const opcoesJogo = await page.locator('#opcoes > *').count()
@@ -89,8 +88,12 @@ for (const [w, h] of SIZES) {
   await page.screenshot({ path: `${OUT}/live-sabichao-modo-${tag}.png` })
   await page.locator('#modoCompanhia').click()
   await page.locator('#companhia').waitFor({ state: 'visible', timeout: 15_000 })
+  // o nome do segundo jogador escreve-se aqui mesmo, no ecrã de quem joga
+  const antes = await page.locator('#quemLista .quemJogador').count()
+  await page.locator('#quemNome').fill('QA')
+  await page.locator('#quemAdd').click()
   const jogadores = await page.locator('#quemLista .quemJogador').count()
-  if (jogadores < 2) problemas.push(`${tag} companhia com ${jogadores} jogadores (esperava ≥2)`)
+  if (jogadores < 2) problemas.push(`${tag} companhia com ${jogadores} jogadores (esperava ≥2, antes ${antes})`)
 
   await ctx.close()
 }

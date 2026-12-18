@@ -49,7 +49,12 @@ letra» do painel dos pais diz ao escolher a letra e ao testar uma forma (`falar
 - prompts do **Começa Por…** com listas de 3–4 palavras (~91 milhões de combinações: 912 720
   nos níveis 1–2 + 89 295 360 no nível 3; inviável pré-gerar);
 - frases com **nomes de jogadores** (`vez`, `menu`, `fimS`, `fimT`, `dueloVenceu`, prompts em
-  modo companhia) — os nomes são livres (até 4 jogadores, `NOME_MAX=12`).
+  modo companhia) — os nomes são livres (até 4 jogadores, `NOME_MAX=12`);
+- as frases novas da entrada e escolha de jogadores (JGP-51): a apresentação (`onbSub`) e o
+  aviso novo de «faltam jogadores» (`duelFaltam`). As frases antigas do questionário de três
+  passos e do aviso anterior continuam na biblioteca e no inventário (`A_fixas`, como legado)
+  para os MP3/manifests PT/EN ficarem intactos; o ecrã de escolha (`Quem joga sozinho?`, campo
+  «Nome do jogador», «Adicionar jogador») não é falado.
 
 ## Gerador (`tools/audio/gen_audio.py`)
 

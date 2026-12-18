@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-18T01:35:54.964Z",
+  "timestamp": "2026-12-18T19:16:36.748Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -926,9 +926,49 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 3 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i></button>",
           "target": [
             "#nivel"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
           ]
         },
         {
@@ -1006,9 +1046,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"diamante\"><span class=\"emoji\">💎</span><span class=\"palavra\"><b>d</b>iamante</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"diamante\"]"
           ]
         },
         {
@@ -1046,9 +1086,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"rosa\"><span class=\"emoji\">🌹</span><span class=\"palavra\"><b>r</b>osa</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"baleia\"><span class=\"emoji\">🐳</span><span class=\"palavra\"><b>b</b>aleia</span></button>",
           "target": [
-            "button[aria-label=\"rosa\"]"
+            "button[aria-label=\"baleia\"]"
           ]
         },
         {
@@ -1086,9 +1126,49 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"árvore\"><span class=\"emoji\">🌳</span><span class=\"palavra\"><b>á</b>rvore</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"nuvem\"><span class=\"emoji\">☁️</span><span class=\"palavra\"><b>n</b>uvem</span></button>",
           "target": [
-            "button[aria-label=\"árvore\"]"
+            "button[aria-label=\"nuvem\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "target": [
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -1166,7 +1246,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra B?</div>",
           "target": [
             "#vivo"
           ]
@@ -1220,9 +1300,27 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 3 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i></button>",
           "target": [
             "#nivel"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
           ]
         },
         {
@@ -1256,9 +1354,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"diamante\"><span class=\"emoji\">💎</span><span class=\"palavra\"><b>d</b>iamante</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"diamante\"]"
           ]
         },
         {
@@ -1274,9 +1372,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"rosa\"><span class=\"emoji\">🌹</span><span class=\"palavra\"><b>r</b>osa</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"baleia\"><span class=\"emoji\">🐳</span><span class=\"palavra\"><b>b</b>aleia</span></button>",
           "target": [
-            "button[aria-label=\"rosa\"]"
+            "button[aria-label=\"baleia\"]"
           ]
         },
         {
@@ -1292,9 +1390,27 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"árvore\"><span class=\"emoji\">🌳</span><span class=\"palavra\"><b>á</b>rvore</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"nuvem\"><span class=\"emoji\">☁️</span><span class=\"palavra\"><b>n</b>uvem</span></button>",
           "target": [
-            "button[aria-label=\"árvore\"]"
+            "button[aria-label=\"nuvem\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "target": [
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -1328,7 +1444,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra B?</div>",
           "target": [
             "#vivo"
           ]
@@ -1364,7 +1480,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra B?</div>",
           "target": [
             "#vivo"
           ]
@@ -2702,6 +2818,38 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg>",
+          "target": [
+            "#mudoJogo > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg>",
           "target": [
             "#ajuda > .des"
@@ -3044,9 +3192,27 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 3 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i></button>",
           "target": [
             "#nivel"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
           ]
         },
         {
@@ -3080,9 +3246,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"diamante\"><span class=\"emoji\">💎</span><span class=\"palavra\"><b>d</b>iamante</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"diamante\"]"
           ]
         },
         {
@@ -3098,9 +3264,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"rosa\"><span class=\"emoji\">🌹</span><span class=\"palavra\"><b>r</b>osa</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"baleia\"><span class=\"emoji\">🐳</span><span class=\"palavra\"><b>b</b>aleia</span></button>",
           "target": [
-            "button[aria-label=\"rosa\"]"
+            "button[aria-label=\"baleia\"]"
           ]
         },
         {
@@ -3116,9 +3282,27 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"árvore\"><span class=\"emoji\">🌳</span><span class=\"palavra\"><b>á</b>rvore</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"nuvem\"><span class=\"emoji\">☁️</span><span class=\"palavra\"><b>n</b>uvem</span></button>",
           "target": [
-            "button[aria-label=\"árvore\"]"
+            "button[aria-label=\"nuvem\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "target": [
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -3152,7 +3336,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra B?</div>",
           "target": [
             "#vivo"
           ]
@@ -3188,7 +3372,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra B?</div>",
           "target": [
             "#vivo"
           ]
@@ -3238,7 +3422,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra B?</div>",
           "target": [
             "#vivo"
           ]
@@ -3320,9 +3504,41 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 3 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i></button>",
           "target": [
             "#nivel"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
           ]
         },
         {
@@ -3384,9 +3600,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"diamante\"><span class=\"emoji\">💎</span><span class=\"palavra\"><b>d</b>iamante</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"diamante\"]"
           ]
         },
         {
@@ -3416,9 +3632,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"rosa\"><span class=\"emoji\">🌹</span><span class=\"palavra\"><b>r</b>osa</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"baleia\"><span class=\"emoji\">🐳</span><span class=\"palavra\"><b>b</b>aleia</span></button>",
           "target": [
-            "button[aria-label=\"rosa\"]"
+            "button[aria-label=\"baleia\"]"
           ]
         },
         {
@@ -3448,9 +3664,41 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"árvore\"><span class=\"emoji\">🌳</span><span class=\"palavra\"><b>á</b>rvore</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"nuvem\"><span class=\"emoji\">☁️</span><span class=\"palavra\"><b>n</b>uvem</span></button>",
           "target": [
-            "button[aria-label=\"árvore\"]"
+            "button[aria-label=\"nuvem\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "target": [
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -3512,7 +3760,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra B?</div>",
           "target": [
             "#vivo"
           ]
@@ -3566,9 +3814,27 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 3 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i></button>",
           "target": [
             "#nivel"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
           ]
         },
         {
@@ -3602,9 +3868,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"diamante\"><span class=\"emoji\">💎</span><span class=\"palavra\"><b>d</b>iamante</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"diamante\"]"
           ]
         },
         {
@@ -3620,9 +3886,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"rosa\"><span class=\"emoji\">🌹</span><span class=\"palavra\"><b>r</b>osa</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"baleia\"><span class=\"emoji\">🐳</span><span class=\"palavra\"><b>b</b>aleia</span></button>",
           "target": [
-            "button[aria-label=\"rosa\"]"
+            "button[aria-label=\"baleia\"]"
           ]
         },
         {
@@ -3638,9 +3904,27 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"árvore\"><span class=\"emoji\">🌳</span><span class=\"palavra\"><b>á</b>rvore</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"nuvem\"><span class=\"emoji\">☁️</span><span class=\"palavra\"><b>n</b>uvem</span></button>",
           "target": [
-            "button[aria-label=\"árvore\"]"
+            "button[aria-label=\"nuvem\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "target": [
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -3674,7 +3958,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra B?</div>",
           "target": [
             "#vivo"
           ]
@@ -3782,9 +4066,27 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 3 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i></button>",
           "target": [
             "#nivel"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-label attribute exists and is not empty"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
           ]
         },
         {
@@ -3825,9 +4127,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"diamante\"><span class=\"emoji\">💎</span><span class=\"palavra\"><b>d</b>iamante</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"diamante\"]"
           ]
         },
         {
@@ -3850,9 +4152,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"rosa\"><span class=\"emoji\">🌹</span><span class=\"palavra\"><b>r</b>osa</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"baleia\"><span class=\"emoji\">🐳</span><span class=\"palavra\"><b>b</b>aleia</span></button>",
           "target": [
-            "button[aria-label=\"rosa\"]"
+            "button[aria-label=\"baleia\"]"
           ]
         },
         {
@@ -3875,9 +4177,34 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"árvore\"><span class=\"emoji\">🌳</span><span class=\"palavra\"><b>á</b>rvore</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"nuvem\"><span class=\"emoji\">☁️</span><span class=\"palavra\"><b>n</b>uvem</span></button>",
           "target": [
-            "button[aria-label=\"árvore\"]"
+            "button[aria-label=\"nuvem\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            },
+            {
+              "id": "aria-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-label attribute exists and is not empty"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "target": [
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -4005,6 +4332,46 @@
           "html": "<select id=\"rankJogo\">",
           "target": [
             "#rankJogo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"quemNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#quemNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"escolhaNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#escolhaNome"
           ]
         },
         {
@@ -4197,7 +4564,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Vamos começar?</h1>",
+          "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Olá! Sou o Sabichão</h1>",
           "target": [
             "#onbTitulo"
           ]
@@ -4272,6 +4639,60 @@
           "html": "<h1 id=\"compH\" data-t=\"compH\">Quem joga?</h1>",
           "target": [
             "#compH"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "quemNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"quemNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#quemNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "escolhaH",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h1 id=\"escolhaH\" data-t=\"quemSoH\">Quem joga sozinho?</h1>",
+          "target": [
+            "#escolhaH"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "escolhaNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"escolhaNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#escolhaNome"
           ]
         },
         {
@@ -4692,9 +5113,27 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 3 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i></button>",
           "target": [
             "#nivel"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
           ]
         },
         {
@@ -4728,9 +5167,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"diamante\"><span class=\"emoji\">💎</span><span class=\"palavra\"><b>d</b>iamante</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"diamante\"]"
           ]
         },
         {
@@ -4746,9 +5185,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"rosa\"><span class=\"emoji\">🌹</span><span class=\"palavra\"><b>r</b>osa</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"baleia\"><span class=\"emoji\">🐳</span><span class=\"palavra\"><b>b</b>aleia</span></button>",
           "target": [
-            "button[aria-label=\"rosa\"]"
+            "button[aria-label=\"baleia\"]"
           ]
         },
         {
@@ -4764,9 +5203,27 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"árvore\"><span class=\"emoji\">🌳</span><span class=\"palavra\"><b>á</b>rvore</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"nuvem\"><span class=\"emoji\">☁️</span><span class=\"palavra\"><b>n</b>uvem</span></button>",
           "target": [
-            "button[aria-label=\"árvore\"]"
+            "button[aria-label=\"nuvem\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "target": [
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -5199,7 +5656,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">A<small>a</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">B<small>b</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -5212,7 +5669,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">A<small>a</small></span>",
+          "html": "<span class=\"letra\">B<small>b</small></span>",
           "target": [
             ".letra"
           ],
@@ -5231,7 +5688,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">A<small>a</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">B<small>b</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -5244,7 +5701,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<small>a</small>",
+          "html": "<small>b</small>",
           "target": [
             "small"
           ],
@@ -5269,7 +5726,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Qual destes começa pela letra B?</p>",
           "target": [
             "#legenda"
           ],
@@ -5306,9 +5763,28 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"diamante\"><span class=\"emoji\">💎</span><span class=\"palavra\"><b>d</b>iamante</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"diamante\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Unable to determine if the visible text is part of the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"baleia\"><span class=\"emoji\">🐳</span><span class=\"palavra\"><b>b</b>aleia</span></button>",
+          "target": [
+            "button[aria-label=\"baleia\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

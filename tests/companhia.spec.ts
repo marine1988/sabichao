@@ -649,14 +649,9 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
   test('em inglês (?lang=en) o modo, a companhia e o resultado falam inglês', async ({ page }) => {
     await stubVoz(page)
     await gotoFirstRun(page, '?lang=en')
-    // questionário em inglês
-    await page.getByRole('radio', { name: 'Two children' }).check()
-    await page.locator('#onbSeguir').click()
-    await page.locator('#onbNome0').fill('Xavier')
-    await page.locator('#onbNome1').fill('Maria')
-    await page.locator('.onbPessoa').nth(1).locator('button[data-sexo="f"]').click()
-    await page.locator('#onbSeguir').click()
-    await page.locator('#onbSeguir').click()
+    // apresentação em inglês e jogadores escolhidos ao abrir o jogo
+    await expect(page.locator('#onbTitulo')).toHaveText('Hi! I am Sabichão')
+    await completarOnb(page, { nomes: ['Xavier', 'Maria'], sexos: ['m', 'f'] })
     await expect(page.locator('#inicio')).toBeVisible()
     await expect(page.locator('#entrada a[href="#letras"]')).toContainText('Letter Hunt')
 
@@ -717,7 +712,7 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     expect((await falado(page)).join(' | ')).toContain('Xavier wins!')
   })
 
-  test('«Quem joga?»: adicionar criança até 4 e o botão desaparece com quatro', async ({ page }) => {
+  test('«Quem joga?»: adicionar jogador até 4 e o campo desaparece com quatro', async ({ page }) => {
     await duasCriancas(page)
     await page.locator('#entrada a[href="#letras"]').click()
     await page.locator('#modoCompanhia').click()
@@ -725,14 +720,16 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
 
     const add = page.locator('#quemAdd')
     await expect(add).toBeVisible()
-    await expect(add).toHaveText('Adicionar criança')
+    await expect(add).toHaveText('Adicionar jogador')
     await expect(page.locator('#quemLista .quemJogador')).toHaveCount(2)
+    await expect(page.locator('#quemAdd')).toBeDisabled()
 
-    // acrescenta uma criança por omissão, já escolhida e selecionável
-    await add.click()
+    // escreve-se o nome de um jogador novo, já escolhido e selecionável
+    await page.locator('#quemNome').fill('Rita')
+    await page.locator('#quemAdd').click()
     const jogadores = page.locator('#quemLista .quemJogador')
     await expect(jogadores).toHaveCount(3)
-    await expect(page.locator('#quemLista')).toContainText('Criança 3')
+    await expect(page.locator('#quemLista')).toContainText('Rita')
     await expect(jogadores.nth(2)).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('#quemComecar')).toBeEnabled()
     await expect(jogadores.nth(2)).toBeFocused()
@@ -745,11 +742,13 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
 
     const s3 = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null'), STATE_KEY)
     expect(s3.players).toHaveLength(3)
-    expect(s3.players[2].name).toBe('')
+    expect(s3.players[2].name).toBe('Rita')
 
-    // a quarta criança faz desaparecer o botão (limite de 4)
-    await add.click()
+    // o quarto jogador faz desaparecer o campo (limite de 4)
+    await page.locator('#quemNome').fill('João')
+    await page.locator('#quemAdd').click()
     await expect(jogadores).toHaveCount(4)
+    await expect(page.locator('#quemNovo')).toBeHidden()
     await expect(add).toBeHidden()
     await expect(page.locator('#quemComecar')).toBeEnabled()
 
@@ -759,7 +758,7 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     await expect(page.locator('#placarJogo .placarItem')).toHaveCount(4)
   })
 
-  test('com 1 criança: «Com companhia» abre «Quem joga?» com o botão de adicionar', async ({
+  test('com 1 criança: «Com companhia» abre «Quem joga?» com o campo de novo jogador', async ({
     page,
   }) => {
     await stubVoz(page)
@@ -774,7 +773,8 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     await expect(page.locator('#quemAdd')).toBeVisible()
     await expect(page.locator('#vivo')).toContainText('pelo menos dois jogadores')
 
-    // adicionar a segunda criança desbloqueia o Começar
+    // escrever o nome do segundo jogador desbloqueia o Começar
+    await page.locator('#quemNome').fill('Xavier')
     await page.locator('#quemAdd').click()
     await expect(page.locator('#quemLista .quemJogador')).toHaveCount(2)
     await expect(page.locator('#quemComecar')).toBeEnabled()
@@ -785,55 +785,59 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     await expect(page.locator('#vivo')).toContainText('Vez da Rita')
   })
 
-  test('nomes por omissão no feminino e último jogo com companhia no painel dos pais', async ({
+  test('nomes por omissão «Jogador N» (masculino) e último jogo com companhia no painel dos pais', async ({
     page,
   }) => {
     await stubVoz(page)
     await gotoFirstRun(page)
-    // Saltar: Criança 1 e Criança 2, sem nomes escolhidos
-    await page.locator('#onbSaltar').click()
-    await expect(page.locator('#inicio')).toBeVisible()
+    // dois jogadores sem nome escolhido: «Jogador 1» e «Jogador 2»
+    await completarOnb(page, { n: 2, nomes: ['', ''] })
 
     await startCompanhia(page, 'letras')
-    await expect(page.locator('#quem')).toContainText('Criança 1')
-    await expect(page.locator('#vivo')).toContainText('Vez da Criança 1')
-    expect((await falado(page)).join(' | ')).toContain('Vez da Criança 1')
-    // nomes por omissão no feminino: nunca «do Criança N»
-    expect(await page.locator('body').innerText()).not.toContain('do Criança')
+    await expect(page.locator('#quem')).toContainText('Jogador 1')
+    await expect(page.locator('#vivo')).toContainText('Vez do Jogador 1')
+    expect((await falado(page)).join(' | ')).toContain('Vez do Jogador 1')
+    // nomes por omissão no masculino: nunca «da Jogador N» nem «Criança»
+    const corpo = await page.locator('body').innerText()
+    expect(corpo).not.toContain('da Jogador')
+    expect(corpo).not.toContain('Criança')
 
-    // Criança 1 acerta a primeira ronda; fecha-se a sessão para ver o vencedor
+    // Jogador 1 acerta a primeira ronda; fecha-se a sessão para ver o vencedor
     const ok = await responderCompanhia(page, 'letras', true)
     expect(ok.pontos).toEqual([1, 0])
     await page.evaluate(() => (0, eval)('fimCompanhia()'))
     await expect(page.locator('#dueloFim')).toBeVisible()
-    await expect(page.locator('#dueloFimTitulo')).toHaveText('A Criança 1 ganhou!')
-    await expect(page.locator('#vivo')).toHaveText('A Criança 1 ganhou!')
+    await expect(page.locator('#dueloFimTitulo')).toHaveText('O Jogador 1 ganhou!')
+    await expect(page.locator('#vivo')).toHaveText('O Jogador 1 ganhou!')
 
     await page.locator('#dueloFimCasa').click()
     await expect(page.locator('#inicio')).toBeVisible()
     await openParents(page)
     await expect(page.locator('#dueloHist')).toHaveText(
-      'Último jogo com companhia: Caça às Letras — Criança 1 1/5, Criança 2 0/5.',
+      'Último jogo com companhia: Caça às Letras — Jogador 1 1/5, Jogador 2 0/5.',
     )
   })
 
-  test('em inglês: botão «Add child», sem «duel» e histórico com companhia traduzido', async ({
+  test('em inglês: botão «Add player», sem «duel» e histórico com companhia traduzido', async ({
     page,
   }) => {
     await stubVoz(page)
     await gotoFirstRun(page, '?lang=en')
-    // passo 1 tem as quatro opções em inglês
-    await expect(page.getByRole('radio', { name: 'Three children' })).toBeVisible()
-    await expect(page.getByRole('radio', { name: 'Four children' })).toBeVisible()
-    await page.locator('#onbSaltar').click()
+    // a apresentação é só um ecrã, sem perguntas
+    await expect(page.locator('#onbComecar')).toHaveText('Start')
+    await page.locator('#onbComecar').click()
     await expect(page.locator('#inicio')).toBeVisible()
 
     await page.locator('#entrada a[href="#letras"]').click()
     await page.locator('#modoCompanhia').click()
     await expect(page.locator('#companhia')).toBeVisible()
-    await expect(page.locator('#quemAdd')).toHaveText('Add child')
+    await expect(page.locator('#quemLista')).toContainText('Player 1')
+    await expect(page.locator('#quemAdd')).toHaveText('Add player')
+    await page.locator('#quemNome').fill('Sam')
     await page.locator('#quemAdd').click()
-    await expect(page.locator('#quemLista .quemJogador')).toHaveCount(3)
+    await page.locator('#quemNome').fill('Kim')
+    await page.locator('#quemAdd').click()
+    await expect(page.locator('#quemLista .quemJogador')).toHaveCount(2)
     await page.locator('#quemVoltar').click()
     await page.locator('#modoVoltar').click()
     await expect(page.locator('#inicio')).toBeVisible()

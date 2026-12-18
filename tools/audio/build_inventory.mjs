@@ -67,11 +67,32 @@ function buildInventory(lang, packs) {
   const inv = {};
 
   // A_fixas: frases dos ecrãs (bem, quem, agora, demonstrações, memória, formas, ler, pontinhos,
-  // empate, companhia e onboarding)
+  // empate, companhia e apresentação). JGP-51: os passos do onboarding antigo saíram da app e o
+  // aviso de «faltam jogadores» mudou de texto; as frases que já estão na biblioteca ficam aqui
+  // como legado para os MP3/manifests PT/EN continuarem intactos. A apresentação nova
+  // (onbSub) fica fora do inventário e cai no TTS do aparelho.
+  const fixasLegado = lang === 'pt'
+    ? [
+      'Quem joga?. Escolhe de 2 a 4 jogadores.',
+      'Quem joga?. Para jogar com companhia são precisos pelo menos dois jogadores. Toca em «Adicionar criança».',
+      'Está tudo pronto! Bons jogos.',
+      'Passo 1 de 3. Quantas crianças vão jogar?',
+      'Passo 2 de 3. Como se chamam?',
+      'Passo 3 de 3. Que idade tem?',
+      'Passo 3 de 3. Que idade têm?',
+    ]
+    : [
+      'Who is playing?. Choose 2 to 4 players.',
+      'Who is playing?. Playing with company needs at least two players. Tap “Add child”.',
+      'All set! Have fun.',
+      'Step 1 of 3. How many children are playing?',
+      'Step 2 of 3. What are their names?',
+      'Step 3 of 3. How old is the child?',
+      'Step 3 of 3. How old are they?',
+    ];
   inv.A_fixas = uniq([
     m.bem, m.quem, m.agora, m.dl4, m.dn3, m.memPrompt, m.memFim, m.formasRodado, m.lerPrompt, m.pontPrompt, m.dueloEmpate,
-    u.compH + '. ' + u.compSub, u.compH + '. ' + u.duelFaltam, u.onbPronto,
-    u.onbAnuncio(1, 3, u.onbQtdH), u.onbAnuncio(2, 3, u.onbNomesH), u.onbAnuncio(3, 3, u.onbIdadeH1), u.onbAnuncio(3, 3, u.onbIdadeH),
+    ...fixasLegado,
   ]);
 
   // A_voz_pais: letraFrase(v) para cada forma falada de NAMES e ALT (painel dos pais)

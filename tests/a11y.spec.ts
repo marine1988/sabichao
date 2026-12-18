@@ -11,6 +11,7 @@ import {
   mockApi,
   openParents,
   responderCompanhia,
+  semearJogadores,
   startGame,
   stubVoz,
 } from './helpers'
@@ -61,21 +62,15 @@ test.describe('Acessibilidade (axe)', () => {
     await auditar(page, 'pais', testInfo.project.name)
   })
 
-  test('questionário: os três passos sem violações', async ({ page }, testInfo) => {
+  test('apresentação de entrada: ecrã único, sem violações', async ({ page }, testInfo) => {
     const p = testInfo.project.name
     await gotoFirstRun(page)
-    // passo 1 tem as quatro opções (uma, duas, três, quatro crianças)
-    await expect(page.locator('.onbOpcoes input[type=radio]')).toHaveCount(4)
-    await auditar(page, 'onb-1', p)
-
-    await page.locator('#onbSeguir').click()
-    await auditar(page, 'onb-2', p)
-
-    await page.locator('#onbSeguir').click()
-    await auditar(page, 'onb-3', p)
+    // sem perguntas nem campos de nome: só o título, a explicação e «Começar»
+    await expect(page.locator('#onboarding input')).toHaveCount(0)
+    await auditar(page, 'onb', p)
   })
 
-  test('modo, escolha de jogadores, ronda de companhia e ecrã final sem violações', async ({ page }, testInfo) => {
+  test('modo, escolha de quem joga (sozinho e companhia), ronda de companhia e ecrã final sem violações', async ({ page }, testInfo) => {
     const p = testInfo.project.name
     await stubVoz(page)
     await gotoFirstRun(page)
@@ -86,7 +81,16 @@ test.describe('Acessibilidade (axe)', () => {
     await expect(page.locator('#modo')).toBeVisible()
     await auditar(page, 'companhia-modo', p)
 
-    // escolha de quem joga no modo companhia
+    // escolha de quem joga sozinho (lista + campo de novo jogador)
+    await page.locator('#modoSozinho').click()
+    await expect(page.locator('#escolha')).toBeVisible()
+    await expect(page.locator('#escolhaNovo')).toBeVisible()
+    await auditar(page, 'escolha', p)
+    await page.locator('#escolhaVoltar').click()
+    await expect(page.locator('#inicio')).toBeVisible()
+
+    // escolha de quem joga no modo companhia (com o campo de jogador novo aberto)
+    await page.locator('#entrada a[href="#letras"]').click()
     await page.locator('#modoCompanhia').click()
     await expect(page.locator('#companhia')).toBeVisible()
     await auditar(page, 'companhia-escolha', p)
@@ -233,37 +237,26 @@ test.describe('Acessibilidade (axe)', () => {
     await auditar(page, 'falta-erro', p)
   })
 
-  test('quatro crianças: questionário, «Quem joga?» a 4 e ronda de companhia sem violações', async ({
+  test('quatro jogadores: «Quem joga?» a 4 (campo fechado) e ronda de companhia sem violações', async ({
     page,
   }, testInfo) => {
     const p = testInfo.project.name
     await stubVoz(page)
     await gotoFirstRun(page)
+    await completarOnb(page, {
+      n: 4,
+      nomes: ['Xavier', 'Maria', 'Rita', 'João'],
+      sexos: ['m', 'f', 'f', 'm'],
+      faixa: ['7+', '5-6', '3-4', '5-6'],
+    })
 
-    // passo 1 com «Quatro crianças» escolhida (as quatro opções à vista)
-    await expect(page.locator('.onbOpcoes input[type=radio]')).toHaveCount(4)
-    await page.getByRole('radio', { name: 'Quatro crianças' }).check()
-    await auditar(page, 'onb-quatro-1', p)
-
-    await page.locator('#onbSeguir').click()
-    for (const [i, nome] of ['Xavier', 'Maria', 'Rita', 'João'].entries()) {
-      await page.locator(`#onbNome${i}`).fill(nome)
-    }
-    await auditar(page, 'onb-quatro-2', p)
-
-    await page.locator('#onbSeguir').click()
-    await expect(page.locator('.onbIdade')).toHaveCount(4)
-    await auditar(page, 'onb-quatro-3', p)
-
-    await page.locator('#onbSeguir').click()
-    await expect(page.locator('#inicio')).toBeVisible()
-
-    // «Quem joga?» com as quatro crianças selecionadas
+    // «Quem joga?» com os quatro jogadores selecionados e o campo de novo jogador fechado
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
     await page.locator('#modoCompanhia').click()
     await expect(page.locator('#companhia')).toBeVisible()
     await expect(page.locator('#quemLista .quemJogador')).toHaveCount(4)
+    await expect(page.locator('#quemNovo')).toBeHidden()
     await auditar(page, 'companhia-4', p)
 
     // ronda de companhia com 4 jogadores no placar
@@ -285,6 +278,7 @@ test.describe('Acessibilidade (axe)', () => {
       },
     })
     await gotoHome(page)
+    await semearJogadores(page, { n: 2, faixa: '3-4' })
     await page.locator('#rankBtn').click()
     await expect(page.locator('#ranking')).toBeVisible()
     await expect(page.locator('#rankLista .rankItem')).toHaveCount(2)

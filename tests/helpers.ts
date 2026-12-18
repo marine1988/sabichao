@@ -22,9 +22,11 @@ export const GAMES = [
 
 export type GameId = (typeof GAMES)[number]['id']
 
-/** Chaves do localStorage: progresso dos jogos e marca do questionário já feito. */
+/** Chaves do localStorage: progresso dos jogos e marca da apresentação já vista. */
 export const STATE_KEY = 'caca-letras-v1'
-export const ONB_KEY = 'sabichao-onb-v1'
+/** v2 = apresentação curta (JGP-51); v1 = questionário antigo (já não se repete). */
+export const ONB_KEY = 'sabichao-onb-v2'
+export const ONB_KEY_V1 = 'sabichao-onb-v1'
 
 export type Faixa = '3-4' | '5-6' | '7+'
 
@@ -36,22 +38,22 @@ export const FAIXA_PT: Record<Faixa, string> = {
 }
 
 /**
- * Abre a página inicial com o questionário já marcado como feito (os testes que não são
- * do onboarding não devem parar no ecrã "Vamos começar?").
+ * Abre a página inicial com a apresentação já marcada como vista (os testes que não são
+ * de entrada não devem parar no ecrã «Olá! Sou o Sabichão»).
  */
 export async function gotoHome(page: Page): Promise<void> {
   await page.addInitScript((chave) => {
     try {
       localStorage.setItem(chave, '1')
     } catch {
-      /* sem localStorage: a app volta a mostrar o questionário, o teste falha à vista */
+      /* sem localStorage: a app volta a mostrar a apresentação, o teste falha à vista */
     }
   }, ONB_KEY)
   await page.goto('/', { waitUntil: 'load' })
   await expect(page.locator('#inicio')).toBeVisible()
 }
 
-/** Primeira utilização: o questionário aparece antes da página inicial. */
+/** Primeira utilização: a apresentação curta aparece antes da página inicial. */
 export async function gotoFirstRun(page: Page, query = ''): Promise<void> {
   await page.goto('/' + query, { waitUntil: 'load' })
   await expect(page.locator('#onboarding')).toBeVisible()
@@ -129,51 +131,62 @@ export async function startGame(page: Page, id: GameId): Promise<void> {
   await page.locator(`#entrada a[href="#${id}"]`).click()
   await expect(page.locator('#modo')).toBeVisible()
   await page.locator('#modoSozinho').click()
-  // Com mais de um jogador a app pergunta primeiro qual deles joga sozinho.
-  if (await page.locator('#escolha').isVisible()) {
-    await page.locator('#jogadores button.jogador').first().click()
-  }
+  // Quem joga escolhe-se ao abrir o jogo (1 dos jogadores guardados, ou cria-se um novo).
+  await expect(page.locator('#escolha')).toBeVisible()
+  await page.locator('#jogadores button.jogador').first().click()
   await expect(page.locator('#jogo')).toBeVisible()
 }
 
-const ONB_QTD: Record<1 | 2 | 3 | 4, string> = {
-  1: 'Uma criança',
-  2: 'Duas crianças',
-  3: 'Três crianças',
-  4: 'Quatro crianças',
+export type JogadoresSeed = {
+  n?: 1 | 2 | 3 | 4
+  nomes?: string[]
+  sexos?: ('m' | 'f')[]
+  faixa?: Faixa | Faixa[]
 }
 
-/** Responde ao questionário de primeira utilização (3 passos). */
-export async function completarOnb(
-  page: Page,
-  o: { n?: 1 | 2 | 3 | 4; nomes?: string[]; sexos?: ('m' | 'f')[]; faixa?: Faixa | Faixa[] } = {},
-): Promise<void> {
-  const n = o.n ?? 2
-  await page.getByRole('radio', { name: ONB_QTD[n] }).check()
-  await page.locator('#onbSeguir').click()
+/**
+ * Semeia `S.players` como se os nomes tivessem sido escritos no ecrã de escolha
+ * (o mesmo que `#escolhaNome`/`#quemNome` + `Adicionar` faria, mas para qualquer nº de jogadores).
+ */
+export async function semearJogadores(page: Page, o: JogadoresSeed = {}): Promise<void> {
+  const n = o.n ?? o.nomes?.length ?? 2
+  const faixas = o.faixa ? (Array.isArray(o.faixa) ? o.faixa : [o.faixa]) : ['5-6']
+  await page.evaluate(
+    ({ n, nomes, sexos, faixas }) => {
+      const S = (0, eval)('S') as {
+        players: Array<Record<string, unknown>>
+        faixa?: string
+      }
+      const fixP = (0, eval)('fixP') as (p: Record<string, unknown>, i: number) => Record<string, unknown>
+      const aplicaFaixa = (0, eval)('aplicaFaixa') as () => void
+      const save = (0, eval)('save') as () => void
+      const renderHome = (0, eval)('renderHome') as () => void
+      const total = Math.max(1, Math.min(4, n))
+      const ps: Array<Record<string, unknown>> = []
+      for (let i = 0; i < total; i++) {
+        const p = fixP({}, i)
+        p.name = String(nomes?.[i] ?? '').trim().slice(0, 12)
+        p.sexo = sexos?.[i] === 'f' ? 'f' : 'm'
+        p.faixa = faixas[i] ?? faixas[0] ?? '5-6'
+        ps.push(p)
+      }
+      S.players = ps
+      S.faixa = String(ps[0].faixa)
+      aplicaFaixa()
+      save()
+      renderHome()
+    },
+    { n, nomes: o.nomes ?? [], sexos: o.sexos ?? [], faixas },
+  )
+}
 
-  for (let i = 0; i < n; i++) {
-    if (o.nomes?.[i]) await page.locator(`#onbNome${i}`).fill(o.nomes[i])
-    if (o.sexos?.[i]) {
-      await page.locator('.onbPessoa').nth(i).locator(`button[data-sexo="${o.sexos[i]}"]`).click()
-    }
+/** Responde ao ecrã de entrada (só a apresentação, sem perguntas) e deixa os jogadores pedidos. */
+export async function completarOnb(page: Page, o: JogadoresSeed = {}): Promise<void> {
+  if (await page.locator('#onboarding').isVisible()) {
+    await page.locator('#onbComecar').click()
+    await expect(page.locator('#inicio')).toBeVisible()
   }
-  await page.locator('#onbSeguir').click()
-
-  if (o.faixa) {
-    /* uma faixa por criança; um valor único aplica-se a todas */
-    const faixas = Array.isArray(o.faixa) ? o.faixa : [o.faixa]
-    for (let i = 0; i < n; i++) {
-      const f = faixas[i] ?? faixas[0]
-      await page
-        .locator('.onbIdade')
-        .nth(i)
-        .getByRole('radio', { name: FAIXA_PT[f] })
-        .check()
-    }
-  }
-  await page.locator('#onbSeguir').click()
-  await expect(page.locator('#inicio')).toBeVisible()
+  await semearJogadores(page, o)
 }
 
 /**

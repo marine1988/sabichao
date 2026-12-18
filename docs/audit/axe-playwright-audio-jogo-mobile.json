@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-18T01:36:21.626Z",
+  "timestamp": "2026-12-18T20:14:43.209Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -987,6 +987,46 @@
             }
           ],
           "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
           "html": "<button class=\"redondo\" id=\"ajuda\" type=\"button\" data-ta=\"comoJogar\" aria-label=\"Ver como se joga\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg></button>",
           "target": [
             "#ajuda"
@@ -1027,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"escola\"><span class=\"emoji\">🏫</span><span class=\"palavra\"><b>e</b>scola</span></button>",
           "target": [
-            "button[aria-label=\"igreja\"]"
+            "button[aria-label=\"escola\"]"
           ]
         },
         {
@@ -1067,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
           "target": [
-            "button[aria-label=\"bolo\"]"
+            "button[aria-label=\"mota\"]"
           ]
         },
         {
@@ -1147,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em banana. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra E. E, como em erva. Qual destes começa por E?</div>",
           "target": [
             "#vivo"
           ]
@@ -1219,6 +1259,24 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"redondo\" id=\"ajuda\" type=\"button\" data-ta=\"comoJogar\" aria-label=\"Ver como se joga\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg></button>",
           "target": [
             "#ajuda"
@@ -1237,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"escola\"><span class=\"emoji\">🏫</span><span class=\"palavra\"><b>e</b>scola</span></button>",
           "target": [
-            "button[aria-label=\"igreja\"]"
+            "button[aria-label=\"escola\"]"
           ]
         },
         {
@@ -1255,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
           "target": [
-            "button[aria-label=\"bolo\"]"
+            "button[aria-label=\"mota\"]"
           ]
         },
         {
@@ -1291,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em banana. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra E. E, como em erva. Qual destes começa por E?</div>",
           "target": [
             "#vivo"
           ]
@@ -1327,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em banana. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra E. E, como em erva. Qual destes começa por E?</div>",
           "target": [
             "#vivo"
           ]
@@ -2281,41 +2339,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg>",
+          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span>",
           "target": [
-            "#jogadores > .jogador[type=\"button\"]:nth-child(1) > .av > .des"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg>",
-          "target": [
-            "#jogadores > .jogador[type=\"button\"]:nth-child(2) > .av > .des"
+            "button[data-jogador=\"0\"] > .av[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2444,6 +2470,38 @@
           "html": "<div class=\"estrelas\" id=\"estrelas\" aria-hidden=\"true\"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>",
           "target": [
             "#estrelas"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg>",
+          "target": [
+            "#mudoJogo > .des"
           ]
         },
         {
@@ -2833,6 +2891,24 @@
             }
           ],
           "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
           "html": "<button class=\"redondo\" id=\"ajuda\" type=\"button\" data-ta=\"comoJogar\" aria-label=\"Ver como se joga\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg></button>",
           "target": [
             "#ajuda"
@@ -2851,9 +2927,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"escola\"><span class=\"emoji\">🏫</span><span class=\"palavra\"><b>e</b>scola</span></button>",
           "target": [
-            "button[aria-label=\"igreja\"]"
+            "button[aria-label=\"escola\"]"
           ]
         },
         {
@@ -2869,9 +2945,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
           "target": [
-            "button[aria-label=\"bolo\"]"
+            "button[aria-label=\"mota\"]"
           ]
         },
         {
@@ -2905,7 +2981,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em banana. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra E. E, como em erva. Qual destes começa por E?</div>",
           "target": [
             "#vivo"
           ]
@@ -2941,7 +3017,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em banana. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra E. E, como em erva. Qual destes começa por E?</div>",
           "target": [
             "#vivo"
           ]
@@ -2991,7 +3067,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em banana. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra E. E, como em erva. Qual destes começa por E?</div>",
           "target": [
             "#vivo"
           ]
@@ -3105,6 +3181,38 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"redondo\" id=\"ajuda\" type=\"button\" data-ta=\"comoJogar\" aria-label=\"Ver como se joga\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg></button>",
           "target": [
             "#ajuda"
@@ -3137,9 +3245,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"escola\"><span class=\"emoji\">🏫</span><span class=\"palavra\"><b>e</b>scola</span></button>",
           "target": [
-            "button[aria-label=\"igreja\"]"
+            "button[aria-label=\"escola\"]"
           ]
         },
         {
@@ -3169,9 +3277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
           "target": [
-            "button[aria-label=\"bolo\"]"
+            "button[aria-label=\"mota\"]"
           ]
         },
         {
@@ -3233,7 +3341,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em banana. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra E. E, como em erva. Qual destes começa por E?</div>",
           "target": [
             "#vivo"
           ]
@@ -3305,6 +3413,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"redondo\" id=\"ajuda\" type=\"button\" data-ta=\"comoJogar\" aria-label=\"Ver como se joga\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg></button>",
           "target": [
             "#ajuda"
@@ -3323,9 +3449,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"escola\"><span class=\"emoji\">🏫</span><span class=\"palavra\"><b>e</b>scola</span></button>",
           "target": [
-            "button[aria-label=\"igreja\"]"
+            "button[aria-label=\"escola\"]"
           ]
         },
         {
@@ -3341,9 +3467,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
           "target": [
-            "button[aria-label=\"bolo\"]"
+            "button[aria-label=\"mota\"]"
           ]
         },
         {
@@ -3377,7 +3503,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em banana. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra E. E, como em erva. Qual destes começa por E?</div>",
           "target": [
             "#vivo"
           ]
@@ -3503,6 +3629,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-label attribute exists and is not empty"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"redondo\" id=\"ajuda\" type=\"button\" data-ta=\"comoJogar\" aria-label=\"Ver como se joga\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg></button>",
           "target": [
             "#ajuda"
@@ -3528,9 +3672,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"escola\"><span class=\"emoji\">🏫</span><span class=\"palavra\"><b>e</b>scola</span></button>",
           "target": [
-            "button[aria-label=\"igreja\"]"
+            "button[aria-label=\"escola\"]"
           ]
         },
         {
@@ -3553,9 +3697,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
           "target": [
-            "button[aria-label=\"bolo\"]"
+            "button[aria-label=\"mota\"]"
           ]
         },
         {
@@ -3683,6 +3827,46 @@
           "html": "<select id=\"rankJogo\">",
           "target": [
             "#rankJogo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"quemNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#quemNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"escolhaNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#escolhaNome"
           ]
         },
         {
@@ -3875,7 +4059,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Vamos começar?</h1>",
+          "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Olá! Sou o Sabichão</h1>",
           "target": [
             "#onbTitulo"
           ]
@@ -3950,6 +4134,60 @@
           "html": "<h1 id=\"compH\" data-t=\"compH\">Quem joga?</h1>",
           "target": [
             "#compH"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "quemNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"quemNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#quemNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "escolhaH",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h1 id=\"escolhaH\" data-t=\"quemSoH\">Quem joga sozinho?</h1>",
+          "target": [
+            "#escolhaH"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "escolhaNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"escolhaNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#escolhaNome"
           ]
         },
         {
@@ -4388,6 +4626,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"redondo\" id=\"ajuda\" type=\"button\" data-ta=\"comoJogar\" aria-label=\"Ver como se joga\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg></button>",
           "target": [
             "#ajuda"
@@ -4406,9 +4662,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"escola\"><span class=\"emoji\">🏫</span><span class=\"palavra\"><b>e</b>scola</span></button>",
           "target": [
-            "button[aria-label=\"igreja\"]"
+            "button[aria-label=\"escola\"]"
           ]
         },
         {
@@ -4424,9 +4680,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
           "target": [
-            "button[aria-label=\"bolo\"]"
+            "button[aria-label=\"mota\"]"
           ]
         },
         {
@@ -4496,7 +4752,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"quem\" id=\"quem\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg>Criança 1</span>",
+          "html": "<span class=\"quem\" id=\"quem\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg>Jogador 1</span>",
           "target": [
             "#quem"
           ],
@@ -4683,7 +4939,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">B<small>b</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">E<small>e</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4696,7 +4952,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">B<small>b</small></span>",
+          "html": "<span class=\"letra\">E<small>e</small></span>",
           "target": [
             ".letra"
           ],
@@ -4715,7 +4971,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">B<small>b</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">E<small>e</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4728,7 +4984,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<small>b</small>",
+          "html": "<small>e</small>",
           "target": [
             "small"
           ],
@@ -4760,7 +5016,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Letra B. B, como em banana. Qual destes começa por B?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Letra E. E, como em erva. Qual destes começa por E?</p>",
           "target": [
             "#legenda"
           ],
@@ -4797,9 +5053,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"escola\"><span class=\"emoji\">🏫</span><span class=\"palavra\"><b>e</b>scola</span></button>",
           "target": [
-            "button[aria-label=\"igreja\"]"
+            "button[aria-label=\"escola\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         },
@@ -4816,9 +5072,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
           "target": [
-            "button[aria-label=\"bolo\"]"
+            "button[aria-label=\"mota\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

@@ -9,9 +9,16 @@ import {
   mockApi,
   openParents,
   responderConta,
+  semearJogadores,
   startGame,
   stubVoz,
 } from './helpers'
+
+/** Página inicial com dois jogadores sem nome, no nível 1 (o cenário que quase todos estes testes assumem). */
+async function iniciar(page: Page): Promise<void> {
+  await gotoHome(page)
+  await semearJogadores(page, { n: 2, faixa: '3-4' })
+}
 
 /** Conta os `new Audio()` da biblioteca e termina logo a reprodução (sem som real). */
 async function stubAudio(page: Page): Promise<void> {
@@ -88,7 +95,7 @@ test.describe('Painel dos pais', () => {
     })
     page.on('pageerror', (e) => erros.push(e.message))
 
-    await gotoHome(page)
+    await iniciar(page)
 
     // o botão antigo do fundo desapareceu; o texto informativo ficou
     await expect(page.locator('#abrirPais')).toHaveCount(0)
@@ -170,7 +177,7 @@ test.describe('Painel dos pais', () => {
   }) => {
     await stubVoz(page)
     await stubAudio(page)
-    await gotoHome(page)
+    await iniciar(page)
     await waitManifest(page)
 
     await openParents(page)
@@ -234,7 +241,7 @@ test.describe('Painel dos pais', () => {
   }) => {
     await stubVoz(page)
     await stubAudio(page)
-    await gotoHome(page)
+    await iniciar(page)
     await waitManifest(page)
     await openParents(page)
 
@@ -320,7 +327,7 @@ test.describe('Painel dos pais', () => {
   }) => {
     await stubVoz(page)
     await stubAudio(page)
-    await gotoHome(page)
+    await iniciar(page)
     await waitManifest(page)
     await startGame(page, 'letras')
 
@@ -355,7 +362,7 @@ test.describe('Painel dos pais', () => {
   test('textos PT/EN da roda dentada, conta de adulto e opção de áudio; Cancelar e Escape fecham', async ({
     page,
   }) => {
-    await gotoHome(page)
+    await iniciar(page)
     await expect(page.locator('#config')).toHaveAccessibleName('Definições (para adultos)')
 
     // EN: arranca em inglês pelo ?lang no endereço (sem escolha guardada)
@@ -425,13 +432,13 @@ test.describe('Painel dos pais', () => {
     await gotoHome(page)
     await openParents(page)
 
-    // estado inicial: 2 jogadores, nível automático
-    await expect(page.locator('#pj input')).toHaveCount(2)
+    // estado inicial: 1 jogador (sem nome), nível automático
+    await expect(page.locator('#pj input')).toHaveCount(1)
     await expect(page.locator('#dif-letras-0')).toHaveValue('0')
 
     // adicionar jogador
     await page.locator('#addJog').click()
-    await expect(page.locator('#pj input')).toHaveCount(3)
+    await expect(page.locator('#pj input')).toHaveCount(2)
 
     // fixar o nível 2 da Caça às Letras para o jogador 1
     await page.locator('#dif-letras-0').selectOption('2')
@@ -447,14 +454,14 @@ test.describe('Painel dos pais', () => {
     await expect(page.locator('#inicio')).toBeVisible()
     await openParents(page)
 
-    await expect(page.locator('#pj input')).toHaveCount(3)
+    await expect(page.locator('#pj input')).toHaveCount(2)
     await expect(page.locator('#dif-letras-0')).toHaveValue('2')
 
     const guardado = await page.evaluate(() => {
       const raw = localStorage.getItem('caca-letras-v1')
       return raw ? JSON.parse(raw) : null
     })
-    expect(guardado?.players?.length).toBe(3)
+    expect(guardado?.players?.length).toBe(2)
     expect(guardado?.players?.[0]?.g?.letras?.fixed).toBe(2)
   })
 
@@ -470,7 +477,7 @@ test.describe('Painel dos pais', () => {
   test('REGRESSÃO: depois de escrever um nome, o Tab sai do campo e o 1.º toque em Fechar fecha', async ({
     page,
   }) => {
-    await gotoHome(page)
+    await iniciar(page)
     await openParents(page)
 
     // 1) escrever um nome e sair com Tab: o foco tem de ir para o controlo seguinte
@@ -490,9 +497,10 @@ test.describe('Painel dos pais', () => {
   test('jogadores: 1 a 4, remover com confirmação e voltar a adicionar', async ({ page }) => {
     await gotoHome(page)
     await openParents(page)
-    await expect(page.locator('#pj input')).toHaveCount(2)
+    await expect(page.locator('#pj input')).toHaveCount(1)
 
     // adiciona até 4: o botão de adicionar desaparece no limite
+    await page.locator('#addJog').click()
     await page.locator('#addJog').click()
     await page.locator('#nome2').fill('Rita')
     await page.locator('#addJog').click()
@@ -545,7 +553,7 @@ test.describe('Painel dos pais', () => {
   test('dificuldade por criança/jogo, letras em jogo, voz das letras e rondas persistem', async ({
     page,
   }) => {
-    await gotoHome(page)
+    await iniciar(page)
     await openParents(page)
 
     // ---- dificuldade: um nível fixo diferente por criança e por jogo ----
@@ -623,9 +631,8 @@ test.describe('Painel dos pais', () => {
     // a sessão seguinte tem 6 estrelas e o Xavier joga no nível fixo 2
     await page.locator('#entrada a[href="#letras"]').click()
     await page.locator('#modoSozinho').click()
-    if (await page.locator('#escolha').isVisible()) {
-      await page.locator('#jogadores button.jogador').first().click()
-    }
+    await expect(page.locator('#escolha')).toBeVisible()
+    await page.locator('#jogadores button.jogador').first().click()
     await expect(page.locator('#jogo')).toBeVisible()
     await expect(page.locator('#estrelas span')).toHaveCount(6)
     await expect(page.locator('#nivel i.on')).toHaveCount(2)
@@ -635,7 +642,7 @@ test.describe('Painel dos pais', () => {
   test('apagar progresso: confirma, limpa níveis e domínio mas mantém os níveis fixos', async ({
     page,
   }) => {
-    await gotoHome(page)
+    await iniciar(page)
     // progresso semeado (+ um nível fixo que tem de sobreviver)
     await page.evaluate(() => {
       const S = (0, eval)('S') as {
@@ -742,7 +749,7 @@ test.describe('Conta online (JGP-39)', () => {
   }) => {
     const erros = errosDe(page)
     const api = await mockApi(page)
-    await gotoHome(page)
+    await iniciar(page)
     await openParents(page)
 
     const sec = page.locator('#contaOnline')
@@ -762,7 +769,7 @@ test.describe('Conta online (JGP-39)', () => {
     await expect(dlg).toHaveAttribute('role', 'dialog')
     await expect(dlg).toHaveAttribute('aria-modal', 'true')
     await expect(page.locator('#criarTitulo')).toHaveText('Criar conta de jogador')
-    await expect(page.locator('#criarNome')).toHaveValue('Criança 1')
+    await expect(page.locator('#criarNome')).toHaveValue('Jogador 1')
     await expect(page.locator('#criarNome')).toBeFocused()
     await page.locator('#criarNome').fill('Lia')
     await page.locator('#criarPin').fill('4821')
@@ -812,7 +819,7 @@ test.describe('Conta online (JGP-39)', () => {
   }) => {
     const erros = errosDe(page)
     await mockApi(page, { contas: [{ nome: 'Lia', pin: '4821' }] })
-    await gotoHome(page)
+    await iniciar(page)
     await openParents(page)
 
     const linha0 = page.locator('#contaOnline .contaRow').first()
@@ -874,7 +881,7 @@ test.describe('Conta online (JGP-39)', () => {
     const api = await mockApi(page, {
       contas: [{ nome: 'Lia', pin: '4821', avatar: '🦉', pontuacoes: { letras: 4, contar: 2 } }],
     })
-    await gotoHome(page)
+    await iniciar(page)
     await openParents(page)
 
     const linha0 = page.locator('#contaOnline .contaRow').first()
@@ -943,7 +950,7 @@ test.describe('Conta online (JGP-39)', () => {
   test('sair: POST /api/sair, apaga p.online e o progresso local mantém-se', async ({ page }) => {
     const erros = errosDe(page)
     const api = await mockApi(page)
-    await gotoHome(page)
+    await iniciar(page)
     await openParents(page)
     const linha0 = page.locator('#contaOnline .contaRow').first()
     await criarContaNaLinha(page, linha0, 'Lia', '4821')
@@ -965,7 +972,7 @@ test.describe('Conta online (JGP-39)', () => {
   test('apagar conta: pede confirmação, DELETE /api/conta e limpa p.online', async ({ page }) => {
     const erros = errosDe(page)
     const api = await mockApi(page)
-    await gotoHome(page)
+    await iniciar(page)
     await openParents(page)
     const linha0 = page.locator('#contaOnline .contaRow').first()
     await criarContaNaLinha(page, linha0, 'Lia', '4821')
@@ -1000,7 +1007,7 @@ test.describe('Conta online (JGP-39)', () => {
   }) => {
     const erros = errosDe(page)
     const api = await mockApi(page)
-    await gotoHome(page)
+    await iniciar(page)
     await openParents(page)
     const linha0 = page.locator('#contaOnline .contaRow').first()
     await criarContaNaLinha(page, linha0, 'Lia', '4821')
@@ -1028,7 +1035,7 @@ test.describe('Conta online (JGP-39)', () => {
   }) => {
     const erros = errosDe(page)
     const api = await mockApi(page)
-    await gotoHome(page)
+    await iniciar(page)
     await openParents(page)
     const linha0 = page.locator('#contaOnline .contaRow').first()
     await criarContaNaLinha(page, linha0, 'Lia', '4821')
@@ -1085,7 +1092,7 @@ test.describe('Conta online (JGP-39)', () => {
   test('textos PT/EN da conta online e dos diálogos; Escape fecha o diálogo', async ({ page }) => {
     const erros = errosDe(page)
     await mockApi(page)
-    await gotoHome(page)
+    await iniciar(page)
     await page.goto('/?lang=en', { waitUntil: 'load' })
     await expect(page.locator('#inicio')).toBeVisible()
     await openParents(page)
@@ -1132,7 +1139,7 @@ test.describe('Conta online (JGP-39)', () => {
   }) => {
     const erros = errosDe(page)
     const api = await mockApi(page)
-    await gotoHome(page)
+    await iniciar(page)
     await page.evaluate((k) => {
       const S = JSON.parse(JSON.stringify((0, eval)('S'))) as {
         players: { online?: unknown }[]
@@ -1190,7 +1197,7 @@ test.describe('Conta online (JGP-39)', () => {
   }) => {
     const erros = errosDe(page)
     const api = await mockApi(page)
-    await gotoHome(page)
+    await iniciar(page)
     await openParents(page)
     const linha0 = page.locator('#contaOnline .contaRow').first()
     await linha0.locator('button[data-conta="criar"]').click()
@@ -1233,7 +1240,7 @@ test.describe('Conta online (JGP-39)', () => {
   }) => {
     const erros = errosDe(page)
     const api = await mockApi(page, { contas: [{ nome: 'Lia', pin: '4821' }] })
-    await gotoHome(page)
+    await iniciar(page)
     await openParents(page)
     const linha0 = page.locator('#contaOnline .contaRow').first()
     await linha0.locator('button[data-conta="entrar"]').click()
@@ -1284,7 +1291,7 @@ test.describe('Conta online (JGP-39)', () => {
   test('conta ligada à criança certa: criar na 2.ª criança não toca na 1.ª', async ({ page }) => {
     const erros = errosDe(page)
     const api = await mockApi(page)
-    await gotoHome(page)
+    await iniciar(page)
     await openParents(page)
 
     const linhas = page.locator('#contaOnline .contaRow')

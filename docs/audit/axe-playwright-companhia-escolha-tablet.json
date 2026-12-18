@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-18T01:47:00.355Z",
+  "timestamp": "2026-12-18T19:29:06.674Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -231,24 +231,6 @@
       "nodes": []
     },
     {
-      "id": "autocomplete-valid",
-      "impact": null,
-      "tags": [
-        "cat.forms",
-        "wcag21aa",
-        "wcag135",
-        "EN-301-549",
-        "EN-9.1.3.5",
-        "ACT",
-        "RGAAv4",
-        "RGAA-11.13.1"
-      ],
-      "description": "Ensure the autocomplete attribute is correct and suitable for the form field",
-      "help": "autocomplete attribute must be used correctly",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/autocomplete-valid?application=playwright",
-      "nodes": []
-    },
-    {
       "id": "blink",
       "impact": null,
       "tags": [
@@ -301,25 +283,6 @@
       "description": "Ensure <dt> and <dd> elements are contained by a <dl>",
       "help": "<dt> and <dd> elements must be contained by a <dl>",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/dlitem?application=playwright",
-      "nodes": []
-    },
-    {
-      "id": "form-field-multiple-labels",
-      "impact": null,
-      "tags": [
-        "cat.forms",
-        "wcag2a",
-        "wcag332",
-        "TTv5",
-        "TT5.c",
-        "EN-301-549",
-        "EN-9.3.3.2",
-        "RGAAv4",
-        "RGAA-11.2.1"
-      ],
-      "description": "Ensure form field does not have multiple label elements",
-      "help": "Form field must not have multiple label elements",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/form-field-multiple-labels?application=playwright",
       "nodes": []
     },
     {
@@ -483,28 +446,6 @@
       "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
       "help": "Elements must have their visible text as part of their accessible name",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
-      "nodes": []
-    },
-    {
-      "id": "label",
-      "impact": null,
-      "tags": [
-        "cat.forms",
-        "wcag2a",
-        "wcag412",
-        "section508",
-        "section508.22.n",
-        "TTv5",
-        "TT5.c",
-        "EN-301-549",
-        "EN-9.4.1.2",
-        "ACT",
-        "RGAAv4",
-        "RGAA-11.1.1"
-      ],
-      "description": "Ensure every form element has a label",
-      "help": "Form elements must have labels",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=playwright",
       "nodes": []
     },
     {
@@ -966,7 +907,7 @@
           "impact": null,
           "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"0\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span><span>Xavier</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
           "target": [
-            "button[data-jogador=\"0\"]"
+            ".quemJogador.sel[data-jogador=\"0\"]"
           ]
         },
         {
@@ -1006,7 +947,7 @@
           "impact": null,
           "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"1\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span><span>Maria</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
           "target": [
-            "button[data-jogador=\"1\"]"
+            ".quemJogador.sel[data-jogador=\"1\"]"
           ]
         },
         {
@@ -1100,7 +1041,7 @@
           "impact": null,
           "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"0\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span><span>Xavier</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
           "target": [
-            "button[data-jogador=\"0\"]"
+            ".quemJogador.sel[data-jogador=\"0\"]"
           ]
         },
         {
@@ -1118,7 +1059,7 @@
           "impact": null,
           "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"1\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span><span>Maria</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
           "target": [
-            "button[data-jogador=\"1\"]"
+            ".quemJogador.sel[data-jogador=\"1\"]"
           ]
         },
         {
@@ -2094,7 +2035,7 @@
           "impact": null,
           "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span>",
           "target": [
-            "button[data-jogador=\"0\"] > .av[aria-hidden=\"true\"]"
+            ".quemJogador.sel[data-jogador=\"0\"] > .av[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2126,7 +2067,7 @@
           "impact": null,
           "html": "<span class=\"quemMar\" aria-hidden=\"true\">✓</span>",
           "target": [
-            "button[data-jogador=\"0\"] > .quemMar[aria-hidden=\"true\"]"
+            ".quemJogador.sel[data-jogador=\"0\"] > .quemMar[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2158,7 +2099,7 @@
           "impact": null,
           "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span>",
           "target": [
-            "button[data-jogador=\"1\"] > .av[aria-hidden=\"true\"]"
+            ".quemJogador.sel[data-jogador=\"1\"] > .av[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2190,7 +2131,7 @@
           "impact": null,
           "html": "<span class=\"quemMar\" aria-hidden=\"true\">✓</span>",
           "target": [
-            "button[data-jogador=\"1\"] > .quemMar[aria-hidden=\"true\"]"
+            ".quemJogador.sel[data-jogador=\"1\"] > .quemMar[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2223,6 +2164,70 @@
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#escolha > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span>",
+          "target": [
+            "#jogadores > .jogador[data-jogador=\"0\"][type=\"button\"] > .av[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span>",
+          "target": [
+            "#jogadores > .jogador[data-jogador=\"1\"][type=\"button\"] > .av[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2319,6 +2324,38 @@
           "html": "<div class=\"estrelas\" id=\"estrelas\" aria-hidden=\"true\"></div>",
           "target": [
             "#estrelas"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg>",
+          "target": [
+            "#mudoJogo > .des"
           ]
         },
         {
@@ -2692,7 +2729,7 @@
           "impact": null,
           "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"0\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span><span>Xavier</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
           "target": [
-            "button[data-jogador=\"0\"]"
+            ".quemJogador.sel[data-jogador=\"0\"]"
           ]
         },
         {
@@ -2710,7 +2747,7 @@
           "impact": null,
           "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"1\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span><span>Maria</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
           "target": [
-            "button[data-jogador=\"1\"]"
+            ".quemJogador.sel[data-jogador=\"1\"]"
           ]
         },
         {
@@ -2896,7 +2933,7 @@
           "impact": null,
           "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"0\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span><span>Xavier</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
           "target": [
-            "button[data-jogador=\"0\"]"
+            ".quemJogador.sel[data-jogador=\"0\"]"
           ]
         },
         {
@@ -2928,7 +2965,7 @@
           "impact": null,
           "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"1\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span><span>Maria</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
           "target": [
-            "button[data-jogador=\"1\"]"
+            ".quemJogador.sel[data-jogador=\"1\"]"
           ]
         },
         {
@@ -3014,7 +3051,7 @@
           "impact": null,
           "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"0\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span><span>Xavier</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
           "target": [
-            "button[data-jogador=\"0\"]"
+            ".quemJogador.sel[data-jogador=\"0\"]"
           ]
         },
         {
@@ -3032,7 +3069,7 @@
           "impact": null,
           "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"1\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span><span>Maria</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
           "target": [
-            "button[data-jogador=\"1\"]"
+            ".quemJogador.sel[data-jogador=\"1\"]"
           ]
         },
         {
@@ -3051,6 +3088,43 @@
           "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quem joga?. Escolhe de 2 a 4 jogadores.</div>",
           "target": [
             "#vivo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autocomplete-valid",
+      "impact": null,
+      "tags": [
+        "cat.forms",
+        "wcag21aa",
+        "wcag135",
+        "EN-301-549",
+        "EN-9.1.3.5",
+        "ACT",
+        "RGAAv4",
+        "RGAA-11.13.1"
+      ],
+      "description": "Ensure the autocomplete attribute is correct and suitable for the form field",
+      "help": "autocomplete attribute must be used correctly",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/autocomplete-valid?application=playwright",
+      "nodes": [
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "autocomplete-valid",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "the autocomplete attribute is correctly formatted"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"quemNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#quemNome"
           ]
         }
       ]
@@ -3140,7 +3214,7 @@
           "impact": null,
           "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"0\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span><span>Xavier</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
           "target": [
-            "button[data-jogador=\"0\"]"
+            ".quemJogador.sel[data-jogador=\"0\"]"
           ]
         },
         {
@@ -3158,7 +3232,7 @@
           "impact": null,
           "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"1\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span><span>Maria</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
           "target": [
-            "button[data-jogador=\"1\"]"
+            ".quemJogador.sel[data-jogador=\"1\"]"
           ]
         },
         {
@@ -3174,7 +3248,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"acao\" id=\"quemAdd\" type=\"button\" data-t=\"compAdd\">Adicionar criança</button>",
+          "html": "<button class=\"acao\" id=\"quemAdd\" type=\"submit\" data-t=\"addJog\" disabled=\"\">Adicionar jogador</button>",
           "target": [
             "#quemAdd"
           ]
@@ -3332,9 +3406,9 @@
                 "fgColor": "#101d33",
                 "bgColor": "#ffffff",
                 "contrastRatio": 16.85,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
+                "fontSize": "14.3pt (19px)",
+                "fontWeight": "bold",
+                "expectedContrastRatio": "3:1"
               },
               "relatedNodes": [],
               "impact": "serious",
@@ -3344,9 +3418,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"acao\" id=\"quemAdd\" type=\"button\" data-t=\"compAdd\">Adicionar criança</button>",
+          "html": "<input id=\"quemNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
           "target": [
-            "#quemAdd"
+            "#quemNome"
           ]
         },
         {
@@ -3372,6 +3446,26 @@
           "html": "<button class=\"grande\" id=\"quemComecar\" type=\"button\" data-t=\"compComecar\">Começar</button>",
           "target": [
             "#quemComecar"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"escolhaNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#escolhaNome"
           ]
         },
         {
@@ -3564,7 +3658,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Vamos começar?</h1>",
+          "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Olá! Sou o Sabichão</h1>",
           "target": [
             "#onbTitulo"
           ]
@@ -3639,6 +3733,60 @@
           "html": "<h1 id=\"compH\" data-t=\"compH\">Quem joga?</h1>",
           "target": [
             "#compH"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "quemNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"quemNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#quemNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "escolhaH",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h1 id=\"escolhaH\" data-t=\"quemSoH\">Quem joga sozinho?</h1>",
+          "target": [
+            "#escolhaH"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "escolhaNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"escolhaNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#escolhaNome"
           ]
         },
         {
@@ -3896,6 +4044,51 @@
       ]
     },
     {
+      "id": "form-field-multiple-labels",
+      "impact": null,
+      "tags": [
+        "cat.forms",
+        "wcag2a",
+        "wcag332",
+        "TTv5",
+        "TT5.c",
+        "EN-301-549",
+        "EN-9.3.3.2",
+        "RGAAv4",
+        "RGAA-11.2.1"
+      ],
+      "description": "Ensure form field does not have multiple label elements",
+      "help": "Form field must not have multiple label elements",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/form-field-multiple-labels?application=playwright",
+      "nodes": [
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"sr-only\" for=\"quemNome\" data-t=\"pickNomeAria\">Nome do novo jogador</label>",
+                  "target": [
+                    "label[for=\"quemNome\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<input id=\"quemNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#quemNome"
+          ]
+        }
+      ]
+    },
+    {
       "id": "html-has-lang",
       "impact": null,
       "tags": [
@@ -3974,6 +4167,69 @@
       ]
     },
     {
+      "id": "label",
+      "impact": null,
+      "tags": [
+        "cat.forms",
+        "wcag2a",
+        "wcag412",
+        "section508",
+        "section508.22.n",
+        "TTv5",
+        "TT5.c",
+        "EN-301-549",
+        "EN-9.4.1.2",
+        "ACT",
+        "RGAAv4",
+        "RGAA-11.1.1"
+      ],
+      "description": "Ensure every form element has a label",
+      "help": "Form elements must have labels",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "explicit-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"sr-only\" for=\"quemNome\" data-t=\"pickNomeAria\">Nome do novo jogador</label>",
+                  "target": [
+                    "label[for=\"quemNome\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            },
+            {
+              "id": "non-empty-placeholder",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has a placeholder attribute"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<input id=\"quemNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#quemNome"
+          ]
+        }
+      ]
+    },
+    {
       "id": "meta-viewport",
       "impact": null,
       "tags": [
@@ -4043,7 +4299,7 @@
           "impact": null,
           "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"0\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span><span>Xavier</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
           "target": [
-            "button[data-jogador=\"0\"]"
+            ".quemJogador.sel[data-jogador=\"0\"]"
           ]
         },
         {
@@ -4061,7 +4317,7 @@
           "impact": null,
           "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"1\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span><span>Maria</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
           "target": [
-            "button[data-jogador=\"1\"]"
+            ".quemJogador.sel[data-jogador=\"1\"]"
           ]
         },
         {
@@ -4077,7 +4333,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"acao\" id=\"quemAdd\" type=\"button\" data-t=\"compAdd\">Adicionar criança</button>",
+          "html": "<button class=\"acao\" id=\"quemAdd\" type=\"submit\" data-t=\"addJog\" disabled=\"\">Adicionar jogador</button>",
           "target": [
             "#quemAdd"
           ]
@@ -4219,7 +4475,7 @@
                 {
                   "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"0\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span><span>Xavier</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
                   "target": [
-                    "button[data-jogador=\"0\"]"
+                    ".quemJogador.sel[data-jogador=\"0\"]"
                   ]
                 }
               ],
@@ -4232,7 +4488,7 @@
           "impact": "serious",
           "html": "<span>Xavier</span>",
           "target": [
-            "button[data-jogador=\"0\"] > span:nth-child(2)"
+            ".quemJogador.sel[data-jogador=\"0\"] > span:nth-child(2)"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         },
@@ -4253,7 +4509,7 @@
           "impact": "serious",
           "html": "<span class=\"quemMar\" aria-hidden=\"true\">✓</span>",
           "target": [
-            "button[data-jogador=\"0\"] > .quemMar[aria-hidden=\"true\"]"
+            ".quemJogador.sel[data-jogador=\"0\"] > .quemMar[aria-hidden=\"true\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
         },
@@ -4271,7 +4527,7 @@
                 {
                   "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"1\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span><span>Maria</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
                   "target": [
-                    "button[data-jogador=\"1\"]"
+                    ".quemJogador.sel[data-jogador=\"1\"]"
                   ]
                 }
               ],
@@ -4284,7 +4540,7 @@
           "impact": "serious",
           "html": "<span>Maria</span>",
           "target": [
-            "button[data-jogador=\"1\"] > span:nth-child(2)"
+            ".quemJogador.sel[data-jogador=\"1\"] > span:nth-child(2)"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         },
@@ -4305,7 +4561,7 @@
           "impact": "serious",
           "html": "<span class=\"quemMar\" aria-hidden=\"true\">✓</span>",
           "target": [
-            "button[data-jogador=\"1\"] > .quemMar[aria-hidden=\"true\"]"
+            ".quemJogador.sel[data-jogador=\"1\"] > .quemMar[aria-hidden=\"true\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
         },

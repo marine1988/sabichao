@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-18T01:47:24.643Z",
+  "timestamp": "2026-12-18T19:29:38.350Z",
   "url": "http://localhost:4173/#falta",
   "toolOptions": {
     "runOnly": {
@@ -965,6 +965,46 @@
             }
           ],
           "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
           "html": "<button class=\"redondo\" id=\"ajuda\" type=\"button\" data-ta=\"comoJogar\" aria-label=\"Ver como se joga\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg></button>",
           "target": [
             "#ajuda"
@@ -1005,7 +1045,7 @@
             }
           ],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"2\" role=\"img\" aria-label=\"2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -1045,7 +1085,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\"><span class=\"letra\">3</span></button>",
           "target": [
             "button[aria-label=\"3, três\"]"
           ]
@@ -1125,9 +1165,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"5, cinco\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -1205,7 +1245,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois… quatro, cinco. Qual falta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois, três… cinco. Qual falta?</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,6 +1317,24 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"redondo\" id=\"ajuda\" type=\"button\" data-ta=\"comoJogar\" aria-label=\"Ver como se joga\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg></button>",
           "target": [
             "#ajuda"
@@ -1295,7 +1353,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"2\" role=\"img\" aria-label=\"2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -1313,7 +1371,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\"><span class=\"letra\">3</span></button>",
           "target": [
             "button[aria-label=\"3, três\"]"
           ]
@@ -1349,9 +1407,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"5, cinco\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -1385,7 +1443,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois… quatro, cinco. Qual falta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois, três… cinco. Qual falta?</div>",
           "target": [
             "#vivo"
           ]
@@ -1421,7 +1479,7 @@
             }
           ],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"2\" role=\"img\" aria-label=\"2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -1439,7 +1497,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois… quatro, cinco. Qual falta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois, três… cinco. Qual falta?</div>",
           "target": [
             "#vivo"
           ]
@@ -2393,41 +2451,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg>",
+          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span>",
           "target": [
-            "#jogadores > .jogador[type=\"button\"]:nth-child(1) > .av > .des"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg>",
-          "target": [
-            "#jogadores > .jogador[type=\"button\"]:nth-child(2) > .av > .des"
+            "button[data-jogador=\"0\"] > .av[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2556,6 +2582,38 @@
           "html": "<div class=\"estrelas\" id=\"estrelas\" aria-hidden=\"true\"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>",
           "target": [
             "#estrelas"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg>",
+          "target": [
+            "#mudoJogo > .des"
           ]
         },
         {
@@ -2945,6 +3003,24 @@
             }
           ],
           "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
           "html": "<button class=\"redondo\" id=\"ajuda\" type=\"button\" data-ta=\"comoJogar\" aria-label=\"Ver como se joga\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg></button>",
           "target": [
             "#ajuda"
@@ -2963,7 +3039,7 @@
             }
           ],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"2\" role=\"img\" aria-label=\"2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -2981,7 +3057,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\"><span class=\"letra\">3</span></button>",
           "target": [
             "button[aria-label=\"3, três\"]"
           ]
@@ -3017,9 +3093,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"5, cinco\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -3053,7 +3129,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois… quatro, cinco. Qual falta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois, três… cinco. Qual falta?</div>",
           "target": [
             "#vivo"
           ]
@@ -3089,7 +3165,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"2\" role=\"img\" aria-label=\"2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -3107,7 +3183,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois… quatro, cinco. Qual falta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois, três… cinco. Qual falta?</div>",
           "target": [
             "#vivo"
           ]
@@ -3157,7 +3233,7 @@
             }
           ],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"2\" role=\"img\" aria-label=\"2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -3189,7 +3265,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois… quatro, cinco. Qual falta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois, três… cinco. Qual falta?</div>",
           "target": [
             "#vivo"
           ]
@@ -3303,6 +3379,38 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"redondo\" id=\"ajuda\" type=\"button\" data-ta=\"comoJogar\" aria-label=\"Ver como se joga\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg></button>",
           "target": [
             "#ajuda"
@@ -3335,7 +3443,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"2\" role=\"img\" aria-label=\"2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -3367,7 +3475,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\"><span class=\"letra\">3</span></button>",
           "target": [
             "button[aria-label=\"3, três\"]"
           ]
@@ -3431,9 +3539,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"5, cinco\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -3495,7 +3603,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois… quatro, cinco. Qual falta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois, três… cinco. Qual falta?</div>",
           "target": [
             "#vivo"
           ]
@@ -3567,6 +3675,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"redondo\" id=\"ajuda\" type=\"button\" data-ta=\"comoJogar\" aria-label=\"Ver como se joga\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg></button>",
           "target": [
             "#ajuda"
@@ -3585,7 +3711,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"2\" role=\"img\" aria-label=\"2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -3603,7 +3729,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\"><span class=\"letra\">3</span></button>",
           "target": [
             "button[aria-label=\"3, três\"]"
           ]
@@ -3639,9 +3765,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"5, cinco\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -3675,7 +3801,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois… quatro, cinco. Qual falta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois, três… cinco. Qual falta?</div>",
           "target": [
             "#vivo"
           ]
@@ -3801,6 +3927,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-label attribute exists and is not empty"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"redondo\" id=\"ajuda\" type=\"button\" data-ta=\"comoJogar\" aria-label=\"Ver como se joga\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg></button>",
           "target": [
             "#ajuda"
@@ -3826,7 +3970,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\"><span class=\"letra\">3</span></button>",
           "target": [
             "button[aria-label=\"3, três\"]"
           ]
@@ -3876,9 +4020,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"5, cinco\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -4013,6 +4157,46 @@
           "html": "<select id=\"rankJogo\">",
           "target": [
             "#rankJogo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"quemNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#quemNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"escolhaNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#escolhaNome"
           ]
         },
         {
@@ -4230,7 +4414,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Vamos começar?</h1>",
+          "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Olá! Sou o Sabichão</h1>",
           "target": [
             "#onbTitulo"
           ]
@@ -4305,6 +4489,60 @@
           "html": "<h1 id=\"compH\" data-t=\"compH\">Quem joga?</h1>",
           "target": [
             "#compH"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "quemNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"quemNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#quemNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "escolhaH",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h1 id=\"escolhaH\" data-t=\"quemSoH\">Quem joga sozinho?</h1>",
+          "target": [
+            "#escolhaH"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "escolhaNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"escolhaNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#escolhaNome"
           ]
         },
         {
@@ -4668,7 +4906,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\"><span class=\"letra\">3</span></button>",
           "target": [
             "button[aria-label=\"3, três\"]"
           ]
@@ -4704,9 +4942,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"5, cinco\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -4833,6 +5071,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<button class=\"redondo\" id=\"mudoJogo\" type=\"button\" data-mudo=\"\" data-ta=\"mudoJogoAria\" aria-pressed=\"false\" aria-label=\"Silenciar o som e a voz\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg></button>",
+          "target": [
+            "#mudoJogo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"redondo\" id=\"ajuda\" type=\"button\" data-ta=\"comoJogar\" aria-label=\"Ver como se joga\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg></button>",
           "target": [
             "#ajuda"
@@ -4851,7 +5107,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"2\" role=\"img\" aria-label=\"2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -4869,7 +5125,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\"><span class=\"letra\">3</span></button>",
           "target": [
             "button[aria-label=\"3, três\"]"
           ]
@@ -4905,9 +5161,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"5, cinco\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -4964,7 +5220,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"2\" role=\"img\" aria-label=\"2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -5018,7 +5274,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"quem\" id=\"quem\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg>Criança 1</span>",
+          "html": "<span class=\"quem\" id=\"quem\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg>Jogador 1</span>",
           "target": [
             "#quem"
           ],
@@ -5237,9 +5493,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<span class=\"faltaCard\" data-i=\"2\" data-n=\"4\">4</span>",
+                  "html": "<span class=\"faltaCard\" data-i=\"1\" data-n=\"3\">3</span>",
                   "target": [
-                    "span[data-i=\"2\"]"
+                    "span[data-i=\"1\"]"
                   ]
                 }
               ],
@@ -5250,9 +5506,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"faltaCard\" data-i=\"2\" data-n=\"4\">4</span>",
+          "html": "<span class=\"faltaCard\" data-i=\"1\" data-n=\"3\">3</span>",
           "target": [
-            "span[data-i=\"2\"]"
+            "span[data-i=\"1\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },
@@ -5301,7 +5557,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
+                  "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\"><span class=\"letra\">3</span></button>",
                   "target": [
                     "button[aria-label=\"3, três\"]"
                   ]
@@ -5365,9 +5621,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+                  "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
                   "target": [
-                    "button[aria-label=\"5, cinco\"]"
+                    "button[aria-label=\"4, quatro\"]"
                   ]
                 }
               ],
@@ -5378,9 +5634,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">5</span>",
+          "html": "<span class=\"letra\">4</span>",
           "target": [
-            "button[aria-label=\"5, cinco\"] > .letra"
+            "button[aria-label=\"4, quatro\"] > .letra"
           ],
           "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },
@@ -5410,7 +5666,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Dois… quatro, cinco. Qual falta?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Dois, três… cinco. Qual falta?</p>",
           "target": [
             "#legenda"
           ],

@@ -91,6 +91,9 @@ test.describe('Revisão geral: textos, idiomas, endereços e demonstrações', (
       'Para os pais',
       'Adicionar criança',
       'Adicionar jogador',
+      'Adicionar e jogar',
+      'Nome do jogador',
+      'Quem joga sozinho',
       'Rondas por sessão',
       'Dificuldade',
       'Letras em jogo',
@@ -100,6 +103,7 @@ test.describe('Revisão geral: textos, idiomas, endereços e demonstrações', (
       'manter premido',
       'Passo ',
       'Criança ',
+      'Jogador ',
       'Ainda não houve',
       'Último jogo',
       'Confirmar:',
@@ -133,9 +137,20 @@ test.describe('Revisão geral: textos, idiomas, endereços e demonstrações', (
             return !a || a === e.dataset.ta
           })
           .map((e) => e.dataset.ta)
-        return { t, ta }
+        const tp = Array.from(document.querySelectorAll<HTMLInputElement>('[data-tp]'))
+          .filter(visivel)
+          .filter((e) => {
+            const a = (e.getAttribute('placeholder') ?? '').trim()
+            return !a || a === e.dataset.tp
+          })
+          .map((e) => e.dataset.tp)
+        return { t, ta, tp }
       })
-      expect(porTraduzir, `${ecra}: data-t/data-ta por traduzir`).toEqual({ t: [], ta: [] })
+      expect(porTraduzir, `${ecra}: data-t/data-ta/data-tp por traduzir`).toEqual({
+        t: [],
+        ta: [],
+        tp: [],
+      })
     }
 
     // ---- início ----
@@ -161,7 +176,8 @@ test.describe('Revisão geral: textos, idiomas, endereços e demonstrações', (
     await expect(page.locator('#compH')).toHaveText('Who is playing?')
     await expect(page.locator('#compSub')).toHaveText('Choose 2 to 4 players.')
     await expect(page.locator('#quemComecar')).toHaveText('Start')
-    await expect(page.locator('#quemAdd')).toHaveText('Add child')
+    await expect(page.locator('#quemAdd')).toHaveText('Add player')
+    await expect(page.locator('#quemNome')).toHaveAttribute('placeholder', 'Player name')
     await expect(page.locator('#quemVoltar')).toHaveText('Back')
     await semPortugues('companhia EN')
 
@@ -262,21 +278,23 @@ test.describe('Revisão geral: textos, idiomas, endereços e demonstrações', (
   test('em inglês: #duelo, «Quem joga?» e o resultado também falam inglês', async ({ page }) => {
     await stubVoz(page)
     await gotoFirstRun(page, '?lang=en')
-    await page.locator('#onbSaltar').click()
+    // dois jogadores sem nome escolhido: «Player 1» e «Player 2»
+    await completarOnb(page, { n: 2, nomes: ['', ''] })
     await expect(page.locator('#inicio')).toBeVisible()
     await page.goto('/?lang=en#duelo', { waitUntil: 'load' })
     await expect(page.locator('#inicio')).toBeVisible()
     expect(await page.evaluate(() => location.hash)).toBe('')
     await expect(page.locator('#entrada a[href="#letras"]')).toContainText('Letter Hunt')
-    // com os nomes por omissão, em inglês o nome é «Child 1»
+    // com os nomes por omissão, em inglês o nome é «Player N»
     await page.locator('#entrada a[href="#letras"]').click()
     await page.locator('#modoCompanhia').click()
     await expect(page.locator('#companhia')).toBeVisible()
-    await expect(page.locator('#quemLista')).toContainText('Child 1')
-    await expect(page.locator('#quemLista')).toContainText('Child 2')
+    await expect(page.locator('#quemLista')).toContainText('Player 1')
+    await expect(page.locator('#quemLista')).toContainText('Player 2')
+    await expect(page.locator('#quemLista')).not.toContainText('Child')
     await page.locator('#quemComecar').click()
     await expect(page.locator('#jogo')).toBeVisible()
-    await expect(page.locator('#vivo')).toContainText('Your turn, Child 1')
+    await expect(page.locator('#vivo')).toContainText('Your turn, Player 1')
     // a pontuação e o histórico também são guardados na língua certa
     const estado = await page.evaluate(
       (k) => JSON.parse(localStorage.getItem(k) ?? 'null'),

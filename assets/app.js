@@ -377,36 +377,30 @@ const ui={
   langH:'Idioma',langP:'Muda a língua dos jogos e dos textos. Fica guardado neste aparelho.',
   rondasH:'Rondas por sessão',apagar:'Apagar progresso',apagarConf:'Confirmar: apagar tudo?',
   syncAparelho:'As definições e o progresso ficam guardados neste aparelho.',
-  crianca:n=>'Criança '+n,trocaAnimal:n=>'Trocar o animal do jogador '+n,nomeAria:n=>'Nome do jogador '+n,
+  jogador:n=>'Jogador '+n,trocaAnimal:n=>'Trocar o animal do jogador '+n,nomeAria:n=>'Nome do jogador '+n,
   sexoH:'Menino ou menina',sexoM:'Menino',sexoF:'Menina',sexoAria:n=>'Menino ou menina: jogador '+n,
-  /* Onboarding (primeira utilização) */
-  onbTitulo:'Vamos começar?',
-  onbSub:'Três perguntas rápidas para os jogos ficarem à medida. Não é preciso conta e nada sai deste aparelho.',
-  onbPasso:(a,b)=>'Passo '+a+' de '+b,
-  onbQtdH:'Quantas crianças vão jogar?',
-  onbQtd1:'Uma criança',onbQtd2:'Duas crianças',onbQtd3:'Três crianças',onbQtd4:'Quatro crianças',
-  onbNomesH:'Como se chamam?',
-  onbNomeRot:n=>'Nome da criança '+n,
-  onbNomeDica:'Até 12 letras. Podes deixar como está.',
-  onbIdadeH:'Que idade têm?',onbIdadeH1:'Que idade tem?',
-  onbIdade1:'3 a 4 anos',onbIdade2:'5 a 6 anos',onbIdade3:'7 anos ou mais',
-  onbIdadeP:'Cada criança começa no nível da sua idade. A idade muda o ponto de partida dos jogos.',
-  onbIdadeDe:n=>'Idade de '+n,
-  onbSaltar:'Saltar',onbVoltar:'Voltar',onbSeguir:'Seguir',onbComecar:'Começar a jogar',
-  onbAnuncio:(a,b,t)=>'Passo '+a+' de '+b+'. '+t,
-  onbPronto:'Está tudo pronto! Bons jogos.',
+  /* Apresentação (primeira utilização): sem perguntas, só «Começar». Os nomes pedem-se ao abrir um jogo. */
+  onbTitulo:'Olá! Sou o Sabichão',
+  onbSub:'Escolhe um jogo e diz-me quem vai jogar. Não é preciso conta e nada sai deste aparelho.',
+  onbComecar:'Começar',onbPronto:'Está tudo pronto! Bons jogos.',
+  /* Idades dos jogadores */
+  faixa1:'3 a 4 anos',faixa2:'5 a 6 anos',faixa3:'7 anos ou mais',
+  faixaDe:n=>'Idade de '+n,
+  /* Escolher quem joga (ao abrir um jogo) */
+  pickNome:'Nome do jogador',pickNomeAria:'Nome do novo jogador',
+  soloAdd:'Adicionar e jogar',soloSub:'Escolhe um jogador ou cria um novo.',
   /* Resultado */
   dueloOutra:'Jogar outra vez',
   companhiaHist:(jogo,pares)=>'Último jogo com companhia: '+jogo+' — '+pares.join(', ')+'.',
   companhiaSem:'Ainda não houve nenhum jogo com companhia.',
   faixaH:'Idade das crianças',
   faixaP:'Cada criança tem a sua idade. Muda o ponto de partida da dificuldade; cada jogo continua a subir e a descer sozinho.',
-  duelFaltam:'Para jogar com companhia são precisos pelo menos dois jogadores. Toca em «Adicionar criança».',
+  duelFaltam:'Para jogar com companhia são precisos pelo menos dois jogadores. Escreve o nome de outro jogador e toca em «Adicionar jogador».',
   /* Escolha de modo (jogo -> modo) */
   modoH:'Quem vai jogar?',modoSozinho:'Sozinho',modoSozinhoP:'1 jogador',
   modoCompanhia:'Com companhia',modoCompanhiaP:'2 a 4 jogadores',
   quemSoH:'Quem joga sozinho?',
-  compH:'Quem joga?',compSub:'Escolhe de 2 a 4 jogadores.',compComecar:'Começar',compAdd:'Adicionar criança',
+  compH:'Quem joga?',compSub:'Escolhe de 2 a 4 jogadores.',compComecar:'Começar',
   compMin:'É preciso escolher pelo menos 2 jogadores.',compMax:'No máximo 4 jogadores.',
   compSel:n=>n===1?'1 jogador escolhido':n+' jogadores escolhidos',
   voltarBtn:'Voltar',nivelAtual:(L,mx)=>'Nível '+L+' de '+mx,
@@ -440,7 +434,7 @@ const ui={
   contaApagar:'Apagar conta',contaApagarConf:'Confirmar: apagar conta?',
   contaCriarOk:'Criar',contaTituloCriar:'Criar conta de jogador',contaTituloEntrar:'Entrar numa conta',
   contaNomeRot:'Nome de jogador',contaPinRot:'PIN (4 números)',contaPin2Rot:'Repetir o PIN',
-  contaQuem:n=>'Criança: '+n,
+  contaQuem:n=>'Jogador: '+n,
   contaErroNome:'O nome tem de ter 3 a 12 caracteres.',
   contaErroNomeExiste:'Esse nome já existe. Escolhe outro.',
   contaErroNomeProibido:'Esse nome não pode ser usado.',
@@ -819,36 +813,30 @@ const ui={
   langH:'Language',langP:'Changes the language of the games and the texts. It is saved on this device.',
   rondasH:'Rounds per session',apagar:'Erase progress',apagarConf:'Confirm: erase everything?',
   syncAparelho:'Settings and progress are saved on this device.',
-  crianca:n=>'Child '+n,trocaAnimal:n=>'Change the animal for player '+n,nomeAria:n=>'Name of player '+n,
+  jogador:n=>'Player '+n,trocaAnimal:n=>'Change the animal for player '+n,nomeAria:n=>'Name of player '+n,
   sexoH:'Boy or girl',sexoM:'Boy',sexoF:'Girl',sexoAria:n=>'Boy or girl: player '+n,
-  /* Onboarding (first use) */
-  onbTitulo:'Shall we start?',
-  onbSub:'Three quick questions to tailor the games. No account needed and nothing leaves this device.',
-  onbPasso:(a,b)=>'Step '+a+' of '+b,
-  onbQtdH:'How many children are playing?',
-  onbQtd1:'One child',onbQtd2:'Two children',onbQtd3:'Three children',onbQtd4:'Four children',
-  onbNomesH:'What are their names?',
-  onbNomeRot:n=>'Name of child '+n,
-  onbNomeDica:'Up to 12 letters. You can leave it as it is.',
-  onbIdadeH:'How old are they?',onbIdadeH1:'How old is the child?',
-  onbIdade1:'3 to 4 years',onbIdade2:'5 to 6 years',onbIdade3:'7 years or older',
-  onbIdadeP:'Each child starts at the level for their age. The age sets the starting difficulty of the games.',
-  onbIdadeDe:n=>'Age of '+n,
-  onbSaltar:'Skip',onbVoltar:'Back',onbSeguir:'Next',onbComecar:'Start playing',
-  onbAnuncio:(a,b,t)=>'Step '+a+' of '+b+'. '+t,
-  onbPronto:'All set! Have fun.',
+  /* Presentation (first use): no questions, just "Start". Names are asked when a game is opened. */
+  onbTitulo:'Hi! I am Sabichão',
+  onbSub:'Pick a game and tell me who is playing. No account needed and nothing leaves this device.',
+  onbComecar:'Start',onbPronto:'All set! Have fun.',
+  /* Player ages */
+  faixa1:'3 to 4 years',faixa2:'5 to 6 years',faixa3:'7 years or older',
+  faixaDe:n=>'Age of '+n,
+  /* Choosing who plays (when a game is opened) */
+  pickNome:'Player name',pickNomeAria:'New player name',
+  soloAdd:'Add and play',soloSub:'Choose a player or create a new one.',
   /* Result */
   dueloOutra:'Play again',
   companhiaHist:(jogo,pares)=>'Last game with company: '+jogo+' — '+pares.join(', ')+'.',
   companhiaSem:'There have been no games with company yet.',
   faixaH:'Children\u2019s age',
   faixaP:'Each child has their own age. It changes the starting difficulty; each game still goes up and down by itself.',
-  duelFaltam:'Playing with company needs at least two players. Tap “Add child”.',
+  duelFaltam:'Playing with company needs at least two players. Type another player’s name and tap “Add player”.',
   /* Mode choice (game -> mode) */
   modoH:'Who is playing?',modoSozinho:'Alone',modoSozinhoP:'1 player',
   modoCompanhia:'With company',modoCompanhiaP:'2 to 4 players',
   quemSoH:'Who is playing alone?',
-  compH:'Who is playing?',compSub:'Choose 2 to 4 players.',compComecar:'Start',compAdd:'Add child',
+  compH:'Who is playing?',compSub:'Choose 2 to 4 players.',compComecar:'Start',
   compMin:'Choose at least 2 players.',compMax:'At most 4 players.',
   compSel:n=>n===1?'1 player chosen':n+' players chosen',
   voltarBtn:'Back',nivelAtual:(L,mx)=>'Level '+L+' of '+mx,
@@ -882,7 +870,7 @@ const ui={
   contaApagar:'Delete account',contaApagarConf:'Confirm: delete account?',
   contaCriarOk:'Create',contaTituloCriar:'Create player account',contaTituloEntrar:'Sign in to an account',
   contaNomeRot:'Player name',contaPinRot:'PIN (4 numbers)',contaPin2Rot:'Repeat the PIN',
-  contaQuem:n=>'Child: '+n,
+  contaQuem:n=>'Player: '+n,
   contaErroNome:'The name must be 3 to 12 characters.',
   contaErroNomeExiste:'That name is already taken. Choose another.',
   contaErroNomeProibido:'That name cannot be used.',
@@ -938,7 +926,8 @@ const AVS=['🦊','🐼','🦁','🐸','🐙','🦄','🐯','🐨'];
 const KEY='caca-letras-v1';
 /* Onboarding: só interessa saber se já foi feito. Chave própria para o progresso dos jogos
    poder ser apagado sem voltar a mostrar o questionário. */
-const ONBKEY='sabichao-onb-v1';
+/* marca da apresentação de entrada (JGP-51); v1 = questionário antigo (já não se repete) */
+const ONBKEY='sabichao-onb-v2',ONBKEY_V1='sabichao-onb-v1';
 const FAIXAS=['3-4','5-6','7+'];
 const NIVEL_FAIXA={'3-4':1,'5-6':2,'7+':3};
 const NOME_MAX=12;
@@ -1470,7 +1459,7 @@ const rondasDe=k=>GAMES[k].rondas||S.rounds;
    e as suas letras em jogo; jogadores e rondas são comuns. */
 const gs0=()=>({level:1,up:0,down:0,fixed:0,m:{}});
 function fixP(p,i){
-  if(typeof p.name!=='string'||/^(Jogador|Player|Criança|Child) [1-4]$/.test(p.name))p.name='';
+  if(typeof p.name!=='string'||/^(Jogador|Player|Criança|Child) (?:[1-9]|10)$/.test(p.name))p.name='';
   p.name=p.name.slice(0,NOME_MAX);p.av=AVD[p.av]?p.av:AVS[i%AVS.length];
   p.sexo=p.sexo==='f'?'f':'m';
   /* cada criança tem a sua faixa de idade (o estado antigo tinha uma só para todos) */
@@ -1495,7 +1484,7 @@ function fixP(p,i){
       g.level=Math.min(Math.max(1,g.level|0),mx);g.fixed=Math.min(Math.max(0,g.fixed|0),mx);g.up=g.up|0;g.down=g.down|0;g.m=g.m||{}})});
   return p;
 }
-const def=()=>({t:0,players:[fixP({},0),fixP({},1)],letters:PACKS.pt.letras0.slice(),lettersEn:PACKS.en.letras0.slice(),rounds:8,faixa:'5-6',audio:'lib',velocidade:'normal',mudo:false,lastGame:''});
+const def=()=>({t:0,players:[fixP({},0)],letters:PACKS.pt.letras0.slice(),lettersEn:PACKS.en.letras0.slice(),rounds:8,faixa:'5-6',audio:'lib',velocidade:'normal',mudo:false,lastGame:''});
 /* valida e completa um estado lido do aparelho ou da conta; devolve null se não servir */
 function limpa(r){try{
   if(r&&Array.isArray(r.players)&&r.players.length&&Array.isArray(r.letters)){
@@ -1525,9 +1514,9 @@ const GK=()=>LANG==='en'?'ge':'g';
 const LK=()=>LANG==='en'?'lettersEn':'letters';
 const gsDe=(p,k)=>p[GK()][k];
 const letras=()=>S[LK()];
-const nomeJ=i=>S.players[i].name||P.ui.crianca(i+1);
-/* nomes por omissão ("Criança N") são femininos: «Vez da Criança 1», «A Criança 1 ganhou!» */
-const sexJ=i=>(!S.players[i].name||S.players[i].sexo==='f')?'f':'m';
+const nomeJ=i=>S.players[i].name||P.ui.jogador(i+1);
+/* sem nome, o rótulo «Jogador N» é masculino: «Vez do Jogador 1», «O Jogador 1 ganhou!» */
+const sexJ=i=>(S.players[i].name&&S.players[i].sexo==='f')?'f':'m';
 
 /* Voz */
 const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
@@ -1828,16 +1817,56 @@ function openModo(k,silent){
   try{$('modoSozinho').focus({preventScroll:true})}catch(e){}
   if(!silent)say(P.ui.modoH);
 }
+/* Há lugar para um jogador novo? (menos de 4 guardados, ou um sem nome por baptizar) */
+const podeJogadorNovo=()=>S.players.length<4||S.players.some(p=>p.name==='');
+/* Cria um jogador a partir do nome escrito no ecrã de escolha. Se houver um jogador por
+   omissão sem nome («Jogador 1»), dá-lhe esse nome em vez de criar um duplicado.
+   Devolve o índice ou -1 se o nome estiver vazio / não houver lugar. */
+function novoJogadorNoPicker(nome){
+  const bruto=String(nome||'').trim().slice(0,NOME_MAX);
+  if(!bruto)return -1;
+  let i=S.players.findIndex(p=>p.name==='');
+  if(i>=0)S.players[i].name=bruto;
+  else{
+    if(S.players.length>=4)return -1;
+    i=S.players.length;S.players.push(fixP({name:bruto},i));
+  }
+  save();
+  return i;
+}
+/* Escolha de quem joga sozinho: 1 dos jogadores guardados ou um novo (que começa já) */
+function renderEscolha(){
+  const box=$('jogadores');box.innerHTML='';
+  S.players.forEach((p,i)=>{
+    const b=el('button','jogador');b.type='button';b.dataset.jogador=String(i);
+    const a=el('span','av');a.innerHTML=avHTML(p.av);a.setAttribute('aria-hidden','true');
+    const n=el('span');n.textContent=nomeJ(i);
+    b.append(a,n);
+    b.addEventListener('click',()=>{CUR=i;startGame(PEND||S.lastGame||'letras')});
+    box.append(b)});
+  $('escolhaNome').value='';
+  $('escolhaNovo').hidden=!podeJogadorNovo();
+  escolhaForm();
+}
+function escolhaForm(){const inp=$('escolhaNome');$('escolhaAdd').disabled=!inp.value.trim()}
+$('escolhaNome').addEventListener('input',escolhaForm);
+$('escolhaNovo').addEventListener('submit',e=>{
+  e.preventDefault();
+  const i=novoJogadorNoPicker($('escolhaNome').value);
+  if(i<0)return;
+  CUR=i;startGame(PEND||S.lastGame||'letras');
+});
 /* Escolha de quem joga no modo companhia (2 a 4 jogadores) */
 function openQuem(aviso){
   quiet();
   const k=PEND||S.lastGame||'letras';
-  QUEM={jogo:k,sel:new Set(S.players.map((_,i)=>i))};
+  QUEM={jogo:k,sel:new Set(S.players.slice(0,4).map((_,i)=>i))};
   $('compH').textContent=P.ui.compH;
+  $('quemNome').value='';
   renderQuem();
   show('companhia');
   say(P.ui.compH+'. '+(aviso||P.ui.compSub));
-  try{($('quemComecar').disabled?$('quemAdd'):$('quemComecar')).focus({preventScroll:true})}catch(e){}
+  try{($('quemComecar').disabled?$('quemNome'):$('quemComecar')).focus({preventScroll:true})}catch(e){}
 }
 function renderQuem(){
   const box=$('quemLista');box.innerHTML='';
@@ -1852,20 +1881,24 @@ function renderQuem(){
     b.addEventListener('click',()=>toggleQuem(i));
     box.append(b)});
   $('quemComecar').disabled=QUEM.sel.size<2;
-  $('quemAdd').hidden=S.players.length>=4;
+  $('quemNovo').hidden=!podeJogadorNovo();
+  quemForm();
 }
-/* menos de 4 crianças: acrescenta uma com os valores por omissão e deixa-a escolhida */
-function addCriancaQuem(){
-  if(!QUEM||S.players.length>=4)return;
-  const i=S.players.length;
-  S.players.push(fixP({},i));save();
+function quemForm(){const inp=$('quemNome');$('quemAdd').disabled=!inp.value.trim()}
+$('quemNome').addEventListener('input',quemForm);
+/* acrescenta o jogador escrito no campo e deixa-o escolhido */
+function addJogadorQuem(){
+  if(!QUEM)return;
+  const i=novoJogadorNoPicker($('quemNome').value);
+  if(i<0)return;
+  $('quemNome').value='';
   if(QUEM.sel.size<4)QUEM.sel.add(i);
   renderQuem();
   const b=$('quemLista').querySelector('[data-jogador="'+i+'"]');
   if(b)b.focus({preventScroll:true});
   $('vivo').textContent=P.ui.compSel(QUEM.sel.size);
 }
-$('quemAdd').addEventListener('click',addCriancaQuem);
+$('quemNovo').addEventListener('submit',e=>{e.preventDefault();addJogadorQuem()});
 function toggleQuem(i){
   if(!QUEM)return;
   if(QUEM.sel.has(i)){
@@ -1911,6 +1944,7 @@ function aplicaTextos(){const u=P.ui;
   document.documentElement.lang=P.html;
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=u[e.dataset.t]});
   document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',u[e.dataset.ta]));
+  document.querySelectorAll('[data-tp]').forEach(e=>{e.placeholder=u[e.dataset.tp]});
   aplicarMudo();
   $('lingua').querySelectorAll('button[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
   $('lingua').setAttribute('aria-label',u.idiomaAria);
@@ -1945,12 +1979,8 @@ function goHome(){pararPrefetch();quiet();G=null;PEND=null;QUEM=null;TOK++;tema(
 function chooseGame(k,silent){
   pararPrefetch();quiet();G=null;TOK++;PEND=k;S.lastGame=k;save();tema(k);setHash(k);
   if(GIDS.includes(k))loadManifest(k);
-  if(S.players.length===1){CUR=0;return startGame(k)}
-  const t=meta(k);$('escolhaJogo').textContent=t.nome;
-  const box=$('jogadores');box.innerHTML='';
-  S.players.forEach((p,i)=>{const b=el('button','jogador');b.type='button';
-    const a=el('span','av');a.innerHTML=avHTML(p.av);const n=el('span');n.textContent=nomeJ(i);
-    b.append(a,n);b.addEventListener('click',()=>{CUR=i;startGame(k)});box.append(b)});
+  $('escolhaJogo').textContent=meta(k).nome;
+  renderEscolha();
   show('escolha');if(!silent)say(P.m.quem);
 }
 function route(first){const k=location.hash.slice(1);
@@ -2497,119 +2527,34 @@ function closeDemo(){DT++;quiet();$('demo').hidden=true;fecharModal($('demo'));i
 $('ajuda').addEventListener('click',runDemo);
 $('demoFechar').addEventListener('click',closeDemo);
 
-/* ===== Onboarding =====
-   Três perguntas na primeira utilização: quantas crianças, como se chamam e que idades têm.
-   Sem contas e sem servidor — fica tudo no localStorage deste aparelho. */
-let ONB=null,ONBST=1,ONBD=null;
-function lerOnb(){try{return localStorage.getItem(ONBKEY)==='1'}catch(e){return false}}
+/* ===== Apresentação de entrada (JGP-51) =====
+   Um só ecrã na primeira utilização, sem perguntas: o Sabichão apresenta-se e «Começar»
+   leva ao início. Os nomes dos jogadores só se pedem quando se abre um jogo; até lá fica
+   1 jogador por omissão (sem nome, aparece como «Jogador 1»). */
+let ONB=null;
+function lerOnb(){
+  try{
+    if(localStorage.getItem(ONBKEY)==='1')return true;
+    /* quem já tinha concluído o questionário antigo (v1) não volta a ver a apresentação */
+    if(localStorage.getItem(ONBKEY_V1)==='1'){localStorage.setItem(ONBKEY,'1');return true}
+  }catch(e){}
+  return false;
+}
 function marcaOnb(){ONB=true;try{localStorage.setItem(ONBKEY,'1')}catch(e){}}
-/* um passo do questionário: cartão com um rádio por baixo (o rótulo é o cartão todo) */
-function onbOpcao(nome,valor,texto,sel,aoEscolher){
-  const lab=el('label','onbOpcao'+(sel?' sel':''));lab.dataset.v=String(valor);
-  const inp=el('input');inp.type='radio';inp.name=nome;inp.value=String(valor);inp.checked=sel;
-  const sp=el('span');sp.textContent=texto;
-  lab.append(inp,sp);
-  inp.addEventListener('change',()=>{
-    Array.from(lab.parentNode.children).forEach(x=>x.classList.toggle('sel',x===lab));
-    if(aoEscolher)aoEscolher(valor)});
-  return lab;
-}
-/* menino/menina: só o artigo da voz depende disto ("O Xavier ganhou!" / "A Maria ganhou!") */
-function onbSexo(i){
-  const u=P.ui,box=el('div','seg onbSexo');
-  box.setAttribute('role','group');box.setAttribute('aria-label',u.sexoAria(i+1));
-  [['m',u.sexoM],['f',u.sexoF]].forEach(([v,t])=>{
-    const b=el('button');b.type='button';b.dataset.sexo=v;
-    b.setAttribute('aria-pressed',ONBD.sexos[i]===v);b.textContent=t;
-    b.addEventListener('click',()=>{
-      ONBD.sexos[i]=v;
-      Array.from(box.children).forEach(x=>x.setAttribute('aria-pressed',x===b))});
-    box.append(b)});
-  return box;
-}
-function faixaTexto(f){return f==='3-4'?P.ui.onbIdade1:f==='5-6'?P.ui.onbIdade2:P.ui.onbIdade3}
-function renderOnb(passo){
-  ONBST=passo;
-  const u=P.ui,corpo=$('onbCorpo');
-  if(!ONBD)ONBD={n:2,nomes:['','','',''],sexos:['m','m','m','m'],faixas:['5-6','5-6','5-6','5-6']};
-  corpo.innerHTML='';
-  $('onbPasso').textContent=u.onbPasso(passo,3);
-  $('onbVoltar').hidden=passo===1;
-  $('onbSeguir').textContent=passo===3?u.onbComecar:u.onbSeguir;
-  const fs=el('fieldset','onbGrupo'),lg=el('legend');
-  const grupo=el('div','onbOpcoes'),dica=el('p','onbDica');
-  let anuncio='';
-  if(passo===1){
-    lg.textContent=u.onbQtdH;
-    [[1,u.onbQtd1],[2,u.onbQtd2],[3,u.onbQtd3],[4,u.onbQtd4]].forEach(([v,t])=>grupo.append(
-      onbOpcao('onbN',v,t,ONBD.n===v,val=>{ONBD.n=val})));
-    fs.append(lg,grupo);anuncio=u.onbQtdH;
-  }else if(passo===2){
-    lg.textContent=u.onbNomesH;fs.append(lg);
-    for(let i=0;i<ONBD.n;i++){
-      const linha=el('div','onbPessoa');
-      const lab=el('label','onbCampo');lab.htmlFor='onbNome'+i;
-      const sp=el('span');sp.textContent=u.onbNomeRot(i+1);
-      const inp=el('input');inp.id='onbNome'+i;inp.type='text';inp.maxLength=NOME_MAX;
-      inp.value=ONBD.nomes[i]||'';inp.placeholder=u.crianca(i+1);
-      inp.setAttribute('autocomplete','off');inp.setAttribute('spellcheck','false');
-      inp.addEventListener('input',()=>{ONBD.nomes[i]=inp.value});
-      lab.append(sp,inp);linha.append(lab,onbSexo(i));fs.append(linha);
-    }
-    dica.textContent=u.onbNomeDica;fs.append(dica);anuncio=u.onbNomesH;
-  }else{
-    /* uma idade por criança: com dois irmãos, um pode ter 4 anos e o outro 7 */
-    lg.textContent=ONBD.n===1?u.onbIdadeH1:u.onbIdadeH;
-    fs.append(lg);
-    for(let i=0;i<ONBD.n;i++){
-      const nome=String(ONBD.nomes[i]||'').trim()||u.crianca(i+1);
-      const bloco=el('div','onbIdade');
-      if(ONBD.n>1){const quem=el('p','onbIdadeQuem');quem.textContent=nome;bloco.append(quem)}
-      const opcoes=el('div','onbOpcoes onbIdades');
-      opcoes.setAttribute('role','group');opcoes.setAttribute('aria-label',u.onbIdadeDe(nome));
-      FAIXAS.forEach(f=>opcoes.append(
-        onbOpcao('onbIdade'+i,f,faixaTexto(f),(ONBD.faixas[i]||'5-6')===f,val=>{ONBD.faixas[i]=val})));
-      bloco.append(opcoes);fs.append(bloco);
-    }
-    dica.textContent=u.onbIdadeP;fs.append(dica);anuncio=lg.textContent;
-  }
-  corpo.append(fs);
-  /* foco gerido: o controlo já escolhido (ou o primeiro) recebe o foco, sem rolar a página */
-  const primeiro=corpo.querySelector('input:checked')||corpo.querySelector('input');
-  if(primeiro){try{primeiro.focus({preventScroll:true})}catch(e){}}
-  /* o aria-live (#vivo) e a voz anunciam o passo */
-  say(u.onbAnuncio(passo,3,anuncio));
-}
+function faixaTexto(f){return f==='3-4'?P.ui.faixa1:f==='5-6'?P.ui.faixa2:P.ui.faixa3}
 function abrirOnb(){
-  ONBD={n:Math.min(4,Math.max(1,S.players.length)),
-    nomes:S.players.map(p=>p.name||''),
-    sexos:S.players.map(p=>p.sexo||'m'),
-    faixas:S.players.map(p=>FAIXAS.includes(p.faixa)?p.faixa:(S.faixa||'5-6'))};
   quiet();pararPrefetch();G=null;PEND=null;TOK++;tema(null);setHash('');
-  show('onboarding');renderOnb(1);
+  show('onboarding');
+  say(P.ui.onbSub);
+  try{$('onbComecar').focus({preventScroll:true})}catch(e){}
 }
-function onbPasso(){if(ONBST<3)return renderOnb(ONBST+1);aplicarOnb(ONBD)}
-/* aplica as respostas ao estado guardado: jogadores, nomes e faixa de idade */
-function aplicarOnb(d){
-  const n=Math.max(1,Math.min(4,d.n|0));
-  while(S.players.length<n)S.players.push(fixP({},S.players.length));
-  if(S.players.length>n)S.players=S.players.slice(0,n);
-  S.players.forEach((p,i)=>{
-    const bruto=String(d.nomes[i]||'').trim().slice(0,NOME_MAX);
-    /* deixar o nome pré-preenchido é o mesmo que não escolher nome nenhum */
-    p.name=bruto===P.ui.crianca(i+1)?'':bruto;
-    p.sexo=(d.sexos&&d.sexos[i])==='f'?'f':'m';
-    p.faixa=FAIXAS.includes(d.faixas&&d.faixas[i])?d.faixas[i]:'5-6';
-  });
-  S.faixa=S.players[0].faixa;
-  aplicaFaixa();
-  CUR=0;save();marcaOnb();
-  renderHome();show('inicio');
+function onbComecar(){
+  marcaOnb();save();renderHome();show('inicio');
   const alvo=$('entrada')&&$('entrada').firstElementChild;
   if(alvo&&alvo.focus){try{alvo.focus({preventScroll:true})}catch(e){}}
   say(P.ui.onbPronto);
 }
-/* a idade de cada criança dá o seu ponto de partida; o nível continua a subir e a descer sozinho */
+/* a idade de cada jogador dá o seu ponto de partida; o nível continua a subir e a descer sozinho */
 function aplicaFaixa(so){
   S.players.forEach((p,i)=>{
     if(so!=null&&i!==so)return;
@@ -2620,10 +2565,7 @@ function aplicaFaixa(so){
         g.level=Math.min(lv,GAMES[k].nv);g.up=0;g.down=0})});
   });
 }
-$('onbForm').addEventListener('submit',e=>{e.preventDefault();onbPasso()});
-$('onbVoltar').addEventListener('click',()=>{if(ONBST>1)renderOnb(ONBST-1)});
-$('onbSaltar').addEventListener('click',()=>{
-  aplicarOnb({n:2,nomes:['',''],sexos:['m','m'],faixas:['5-6','5-6']})});
+$('onbComecar').addEventListener('click',onbComecar);
 
 $('dueloFimCasa').addEventListener('click',()=>goHome());
 $('dueloOutra').addEventListener('click',()=>{
@@ -3007,7 +2949,7 @@ function renderPais(foco){
   S.players.forEach((p,i)=>{const row=el('div','linha');const c=el('span','cor j'+i);
     const av=el('button','avbtn');av.type='button';av.innerHTML=avHTML(p.av);av.setAttribute('aria-label',u.trocaAnimal(i+1));
     av.addEventListener('click',()=>{p.av=AVS[(AVS.indexOf(p.av)+1)%AVS.length];save();av.innerHTML=avHTML(p.av)});
-    const inp=el('input');inp.id='nome'+i;inp.type='text';inp.value=p.name;inp.placeholder=u.crianca(i+1);inp.maxLength=NOME_MAX;inp.setAttribute('aria-label',u.nomeAria(i+1));
+    const inp=el('input');inp.id='nome'+i;inp.type='text';inp.value=p.name;inp.placeholder=u.jogador(i+1);inp.maxLength=NOME_MAX;inp.setAttribute('aria-label',u.nomeAria(i+1));
     inp.addEventListener('input',()=>{p.name=inp.value.trim();save()});
     inp.addEventListener('change',()=>{p.name=inp.value.trim();save();renderNomeJogador(i)});
     /* menino/menina: só muda o artigo da voz ("O Xavier ganhou!" / "A Maria ganhou!") */
@@ -3026,7 +2968,7 @@ function renderPais(foco){
   S.players.forEach((p,i)=>{
     const linha=el('div','linha faixaJ');
     const n=el('span','quemdif');n.textContent=nomeJ(i);
-    const seg=el('div','seg');seg.setAttribute('role','group');seg.setAttribute('aria-label',u.onbIdadeDe(nomeJ(i)));
+    const seg=el('div','seg');seg.setAttribute('role','group');seg.setAttribute('aria-label',u.faixaDe(nomeJ(i)));
     FAIXAS.forEach(f=>{const b=el('button');b.type='button';b.dataset.faixa=f;b.dataset.jogador=String(i);
       b.setAttribute('aria-pressed',p.faixa===f);b.textContent=faixaTexto(f);
       b.addEventListener('click',()=>{p.faixa=f;S.faixa=S.players[0].faixa;aplicaFaixa(i);save();
@@ -3108,7 +3050,7 @@ function renderVoz(foco){
 function openPais(){quiet();renderPais();$('pais').hidden=false;abrirModal($('pais'),$('config'))}
 function fecharPais(){$('pais').hidden=true;fecharModal($('pais'));renderHome();
   /* se o ecrã «Quem joga?» estiver aberto, a lista e a seleção seguem o estado atual */
-  if(QUEM&&!$('companhia').hidden){QUEM.sel=new Set(S.players.map((_,i)=>i));renderQuem()}}
+  if(QUEM&&!$('companhia').hidden){QUEM.sel=new Set(S.players.slice(0,4).map((_,i)=>i));renderQuem()}}
 $('addJog').addEventListener('click',()=>{if(S.players.length<4){S.players.push(fixP({},S.players.length));save();renderPais('#nome'+(S.players.length-1))}});
 document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{S.rounds=+b.dataset.r;save();renderPais()}));
 /* Áudio: biblioteca gravada (por omissão) ou voz do aparelho (TTS). Vale para a fala seguinte. */

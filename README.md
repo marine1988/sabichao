@@ -8,8 +8,9 @@ Minijogos: **Caça às Letras**, **Juntar Letras**, **Contar**, **Encontrar Núm
 **Mais ou Menos**, **Somar**, **Memória**, **Formas**, **Bater Palmas**, **Começa Por…**,
 **Rimar**, **Lê e Escolhe**, **Pontinhos** e **Qual Falta?**. Cada jogo abre primeiro um
 ecrã de modo: **sozinho** ou **com companhia** (2 a 4 jogadores, por turnos). Na
-primeira utilização a app faz **três perguntas** (quantas crianças, como se chamam e que
-idades têm) e ajusta a dificuldade — sem contas e sem servidor. Tem voz (síntese de fala
+primeira utilização a app mostra só uma **apresentação curta** — sem perguntas nem
+nomes: os nomes (e as idades, no painel dos pais) pedem-se **ao abrir um jogo** — sem
+contas e sem servidor. Tem voz (síntese de fala
 do próprio browser), dois idiomas (PT/EN, com o idioma do browser como ponto de partida e
 a escolha nas definições), painel dos pais (roda dentada no topo do ecrã inicial, com uma
 conta de adulto à entrada) com idioma, jogadores, níveis, letras, voz, áudio (biblioteca
@@ -86,8 +87,10 @@ npm test
 
 A suite cobre: fumo (nome, lema, cartões sem idade e sem Duelo, consola limpa), identidade visual
 (`--noite`, mocho, tipos de letra carregados), ausência do nome antigo na
-interface, os 14 jogos, **onboarding** (três passos, uma a quatro crianças, nomes, idades,
-Saltar, persistência, teclado e nomes escapados),
+interface, os 14 jogos, **entrada** (`tests/onboarding.spec.ts`: apresentação breve sem
+perguntas nem nomes, marca `sabichao-onb-v2`, migração de `v1` sem repetir a apresentação,
+escolha de quem joga ao abrir o jogo — sozinho e com companhia —, nomes até 12 letras com
+acentos e HTML como texto, teclado, PT/EN e painel dos pais com «Jogador N»),
 **Memória** e **Formas** (`tests/novos-jogos.spec.ts`: pares iguais e diferentes,
 volta a virar aos 800 ms, teclado, níveis 1–3, formas rodadas, PT/EN e a
 demonstração da lâmpada), os seis jogos de apoio à aprendizagem
@@ -96,10 +99,11 @@ demonstração da lâmpada), os seis jogos de apoio à aprendizagem
 níveis, resposta errada e certa, demonstração, PT/EN e teclado), **fluxo jogo → modo
 e modo companhia** (`tests/companhia.spec.ts`: ecrã inicial sem etiquetas de idade nem
 cartão de Duelo, ecrã de modo só com «Sozinho» e «Com companhia» nos 14 jogos (PT/EN),
-«Sozinho» como antes e escolha de criança com 4 crianças, companhia 2–4 jogadores por turnos,
-arranque com 4 crianças em cada um dos 13 jogos (cada um ao seu nível, progresso intacto),
+«Sozinho» como antes e escolha de quem joga (1 dos guardados ou um novo), companhia 2–4 jogadores por turnos,
+arranque com 4 jogadores em cada um dos 13 jogos (cada um ao seu nível, progresso intacto),
 jogos completos a 2, 3 e 4 jogadores com ranking e «Jogar outra vez»,
-botão **Adicionar criança** em «Quem joga?» (some às 4), nomes por omissão no feminino,
+campo **Adicionar jogador** em «Quem joga?» (desaparece às 4), nomes por omissão «Jogador N»
+(«Vez do Jogador 1», «O Jogador 1 ganhou!»),
 histórico do último jogo com companhia no painel dos pais,
 5 rondas cada, os 13 jogos, Memória com tabuleiro partilhado ao nível mais baixo dos dois,
 progresso guardado intacto, PT/EN), **revisão geral** (`tests/revisao.spec.ts`: paridade das
@@ -117,7 +121,7 @@ arranque, conta ligada à criança certa, envio de pontuações com debounce e p
 dois idiomas/níveis fixados, PT/EN e estado antigo sem `online` ou inválido), **ranking
 público** (`tests/ranking.spec.ts`: botão do topo e `#ranking` direto pelo hash, top 20 com
 avatar e valor legível, mudar de jogo, a carregar/vazio/erro/retry, teclado, PT/EN e nomes dos
-jogos conforme o idioma, service worker (só `sabichao-v21`, nenhum `/api/` em cache) e a app
+jogos conforme o idioma, service worker (o `CACHE` atual de `sw.js`, nenhum `/api/` em cache) e a app
 offline sem API (continua jogável, 0 erros de consola, ranking e contas com a mensagem de
 erro)), **APK Android** (`tests/apk-api.spec.ts`: o shim de `fetch` do WebView injetado como
 no APK, pedidos `/api/` só para a API de produção, ranking/contas a funcionar com a API falsa
@@ -132,8 +136,9 @@ português, `?lang` com prioridade), PWA (manifest,
 ícones, service worker) e acessibilidade com `@axe-core/playwright` em todos os
 viewports.
 
-A suite tem **234 testes por viewport** — **702 no total** com mobile, tablet e
-desktop —, todos verdes na última execução completa.
+A suite tem **232 testes por viewport** — **696 no total** com mobile, tablet e
+desktop —, todos verdes na última verificação (suite completa + reexecução dos três
+specs cujas expectativas de jogadores/`CACHE` foram acertadas no JGP-51).
 
 O E2E ao vivo contra um deployment de preview (API real e Neon real) vive em
 `tests/live-ranking.spec.ts` e tem config próprio, `playwright.live.config.ts` (a suite
@@ -148,10 +153,10 @@ Cria uma conta `qa-e2e-<4>` pela UI, sobe um nível a jogar, confirma o máximo 
 ranking por jogo e geral, o empate pela ordem de chegada, entrar noutro contexto, sair e
 apagar; limpa a base no fim (`delete from sabichao_contas where nome like 'qa_%'`).
 
-Capturas novas (questionário, página inicial, ranking, menu, jogo, modo, companhia,
-resultado, conta de adulto, painel dos pais, secção de idioma do painel, secção de áudio do
-painel, secção da conta online, diálogos de criar conta e de entrar, e ecrã final nos três
-viewports):
+Capturas novas (apresentação de entrada, página inicial, ranking, menu, jogo, modo,
+escolha de quem joga, companhia, resultado, conta de adulto, painel dos pais, secção de
+idioma do painel, secção de áudio do painel, secção da conta online, diálogos de criar
+conta e de entrar, e ecrã final nos três viewports):
 
 ```bash
 python3 scripts/serve.py 4173 . &
@@ -207,43 +212,45 @@ rsvg-convert -w 192 -h 192 favicon.svg -o icon-192.png
 rsvg-convert -w 512 -h 512 favicon.svg -o icon-512.png
 ```
 
-## Primeira utilização: o questionário
+## Primeira utilização: a apresentação
 
-A primeira vez que a app abre mostra **"Vamos começar?"**, com três passos:
+A primeira vez que a app abre mostra só uma **apresentação curta** — «Olá! Sou o
+Sabichão» e uma frase a explicar que se escolhe um jogo e se diz quem vai jogar — com um
+único botão **Começar**. Não pede o nome de ninguém nem quantos jogadores são: até abrir
+o primeiro jogo fica **um jogador por omissão**, sem nome (`Jogador 1`), com 5–6 anos
+(nível 1 em todos os jogos).
 
-1. **Quantas crianças vão jogar** — uma, duas, três ou quatro.
-2. **Como se chamam** — até 12 letras, com acentos; os nomes são sempre escritos
-   como texto (nunca interpretados como HTML). Ao lado de cada nome escolhe-se
-   **menino/menina**, que só muda o artigo da voz ("O Xavier ganhou!" / "A Maria
-   ganhou!"; nos nomes por omissão, «Criança N», o artigo é feminino: «Vez da
-   Criança 1», «A Criança 1 ganhou!").
-3. **Que idades têm** — 3 a 4, 5 a 6 ou 7+. A idade dá o ponto de partida da
-   dificuldade de cada jogo (nível 1, 2 ou 3, limitado aos níveis que o jogo tem).
+A marca da apresentação fica em `sabichao-onb-v2`. Quem já tinha concluído o questionário
+antigo (`sabichao-onb-v1`) **não volta a ver** a apresentação: a marca migra para `v2` no
+arranque.
 
-**Saltar** usa os valores por omissão (duas crianças sem nome, 5–6 anos). Tudo fica
-no aparelho: a marca do questionário em `sabichao-onb-v1` e os nomes/idade no
-estado do jogo (`caca-letras-v1`). Nomes, menino/menina e idade voltam a ser
-editáveis na secção **Jogadores** do painel dos pais.
+Os nomes, o menino/menina e a idade continuam a ser editáveis na secção **Jogadores** do
+painel dos pais. O artigo das vozes segue o menino/menina escolhido («O Xavier ganhou!» /
+«A Maria ganhou!»); os nomes por omissão, «Jogador N», são masculinos («Vez do Jogador 1»,
+«O Jogador 1 ganhou!»).
 
-## Escolher o jogo e depois o modo
+## Escolher o jogo, o modo e quem joga
 
-O ecrã inicial tem **catorze cartões**, só com o ícone e o nome (a etiqueta das idades
-saiu dos cartões e do menu). Tocar num jogo abre o ecrã **«Quem vai jogar?»**:
+O ecrã inicial tem **catorze cartões**, só com o ícone e o nome. Tocar num jogo abre o
+ecrã **«Quem vai jogar?»** com dois botões:
 
-- **Sozinho** — o modo de sempre, com o progresso e os níveis por jogador (com mais de
-  uma criança pergunta primeiro qual delas joga).
-- **Com companhia** — **2 a 4 jogadores** escolhidos entre as crianças registadas (mínimo
-  2, máximo 4; com uma só criança o botão explica o que falta e abre o ecrã «Quem joga?»).
-  Nesse ecrã, enquanto houver menos de 4 crianças registadas, o botão **Adicionar criança**
-  acrescenta uma com os valores por omissão (nome «Criança N», 5–6 anos), já escolhida e
-  selecionável; com 4 o botão desaparece. Ao fechar o painel dos pais a lista e a seleção
-  são atualizadas.
+- **Sozinho** — abre o ecrã **«Quem joga sozinho?»** com os jogadores guardados (1 botão
+  cada) e um campo **«Nome do jogador» + «Adicionar e jogar»**. Escolher um jogador
+  começa logo; escrever um nome novo cria o jogador (ou dá nome ao `Jogador 1` por
+  omissão, em vez de criar um duplicado) e começa logo com ele.
+- **Com companhia** — abre **«Quem joga?»** com os jogadores guardados (2 a 4
+  selecionados; mínimo 2, máximo 4) e o campo **«Nome do jogador» + «Adicionar jogador»**
+  para escrever outros nomes ali mesmo, sem ir às definições. O jogador novo fica logo
+  escolhido; enquanto houver menos de 4 guardados o campo aparece, com 4 desaparece. Ao
+  fechar o painel dos pais a lista e a seleção são atualizadas.
 - **Voltar** ao início.
 
-O ecrã de modo tem só estes dois botões: **Sozinho** e **Com companhia**.
+O botão **Adicionar jogador** só é ativado depois de escrever um nome (até 12 letras); os
+nomes são mostrados sempre como texto. O ecrã de modo tem só os dois botões **Sozinho** e
+**Com companhia**.
 
-O endereço direto continua a funcionar: `#letras`, `#contar`… abrem o jogo no modo
-sozinho.
+O endereço direto continua a funcionar: `#letras`, `#contar`… abrem o jogo e o ecrã de
+quem joga sozinho.
 
 ### Modo companhia (2–4 jogadores)
 
@@ -490,11 +497,11 @@ no próximo `save()`/arranque.
 
 O jogo é usado por crianças e por pais, muitas vezes em tablets, por isso a
 interface segue as WCAG 2.2 AA no que o axe consegue verificar automaticamente
-(`docs/audit/axe-playwright-*.json`: **0 violações** nos 126 relatórios — página
+(`docs/audit/axe-playwright-*.json`: **0 violações** nos 114 relatórios — página
 inicial sem bandeiras, roda dentada e conta de adulto, painel dos pais com a secção
 Idioma, secção Conta online (sem conta e com conta ligada), diálogos de criar conta e
-entrar, ranking com dados, vazio e erro, os três passos do questionário
-(duas e quatro crianças), ecrã de modo, escolha de jogadores (2 e 4 crianças), ronda de
+entrar, ranking com dados, vazio e erro, apresentação de entrada (ecrã único), ecrã de
+modo, escolha de quem joga (sozinho e companhia, 2 e 4 jogadores), ronda de
 companhia (2 e 4 jogadores), resultado de companhia, memória, memória com duas cartas abertas,
 formas, Bater Palmas, Começa Por…, Rimar, Lê e Escolhe, Pontinhos e Qual Falta?
 (estes seis últimos com a ronda normal e uma resposta errada), nos três
@@ -512,8 +519,9 @@ viewports).
   `inert`.
 - **Teclado**: todos os controlos são botões e ligações nativos, com foco visível
   em dois tons (anel dourado com halo escuro, legível sobre papel e sobre a noite);
-  os botões de "manter premido" abrem com `Enter` ou `Espaço`; no questionário o
-  foco entra no controlo já escolhido de cada passo e o `Enter` avança.
+  os botões de "manter premido" abrem com `Enter` ou `Espaço`; na apresentação o
+  foco entra em «Começar» e o `Enter` leva ao início; na escolha de quem joga o foco
+  passa ao jogador acabado de escrever.
 - **Toque**: alvos com pelo menos 44x44 px (incluindo as bolinhas do nível e os
   botões só com ícone, que têm nome acessível).
 - **Ecrã**: `env(safe-area-inset-*)` respeitado, sem scroll horizontal a 320 px de

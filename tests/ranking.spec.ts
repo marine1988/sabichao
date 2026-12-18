@@ -386,7 +386,8 @@ test.describe('Ranking — teclado, service worker e offline', () => {
       const S = (0, eval)('S') as { players: { online?: unknown }[] }
       return S.players.map((p) => p.online ?? null)
     })
-    expect(online).toEqual([null, null])
+    // só existe o Jogador 1 por omissão (os nomes pedem-se ao abrir um jogo)
+    expect(online).toEqual([null])
     expect(erros).toEqual([])
   })
 })

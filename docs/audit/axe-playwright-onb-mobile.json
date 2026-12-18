@@ -8,12 +8,12 @@
   },
   "testEnvironment": {
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
-    "windowWidth": 1440,
-    "windowHeight": 900,
+    "windowWidth": 390,
+    "windowHeight": 844,
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-18T01:59:09.992Z",
+  "timestamp": "2026-12-18T19:16:06.098Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -320,6 +320,25 @@
       "nodes": []
     },
     {
+      "id": "form-field-multiple-labels",
+      "impact": null,
+      "tags": [
+        "cat.forms",
+        "wcag2a",
+        "wcag332",
+        "TTv5",
+        "TT5.c",
+        "EN-301-549",
+        "EN-9.3.3.2",
+        "RGAAv4",
+        "RGAA-11.2.1"
+      ],
+      "description": "Ensure form field does not have multiple label elements",
+      "help": "Form field must not have multiple label elements",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/form-field-multiple-labels?application=playwright",
+      "nodes": []
+    },
+    {
       "id": "frame-focusable-content",
       "impact": null,
       "tags": [
@@ -480,6 +499,28 @@
       "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
       "help": "Elements must have their visible text as part of their accessible name",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+      "nodes": []
+    },
+    {
+      "id": "label",
+      "impact": null,
+      "tags": [
+        "cat.forms",
+        "wcag2a",
+        "wcag412",
+        "section508",
+        "section508.22.n",
+        "TTv5",
+        "TT5.c",
+        "EN-301-549",
+        "EN-9.4.1.2",
+        "ACT",
+        "RGAAv4",
+        "RGAA-11.1.1"
+      ],
+      "description": "Ensure every form element has a label",
+      "help": "Form elements must have labels",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=playwright",
       "nodes": []
     },
     {
@@ -939,7 +980,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Passo 1 de 3. Quantas crianças vão jogar?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Escolhe um jogo e diz-me quem vai jogar. Não é preciso conta e nada sai deste aparelho.</div>",
           "target": [
             "#vivo"
           ]
@@ -993,7 +1034,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Passo 1 de 3. Quantas crianças vão jogar?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Escolhe um jogo e diz-me quem vai jogar. Não é preciso conta e nada sai deste aparelho.</div>",
           "target": [
             "#vivo"
           ]
@@ -1029,7 +1070,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Passo 1 de 3. Quantas crianças vão jogar?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Escolhe um jogo e diz-me quem vai jogar. Não é preciso conta e nada sai deste aparelho.</div>",
           "target": [
             "#vivo"
           ]
@@ -2079,6 +2120,38 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-mudo\"></use></svg>",
+          "target": [
+            "#mudoJogo > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg>",
           "target": [
             "#ajuda > .des"
@@ -2421,7 +2494,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Passo 1 de 3. Quantas crianças vão jogar?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Escolhe um jogo e diz-me quem vai jogar. Não é preciso conta e nada sai deste aparelho.</div>",
           "target": [
             "#vivo"
           ]
@@ -2457,7 +2530,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Passo 1 de 3. Quantas crianças vão jogar?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Escolhe um jogo e diz-me quem vai jogar. Não é preciso conta e nada sai deste aparelho.</div>",
           "target": [
             "#vivo"
           ]
@@ -2507,7 +2580,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Passo 1 de 3. Quantas crianças vão jogar?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Escolhe um jogo e diz-me quem vai jogar. Não é preciso conta e nada sai deste aparelho.</div>",
           "target": [
             "#vivo"
           ]
@@ -2589,7 +2662,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Passo 1 de 3. Quantas crianças vão jogar?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Escolhe um jogo e diz-me quem vai jogar. Não é preciso conta e nada sai deste aparelho.</div>",
           "target": [
             "#vivo"
           ]
@@ -2643,7 +2716,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Passo 1 de 3. Quantas crianças vão jogar?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Escolhe um jogo e diz-me quem vai jogar. Não é preciso conta e nada sai deste aparelho.</div>",
           "target": [
             "#vivo"
           ]
@@ -2684,27 +2757,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"fino\" id=\"onbSaltar\" type=\"button\" data-t=\"onbSaltar\">Saltar</button>",
+          "html": "<button class=\"grande\" id=\"onbComecar\" type=\"button\" data-t=\"onbComecar\">Começar</button>",
           "target": [
-            "#onbSaltar"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "button-has-visible-text",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Element has inner text that is visible to screen readers"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"grande\" id=\"onbSeguir\" type=\"submit\">Seguir</button>",
-          "target": [
-            "#onbSeguir"
+            "#onbComecar"
           ]
         }
       ]
@@ -2743,7 +2798,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Vamos começar?</h1>",
+                  "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Olá! Sou o Sabichão</h1>",
                   "target": [
                     "#onbTitulo"
                   ]
@@ -2804,7 +2859,7 @@
                 "fgColor": "#101d33",
                 "bgColor": "#ff8a6b",
                 "contrastRatio": 7.3,
-                "fontSize": "22.5pt (30px)",
+                "fontSize": "16.5pt (22px)",
                 "fontWeight": "bold",
                 "expectedContrastRatio": "3:1"
               },
@@ -2816,9 +2871,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"grande\" id=\"onbSeguir\" type=\"submit\">Seguir</button>",
+          "html": "<button class=\"grande\" id=\"onbComecar\" type=\"button\" data-t=\"onbComecar\">Começar</button>",
           "target": [
-            "#onbSeguir"
+            "#onbComecar"
           ]
         },
         {
@@ -2839,6 +2894,46 @@
           "html": "<select id=\"rankJogo\">",
           "target": [
             "#rankJogo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"quemNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#quemNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"escolhaNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#escolhaNome"
           ]
         },
         {
@@ -3031,7 +3126,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Vamos começar?</h1>",
+          "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Olá! Sou o Sabichão</h1>",
           "target": [
             "#onbTitulo"
           ]
@@ -3106,6 +3201,60 @@
           "html": "<h1 id=\"compH\" data-t=\"compH\">Quem joga?</h1>",
           "target": [
             "#compH"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "quemNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"quemNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#quemNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "escolhaH",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h1 id=\"escolhaH\" data-t=\"quemSoH\">Quem joga sozinho?</h1>",
+          "target": [
+            "#escolhaH"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "escolhaNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"escolhaNome\" type=\"text\" maxlength=\"12\" autocomplete=\"off\" spellcheck=\"false\" data-tp=\"pickNome\" placeholder=\"Nome do jogador\">",
+          "target": [
+            "#escolhaNome"
           ]
         },
         {
@@ -3363,126 +3512,6 @@
       ]
     },
     {
-      "id": "form-field-multiple-labels",
-      "impact": null,
-      "tags": [
-        "cat.forms",
-        "wcag2a",
-        "wcag332",
-        "TTv5",
-        "TT5.c",
-        "EN-301-549",
-        "EN-9.3.3.2",
-        "RGAAv4",
-        "RGAA-11.2.1"
-      ],
-      "description": "Ensure form field does not have multiple label elements",
-      "help": "Form field must not have multiple label elements",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/form-field-multiple-labels?application=playwright",
-      "nodes": [
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "multiple-label",
-              "data": null,
-              "relatedNodes": [
-                {
-                  "html": "<label class=\"onbOpcao\" data-v=\"1\"><input type=\"radio\" name=\"onbN\" value=\"1\"><span>Uma criança</span></label>",
-                  "target": [
-                    "label[data-v=\"1\"]"
-                  ]
-                }
-              ],
-              "impact": "moderate",
-              "message": "Form field does not have multiple label elements"
-            }
-          ],
-          "impact": null,
-          "html": "<input type=\"radio\" name=\"onbN\" value=\"1\">",
-          "target": [
-            "input[value=\"1\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "multiple-label",
-              "data": null,
-              "relatedNodes": [
-                {
-                  "html": "<label class=\"onbOpcao\" data-v=\"2\"><input type=\"radio\" name=\"onbN\" value=\"2\"><span>Duas crianças</span></label>",
-                  "target": [
-                    "label[data-v=\"2\"]"
-                  ]
-                }
-              ],
-              "impact": "moderate",
-              "message": "Form field does not have multiple label elements"
-            }
-          ],
-          "impact": null,
-          "html": "<input type=\"radio\" name=\"onbN\" value=\"2\">",
-          "target": [
-            "input[value=\"2\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "multiple-label",
-              "data": null,
-              "relatedNodes": [
-                {
-                  "html": "<label class=\"onbOpcao\" data-v=\"3\"><input type=\"radio\" name=\"onbN\" value=\"3\"><span>Três crianças</span></label>",
-                  "target": [
-                    "label[data-v=\"3\"]"
-                  ]
-                }
-              ],
-              "impact": "moderate",
-              "message": "Form field does not have multiple label elements"
-            }
-          ],
-          "impact": null,
-          "html": "<input type=\"radio\" name=\"onbN\" value=\"3\">",
-          "target": [
-            "input[value=\"3\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "multiple-label",
-              "data": null,
-              "relatedNodes": [
-                {
-                  "html": "<label class=\"onbOpcao sel\" data-v=\"4\"><input type=\"radio\" name=\"onbN\" value=\"4\"><span>Quatro crianças</span></label>",
-                  "target": [
-                    ".sel"
-                  ]
-                }
-              ],
-              "impact": "moderate",
-              "message": "Form field does not have multiple label elements"
-            }
-          ],
-          "impact": null,
-          "html": "<input type=\"radio\" name=\"onbN\" value=\"4\">",
-          "target": [
-            "input[value=\"4\"]"
-          ]
-        }
-      ]
-    },
-    {
       "id": "html-has-lang",
       "impact": null,
       "tags": [
@@ -3561,169 +3590,6 @@
       ]
     },
     {
-      "id": "label",
-      "impact": null,
-      "tags": [
-        "cat.forms",
-        "wcag2a",
-        "wcag412",
-        "section508",
-        "section508.22.n",
-        "TTv5",
-        "TT5.c",
-        "EN-301-549",
-        "EN-9.4.1.2",
-        "ACT",
-        "RGAAv4",
-        "RGAA-11.1.1"
-      ],
-      "description": "Ensure every form element has a label",
-      "help": "Form elements must have labels",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=playwright",
-      "nodes": [
-        {
-          "any": [
-            {
-              "id": "implicit-label",
-              "data": {
-                "implicitLabel": "Uma criança"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<label class=\"onbOpcao\" data-v=\"1\"><input type=\"radio\" name=\"onbN\" value=\"1\"><span>Uma criança</span></label>",
-                  "target": [
-                    "label[data-v=\"1\"]"
-                  ]
-                }
-              ],
-              "impact": "critical",
-              "message": "Element has an implicit (wrapped) <label>"
-            }
-          ],
-          "all": [],
-          "none": [
-            {
-              "id": "hidden-explicit-label",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Form element has a visible explicit <label>"
-            }
-          ],
-          "impact": null,
-          "html": "<input type=\"radio\" name=\"onbN\" value=\"1\">",
-          "target": [
-            "input[value=\"1\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "implicit-label",
-              "data": {
-                "implicitLabel": "Duas crianças"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<label class=\"onbOpcao\" data-v=\"2\"><input type=\"radio\" name=\"onbN\" value=\"2\"><span>Duas crianças</span></label>",
-                  "target": [
-                    "label[data-v=\"2\"]"
-                  ]
-                }
-              ],
-              "impact": "critical",
-              "message": "Element has an implicit (wrapped) <label>"
-            }
-          ],
-          "all": [],
-          "none": [
-            {
-              "id": "hidden-explicit-label",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Form element has a visible explicit <label>"
-            }
-          ],
-          "impact": null,
-          "html": "<input type=\"radio\" name=\"onbN\" value=\"2\">",
-          "target": [
-            "input[value=\"2\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "implicit-label",
-              "data": {
-                "implicitLabel": "Três crianças"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<label class=\"onbOpcao\" data-v=\"3\"><input type=\"radio\" name=\"onbN\" value=\"3\"><span>Três crianças</span></label>",
-                  "target": [
-                    "label[data-v=\"3\"]"
-                  ]
-                }
-              ],
-              "impact": "critical",
-              "message": "Element has an implicit (wrapped) <label>"
-            }
-          ],
-          "all": [],
-          "none": [
-            {
-              "id": "hidden-explicit-label",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Form element has a visible explicit <label>"
-            }
-          ],
-          "impact": null,
-          "html": "<input type=\"radio\" name=\"onbN\" value=\"3\">",
-          "target": [
-            "input[value=\"3\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "implicit-label",
-              "data": {
-                "implicitLabel": "Quatro crianças"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<label class=\"onbOpcao sel\" data-v=\"4\"><input type=\"radio\" name=\"onbN\" value=\"4\"><span>Quatro crianças</span></label>",
-                  "target": [
-                    ".sel"
-                  ]
-                }
-              ],
-              "impact": "critical",
-              "message": "Element has an implicit (wrapped) <label>"
-            }
-          ],
-          "all": [],
-          "none": [
-            {
-              "id": "hidden-explicit-label",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Form element has a visible explicit <label>"
-            }
-          ],
-          "impact": null,
-          "html": "<input type=\"radio\" name=\"onbN\" value=\"4\">",
-          "target": [
-            "input[value=\"4\"]"
-          ]
-        }
-      ]
-    },
-    {
       "id": "meta-viewport",
       "impact": null,
       "tags": [
@@ -3791,99 +3657,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input type=\"radio\" name=\"onbN\" value=\"1\">",
+          "html": "<button class=\"grande\" id=\"onbComecar\" type=\"button\" data-t=\"onbComecar\">Começar</button>",
           "target": [
-            "input[value=\"1\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "no-focusable-content",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element does not have focusable descendants"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<input type=\"radio\" name=\"onbN\" value=\"2\">",
-          "target": [
-            "input[value=\"2\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "no-focusable-content",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element does not have focusable descendants"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<input type=\"radio\" name=\"onbN\" value=\"3\">",
-          "target": [
-            "input[value=\"3\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "no-focusable-content",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element does not have focusable descendants"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<input type=\"radio\" name=\"onbN\" value=\"4\">",
-          "target": [
-            "input[value=\"4\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "no-focusable-content",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element does not have focusable descendants"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"fino\" id=\"onbSaltar\" type=\"button\" data-t=\"onbSaltar\">Saltar</button>",
-          "target": [
-            "#onbSaltar"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "no-focusable-content",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element does not have focusable descendants"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"grande\" id=\"onbSeguir\" type=\"submit\">Seguir</button>",
-          "target": [
-            "#onbSeguir"
+            "#onbComecar"
           ]
         }
       ]
@@ -3915,102 +3691,6 @@
               "id": "color-contrast",
               "data": {
                 "contrastRatio": 0,
-                "fontSize": "34.5pt (46px)",
-                "fontWeight": "bold",
-                "messageKey": "bgGradient",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<body class=\"em-onb\">",
-                  "target": [
-                    "body"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element's background color could not be determined due to a background gradient"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Vamos começar?</h1>",
-          "target": [
-            "#onbTitulo"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "contrastRatio": 0,
-                "fontSize": "18.0pt (24px)",
-                "fontWeight": "normal",
-                "messageKey": "bgGradient",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<body class=\"em-onb\">",
-                  "target": [
-                    "body"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element's background color could not be determined due to a background gradient"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<p class=\"sub\" id=\"onbSub\" data-t=\"onbSub\">Três perguntas rápidas para os jogos ficarem à medida. Não é preciso conta e nada sai deste aparelho.</p>",
-          "target": [
-            "#onbSub"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "contrastRatio": 0,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "bold",
-                "messageKey": "bgGradient",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<body class=\"em-onb\">",
-                  "target": [
-                    "body"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element's background color could not be determined due to a background gradient"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<p class=\"onbPasso\" id=\"onbPasso\">Passo 1 de 3</p>",
-          "target": [
-            "#onbPasso"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "contrastRatio": 0,
                 "fontSize": "21.0pt (28px)",
                 "fontWeight": "bold",
                 "messageKey": "bgGradient",
@@ -4031,9 +3711,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<legend>Quantas crianças vão jogar?</legend>",
+          "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Olá! Sou o Sabichão</h1>",
           "target": [
-            "legend"
+            "#onbTitulo"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
@@ -4043,135 +3723,7 @@
               "id": "color-contrast",
               "data": {
                 "contrastRatio": 0,
-                "fontSize": "15.8pt (21px)",
-                "fontWeight": "bold",
-                "messageKey": "bgGradient",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<label class=\"onbOpcao\" data-v=\"1\"><input type=\"radio\" name=\"onbN\" value=\"1\"><span>Uma criança</span></label>",
-                  "target": [
-                    "label[data-v=\"1\"]"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element's background color could not be determined due to a background gradient"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<span>Uma criança</span>",
-          "target": [
-            "label[data-v=\"1\"] > span"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "contrastRatio": 0,
-                "fontSize": "15.8pt (21px)",
-                "fontWeight": "bold",
-                "messageKey": "bgGradient",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<label class=\"onbOpcao\" data-v=\"2\"><input type=\"radio\" name=\"onbN\" value=\"2\"><span>Duas crianças</span></label>",
-                  "target": [
-                    "label[data-v=\"2\"]"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element's background color could not be determined due to a background gradient"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<span>Duas crianças</span>",
-          "target": [
-            "label[data-v=\"2\"] > span"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "contrastRatio": 0,
-                "fontSize": "15.8pt (21px)",
-                "fontWeight": "bold",
-                "messageKey": "bgGradient",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<label class=\"onbOpcao\" data-v=\"3\"><input type=\"radio\" name=\"onbN\" value=\"3\"><span>Três crianças</span></label>",
-                  "target": [
-                    "label[data-v=\"3\"]"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element's background color could not be determined due to a background gradient"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<span>Três crianças</span>",
-          "target": [
-            "label[data-v=\"3\"] > span"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "contrastRatio": 0,
-                "fontSize": "15.8pt (21px)",
-                "fontWeight": "bold",
-                "messageKey": "bgGradient",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<label class=\"onbOpcao sel\" data-v=\"4\"><input type=\"radio\" name=\"onbN\" value=\"4\"><span>Quatro crianças</span></label>",
-                  "target": [
-                    ".sel"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element's background color could not be determined due to a background gradient"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<span>Quatro crianças</span>",
-          "target": [
-            ".sel > span"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "contrastRatio": 0,
-                "fontSize": "13.5pt (18px)",
+                "fontSize": "12.8pt (17px)",
                 "fontWeight": "normal",
                 "messageKey": "bgGradient",
                 "expectedContrastRatio": "4.5:1"
@@ -4191,9 +3743,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"fino\" id=\"onbSaltar\" type=\"button\" data-t=\"onbSaltar\">Saltar</button>",
+          "html": "<p class=\"sub\" id=\"onbSub\" data-t=\"onbSub\">Escolhe um jogo e diz-me quem vai jogar. Não é preciso conta e nada sai deste aparelho.</p>",
           "target": [
-            "#onbSaltar"
+            "#onbSub"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         }

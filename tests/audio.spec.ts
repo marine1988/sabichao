@@ -1030,11 +1030,11 @@ const KEY_WELL_DONE = sha1('Well done!')
 const urlsDoParcialEN = (nome: string) =>
   new Set(Object.keys(PARCIAIS_EN[nome]).map((h) => `assets/audio/en/${h}.mp3`))
 
-/** Abre a página inicial em inglês (?lang=en), com o onboarding já marcado. */
+/** Abre a página inicial em inglês (?lang=en), com a apresentação já marcada como vista. */
 async function gotoHomeEN(page: Page): Promise<void> {
   await page.addInitScript(() => {
     try {
-      localStorage.setItem('sabichao-onb-v1', '1')
+      localStorage.setItem('sabichao-onb-v2', '1')
     } catch {
       /* sem localStorage */
     }
