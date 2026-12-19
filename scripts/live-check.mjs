@@ -88,10 +88,16 @@ for (const [w, h] of SIZES) {
   await page.screenshot({ path: `${OUT}/live-sabichao-modo-${tag}.png` })
   await page.locator('#modoCompanhia').click()
   await page.locator('#companhia').waitFor({ state: 'visible', timeout: 15_000 })
-  // o nome do segundo jogador escreve-se aqui mesmo, no ecrã de quem joga
+  // o nome do segundo jogador escreve-se aqui mesmo, no ecrã de quem joga; o primeiro
+  // nome pode apenas baptizar o jogador por omissão (continua a ser 1), por isso
+  // acrescenta-se até haver pelo menos 2 no elenco
   const antes = await page.locator('#quemLista .quemJogador').count()
-  await page.locator('#quemNome').fill('QA')
-  await page.locator('#quemAdd').click()
+  for (const nome of ['QA', 'QA 2']) {
+    if ((await page.locator('#quemLista .quemJogador').count()) >= 2) break
+    await page.locator('#quemNome').fill(nome)
+    await page.locator('#quemAdd').click()
+    await page.waitForTimeout(200)
+  }
   const jogadores = await page.locator('#quemLista .quemJogador').count()
   if (jogadores < 2) problemas.push(`${tag} companhia com ${jogadores} jogadores (esperava ≥2, antes ${antes})`)
 
