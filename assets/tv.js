@@ -19,6 +19,9 @@
    - FOCO: ao mudar de ecrã (TV.mostrar, chamado por show()) e a cada ronda nova
      (#opcoes/#cena mudaram), o foco vai para o primeiro controlo útil; um observador
      de mutações trata das rondas que são pintadas depois do ecrã aparecer.
+   - BROWSER ANTIGO: se o app.js não arrancar (p.ex. o Chromium 38 da LG 55UJ620V não
+     faz parse de ES2017), este ficheiro (ES5) mostra um aviso legível em vez de um
+     ecrã vazio — ver avisoBrowserAntigo().
 
    Exposto em window.TV (usado pelos testes): TV.tv(), TV.ambito(), TV.mover(dir),
    TV.focar(el), TV.mostrar(id). */
@@ -254,9 +257,43 @@
       if(tratou)e.preventDefault();
     }
   });
+  /* A app não arrancou? (p.ex. browser de TV antigo que não faz parse do app.js — o
+     tv.js é ES5 e ainda corre, o app.js é ES2017). Em vez de um ecrã vazio, mostra um
+     aviso legível com a razão e o que fazer. Só em modo TV. */
+  function appViva(){
+    return typeof window.renderHome==='function'||document.querySelectorAll('#entrada a').length>0;
+  }
+  function avisoBrowserAntigo(){
+    try{
+      if(document.getElementById('avisoAntigo'))return;
+      var ua=navigator.userAgent||'';
+      var en=String(navigator.language||'').toLowerCase().indexOf('en')===0;
+      var m=/Chrome\/(\d+)/.exec(ua);
+      var ver=m?m[1]:'';
+      var st=document.createElement('style');
+      st.textContent='#avisoAntigo{position:fixed;left:0;top:0;width:100%;height:100%;z-index:99999;background:#1B2A4A;color:#EDF2FF;font-family:"Trebuchet MS",Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:0}'+
+        '#avisoAntigo .caixa{background:#FBF7EC;color:#101D33;width:84%;max-width:1100px;box-sizing:border-box;border-radius:28px;padding:56px 64px;text-align:center;font-size:32px;line-height:1.35;font-weight:bold;box-shadow:0 12px 0 rgba(6,11,22,.4)}'+
+        '#avisoAntigo h1{margin:0 0 20px;font-size:60px;line-height:1.05;color:#101D33}'+
+        '#avisoAntigo p{margin:0 0 16px}'+
+        '#avisoAntigo small{display:block;font-size:22px;font-weight:normal;color:#3C4A62}';
+      document.getElementsByTagName('head')[0].appendChild(st);
+      var d=document.createElement('div');
+      d.id='avisoAntigo';
+      var t=en?'This TV’s browser is too old':'O browser desta TV é demasiado antigo';
+      var p1=en?'Sabichão needs a newer browser. It works on a 2022 or newer TV, or on a computer, tablet or phone — at sabichao-jogos.vercel.app.'
+        :'O Sabichão precisa de um browser mais recente. Funciona numa TV de 2022 ou mais recente, num computador, tablet ou telemóvel — em sabichao-jogos.vercel.app.';
+      var p2=en?'(This TV has Chromium'+(ver?' '+ver:'')+'.)':'(Esta TV tem Chromium'+(ver?' '+ver:'')+'.)';
+      d.innerHTML='<div class="caixa"><h1>'+t+'</h1><p>'+p1+'</p><small>'+p2+'</small></div>';
+      document.body.appendChild(d);
+      document.body.style.background='#1B2A4A';
+      var prin=document.getElementById('principal');
+      if(prin)prin.style.display='none';
+    }catch(e){}
+  }
   /* primeiro foco do arranque (o boot da app corre antes do DOMContentLoaded) */
   function iniciar(){
     if(!document.body.classList.contains('tv'))return;
+    if(!appViva()){avisoBrowserAntigo();return}
     var a=document.activeElement;
     if(a&&a!==document.body)return;
     var scope=ecraVisivel();

@@ -84,12 +84,19 @@ O que muda:
   (1.º cartão no início, «Sozinho» no modo, 1.º jogador em quem joga, 1.ª carta de
   resposta em cada ronda); se o foco se perder (a peça tocada desapareceu), a seta ou o OK
   seguintes reencostam-no.
+- **Browser antigo**: se o `app.js` não arrancar (p.ex. o Chromium 38 da LG 55UJ620V), o
+  `tv.js` (ES5) mostra um aviso legível no ecrã — «O browser desta TV é demasiado
+  antigo» + o que fazer — em vez de um ecrã vazio.
 
 Funciona em browsers de TV com motor Chromium recente (2022/2023 para cima: webOS 22/23+,
 Tizen recente, Chrome atualizado em Android TV/Fire TV; em ecrãs grandes de 1920×1080 ou
-1280×720). **Não funciona** no browser da LG 55UJ620V-ZA (webOS 3.5, motor Chromium 38):
-essa TV precisa de uma versão legada da app (o JS atual é ES2017 e o CSS usa variáveis,
-grid e `clamp`, que aquele motor não tem) — ver `docs/audit/jgp-53-modo-tv.md`.
+1280×720). **Não funciona** no browser da LG 55UJ620V-ZA (webOS 3.5, motor Chromium 38) —
+confirmado nessa TV (22/Dez, browser aberto a partir do HA): o `tv.js` corre (`body.tv`,
+`TV`), o `app.js` falha com `SyntaxError: Unexpected token =>` (linha 11) e o comando real
+entrega as teclas por `keyCode` sem `e.key` (baixo 40, cima 38, OK 13 — o mesmo que o
+`tv.js` prevê); em vez de ecrã vazio mostra o aviso. Para o jogo correr aí seria preciso
+uma versão legada (JS ES5 + CSS sem variáveis/grid/`clamp`) — ver
+`docs/audit/jgp-53-modo-tv.md`.
 
 Testes do modo TV (só no projeto desktop, com viewport de TV):
 
@@ -103,7 +110,8 @@ scroll nem corte nos dois tamanhos; setas + OK do início até à 1.ª resposta;
 inteira só com o comando (Formas) com a ronda seguinte já focada; as teclas Voltar
 (BrowserBack 461, Tizen 10009, Escape) e os diálogos; e todos os controlos de cada ecrã
 alcançáveis só com as setas (início 16, modo 3, escolha 3, jogo, painel do nível, painel
-dos pais 73), mais selects e campos de texto no painel dos pais; e axe sem violações no
+dos pais 73), mais selects e campos de texto no painel dos pais; o aviso quando o
+`app.js` não arranca (rota bloqueada: em vez de ecrã vazio); e axe sem violações no
 início e numa ronda em modo TV.
 
 Capturas: `docs/audit/sabichao-tv-*.png` (início, modo, jogo Formas/Memória e painel).
@@ -196,12 +204,12 @@ português, `?lang` com prioridade), PWA (manifest,
 viewports.
 
 A suite tem **238 testes por viewport** — **714 no total** com mobile, tablet e
-desktop — mais **10 do modo TV** (`tests/tv.spec.ts`), que só correm no projeto desktop
-(**744 listados**: 724 passam e os 10 do modo TV saltam em mobile/tablet). Suite completa
+desktop — mais **11 do modo TV** (`tests/tv.spec.ts`), que só correm no projeto desktop
+(**747 listados**: 725 passam e os 11 do modo TV saltam em mobile/tablet). Suite completa
 no JGP-53: 741 listados à data (9 do modo TV), **722 passaram**, 18 saltaram e 1
 (`companhia` mobile, 4 jogadores) falhou no fecho do contexto por um artefacto de trace
-em falta (ENOENT) — repetido isolado, passou (24,3 s). `tests/tv.spec.ts`: **10/10
-verdes** (já com o axe).
+em falta (ENOENT) — repetido isolado, passou (24,3 s). `tests/tv.spec.ts`: **11/11
+verdes** (com axe e o aviso de browser antigo).
 
 O E2E ao vivo contra um deployment de preview (API real e Neon real) vive em
 `tests/live-ranking.spec.ts` e tem config próprio, `playwright.live.config.ts` (a suite

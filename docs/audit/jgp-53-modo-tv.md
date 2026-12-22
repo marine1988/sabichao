@@ -5,8 +5,10 @@ televisão (ou com `?tv=1`), com letras e cartões maiores, o início em duas li
 navegação espacial pelas setas do comando, OK/Enter como clique, tecla Voltar (webOS
 `BrowserBack` 461, Tizen 10009, `Escape`) igual aos botões «Voltar»/«casa» e foco sempre
 visível (anel dourado de 5 px) e automático em cada ecrã/ronda. Testado com um comando
-emulado em Playwright a 1920×1080 e 1280×720 (**10 testes novos**, incluindo axe);
-`sw.js` passou a `sabichao-v30` e a cópia da app Android foi sincronizada.
+emulado em Playwright a 1920×1080 e 1280×720 (**11 testes novos**, incluindo axe) e
+**aberto na TV real** (LG 55UJ620V-ZA, 22/Dez): o `tv.js` corre lá (Chromium 38), o
+`app.js` não (SyntaxError ES2017) e o ecrã passou a mostrar um aviso legível em vez de um
+ecrã vazio; `sw.js` passou a `sabichao-v30` e a cópia da app Android foi sincronizada.
 
 ## O que mudou
 
@@ -25,6 +27,11 @@ emulado em Playwright a 1920×1080 e 1280×720 (**10 testes novos**, incluindo a
     o valor e disparam `change` (esquerda/direita saem); num campo de texto
     esquerda/direita ficam nativas (cursor) e cima/baixo saem para o controlo vizinho;
     `<textarea>` fica todo nativo;
+  - **browser antigo** (`appViva()`/`avisoBrowserAntigo()`): se `window.renderHome` não
+    existir depois do arranque (o `app.js` não fez parse), mostra `#avisoAntigo` — cartão
+    creme com «O browser desta TV é demasiado antigo», o que fazer (TV de 2022+, PC,
+    tablet, telemóvel; `sabichao-jogos.vercel.app`) e «(Esta TV tem Chromium N.)» — em
+    PT/EN conforme `navigator.language`; só em modo TV;
   - **Voltar**: `BrowserBack`, `GoBack`, `XF86Back`, `Backspace` (fora de campos de texto),
     `Escape` e códigos `461` (webOS), `10009` (Tizen), `27`, `166`, `8`; chama
     `voltarEcra()` (em `app.js`) e consome a tecla quando há mudança;
@@ -58,7 +65,7 @@ emulado em Playwright a 1920×1080 e 1280×720 (**10 testes novos**, incluindo a
 - **`sw.js`**: `CACHE` `sabichao-v29` → **`sabichao-v30`**; `./assets/tv.js` nos `ASSETS`.
 - **App Android**: `python3 android-app/tool/sync_web_assets.py` (1 copiado — `tv.js` — e
   4 atualizados: `index.html`, `sw.js`, `assets/app.js`, `assets/app.css`); `--check` OK.
-- **Testes** (`tests/tv.spec.ts`, novo, 10 testes, só no projeto `desktop` para não
+- **Testes** (`tests/tv.spec.ts`, novo, 11 testes, só no projeto `desktop` para não
   triplicar a suite):
   1. deteção: `?tv=1` liga e mostra a dica, `?tv=0` desliga, ecrã 1440×900 com rato fica
      sem modo TV, UA de webOS a 1920×1080 liga sozinho e a 800×480 não;
@@ -81,7 +88,10 @@ emulado em Playwright a 1920×1080 e 1280×720 (**10 testes novos**, incluindo a
      para «Adicionar jogador»;
   10. axe (`@axe-core/playwright`, WCAG 2.0/2.1 A+AA) no início e numa ronda em modo TV:
       **0 violações** → `docs/audit/axe-playwright-tv-home-desktop.json` e
-      `axe-playwright-tv-jogo-desktop.json`.
+      `axe-playwright-tv-jogo-desktop.json`;
+  11. `app.js` bloqueado (rota abortada, como o Chromium 38 que não o faz parse):
+      `#avisoAntigo` visível com «O browser desta TV é demasiado antigo» + «Chromium» +
+      `sabichao-jogos.vercel.app`, `#principal` escondido e 0 cartões.
   - `tests/pwa.spec.ts`: `CACHE` esperado `sabichao-v30`.
 - **Capturas**: `scripts/shots-tv.mjs` (novo) → `docs/audit/sabichao-tv-<ecrã>-<1920x1080|1280x720>.png`
   (13 por tamanho: onboarding, início, início com foco na 2.ª linha, modo, escolha,
@@ -124,21 +134,32 @@ seria o esqueleto do HTML sem os cartões nem textos (o JS não arranca).
   qualquer browser moderno aberto num ecrã grande com `?tv=1`.
 - Para a LG de 2017 seria preciso um **build legado à parte** (transpilar o JS todo para
   ES5 e reescrever o CSS sem variáveis/grid/`clamp`) — um projeto à parte, não feito aqui.
-- Não foi testado na TV real: à hora da entrega a TV estava a ser usada (`source: Box`).
-  O teste foi feito com um comando emulado (setas/Enter/Back nos códigos do webOS e do
-  Tizen) no browser a 1920×1080 e 1280×720.
+- **Testado na TV real (22/Dez, 23:25–23:28, browser aberto pelo HA):** servido o probe
+  local `http://192.168.1.10:4174/?tv=1` no browser da LG:
+  - UA `Mozilla/5.0 (Linux; NetCast; U) … Chrome/38.0.2125.122 … SmartTV/7.5`, janela
+    **1920×909**;
+  - `assets/tv.js` **correu** (é ES5): `body.tv`, `window.TV` presente, `TV.tv()` = true,
+    foco automático no 1.º focável do início (o troféu, porque sem app não há cartões);
+  - `assets/app.js` → **`SyntaxError: Unexpected token =>`** (linha 11) → 0 cartões;
+  - teclas do comando real (via HA `webostv.button`): DOWN → keydown com `key`
+    indefinido e `keyCode` **40**; UP → **38**; ENTER → **13** — exatamente o que o
+    `tv.js` prevê (`CODS` 37–40 e Enter 13 sem `e.key`);
+  - com o `avisoBrowserAntigo()` já carregado, o probe passou a reportar `aviso: true`
+    (`cartoes: 0`, foco no body) — o ecrã mostra o aviso em vez do esqueleto vazio.
 
 ## QA (real)
 
 | Passo | Comando | Resultado |
 | --- | --- | --- |
-| Testes novos do modo TV | `npx playwright test tests/tv.spec.ts --project=desktop --reporter=list` | **9 passed** (10,4 s) |
+| Testes do modo TV (finais, com axe e aviso) | `npx playwright test tests/tv.spec.ts --project=desktop --reporter=list` | **11 passed** (13,0 s) |
 | Suite completa (3 viewports + TV) | `npx playwright test --reporter=list` | **722 passed, 1 failed, 18 skipped** (36,2 min) — 741 listados à data (9 do modo TV, antes do teste de axe); a falha foi `[mobile] companhia » jogo completo com 4 jogadores` a fechar o contexto (`browserContext.close: ENOENT … traces/screencast/…jpeg`), artefacto do trace e não da app |
 | Falha repetida isolada | `npx playwright test tests/companhia.spec.ts --project=mobile -g 'jogo completo com 4 jogadores' --reporter=list` | **1 passed** (24,3 s) |
-| `tests/tv.spec.ts` final (com axe) | `npx playwright test tests/tv.spec.ts --project=desktop --reporter=list` | **10 passed** (12,2 s) |
-| Contagem total | `npx playwright test --list` | **744 tests in 21 files** (248 por projeto; os 10 do modo TV só passam no desktop) |
+| TV real — abrir no browser | HA `webostv.command` `system.launcher/open` → `http://192.168.1.10:4174/?tv=1` (probe local) | abriu no browser da LG; probe recebeu `abriu` (Chrome/38.0.2125.122, 1920×909) e `erro-js` (`Unexpected token =>`, `app.js` linha 11) |
+| TV real — teclas do comando | HA `webostv.button` DOWN, UP, ENTER | keydown com `key` indefinido; `keyCode` 40, 38, 13 |
+| TV real — aviso | reload `?tv=1&r=3` com o `tv.js` novo | probe `aviso: true`, `cartoes: 0`, `ativo: body` |
+| Contagem total | `npx playwright test --list` | **747 tests in 21 files** (249 por projeto; os 11 do modo TV só passam no desktop) |
 | Capturas do modo TV | `BASE=http://127.0.0.1:4173 node scripts/shots-tv.mjs docs/audit` | `sem erros de consola nem pedidos falhados (modo TV)` — 26 PNG |
-| Cópia Android | `python3 android-app/tool/sync_web_assets.py` / `--check` | 1 copiado + 4 atualizados; **OK** 14 318 ficheiros |
+| Cópia Android | `python3 android-app/tool/sync_web_assets.py` / `--check` | 1.ª volta: 1 copiado + 4 atualizados; 2.ª volta (aviso): 1 atualizado (`tv.js`); **OK** 14 318 ficheiros |
 | axe (todos os relatórios) | `python3` sobre `docs/audit/axe-playwright-*.json` | **116 relatórios, 0 violações** (114 + `tv-home` e `tv-jogo`) |
 | Sem scroll nos ecrãs extra | script pontual (início, modo, companhia 4, escolha 4, jogo, menu, fim, dueloFim) | `scrollWidth=innerWidth`, `scrollHeight=innerHeight` nos 2 tamanhos |
 
@@ -154,6 +175,7 @@ seria o esqueleto do HTML sem os cartões nem textos (o JS não arranca).
 ## Commits e pendências
 
 - Commit local em `main`, sem `git push` (o Rogério aprova o push/deploy à parte).
-- Pendências: testar na TV real quando estiver livre (LG 2017 não dá sem build legado —
-  testar numa TV/browser com Chromium 88+, ex.: Box Sala com browser atualizado);
-  rebuild do APK Android para embutir o web novo; `git push`.
+- Segundo commit: `avisoBrowserAntigo` em `assets/tv.js` + teste 11 + evidência da TV real
+  (README e este doc).
+- Pendências: rebuild do APK Android para embutir o web novo; `git push`/deploy; numa TV
+  compatível (Chromium 88+) o modo TV corre inteiro — na LG 2017 só com build legado.

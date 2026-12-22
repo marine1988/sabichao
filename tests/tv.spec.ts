@@ -183,6 +183,29 @@ test.describe('Deteção do modo TV', () => {
     await expect(p.locator('#inicio .tvDica')).toBeHidden()
     await ctx.close()
   })
+
+  test('sem app.js (browser antigo, p.ex. Chromium 38) mostra aviso legível em vez de ecrã vazio', async ({
+    page,
+  }) => {
+    // simula o browser da LG 55UJ620V: o app.js não chega a correr (SyntaxError), o tv.js sim
+    await page.route('**/assets/app.js', (route) => route.abort())
+    await page.setViewportSize({ width: 1920, height: 852 })
+    await page.addInitScript((chave) => {
+      try {
+        localStorage.setItem(chave, '1')
+      } catch {
+        /* sem localStorage */
+      }
+    }, ONB_KEY)
+    await page.goto('/?tv=1', { waitUntil: 'load' })
+    const aviso = page.locator('#avisoAntigo')
+    await expect(aviso).toBeVisible()
+    await expect(aviso.locator('h1')).toHaveText('O browser desta TV é demasiado antigo')
+    await expect(aviso).toContainText('sabichao-jogos.vercel.app')
+    await expect(aviso).toContainText('Chromium')
+    await expect(page.locator('#principal')).toBeHidden()
+    await expect(page.locator('#entrada a')).toHaveCount(0)
+  })
 })
 
 test.describe('Ecrã inicial em ecrã grande', () => {
