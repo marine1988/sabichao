@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-18T19:16:27.949Z",
+  "timestamp": "2026-12-22T22:36:46.002Z",
   "url": "http://localhost:4173/#comeca",
   "toolOptions": {
     "runOnly": {
@@ -1067,47 +1067,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"galo\" data-som=\"g\" data-palavra=\"galo\"><span class=\"emoji\" aria-hidden=\"true\">🐓</span><span class=\"palavra\"><b>g</b>alo</span></button>",
-          "target": [
-            "button[aria-label=\"galo\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-allowed-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attributes are used correctly for the defined role"
-            },
-            {
-              "id": "aria-allowed-attr-elm",
-              "data": null,
-              "relatedNodes": [],
-              "message": "ARIA attributes are allowed for this element",
-              "impact": "critical"
-            },
-            {
-              "id": "aria-no-deprecated-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "No deprecated ARIA attributes are used"
-            }
-          ],
-          "none": [
-            {
-              "id": "aria-unsupported-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute is supported"
-            }
-          ],
-          "impact": null,
-          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"bicicleta\" data-som=\"b\" data-palavra=\"bicicleta\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
             ".vista"
           ]
@@ -1147,9 +1107,49 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapato\" data-som=\"s\" data-palavra=\"sapato\"><span class=\"emoji\" aria-hidden=\"true\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapo\" data-som=\"s\" data-palavra=\"sapo\"><span class=\"emoji\" aria-hidden=\"true\">🐸</span><span class=\"palavra\"><b>s</b>apo</span></button>",
           "target": [
-            "button[aria-label=\"sapato\"]"
+            "button[aria-label=\"sapo\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
+          "target": [
+            "button[aria-label=\"raposa\"]"
           ]
         },
         {
@@ -1227,7 +1227,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: g, como em gorro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: rrr, como em rádio.</div>",
           "target": [
             "#vivo"
           ]
@@ -1335,25 +1335,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"galo\" data-som=\"g\" data-palavra=\"galo\"><span class=\"emoji\" aria-hidden=\"true\">🐓</span><span class=\"palavra\"><b>g</b>alo</span></button>",
-          "target": [
-            "button[aria-label=\"galo\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-conditional-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "ARIA attribute is allowed"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"bicicleta\" data-som=\"b\" data-palavra=\"bicicleta\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
             ".vista"
           ]
@@ -1371,9 +1353,27 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapato\" data-som=\"s\" data-palavra=\"sapato\"><span class=\"emoji\" aria-hidden=\"true\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapo\" data-som=\"s\" data-palavra=\"sapo\"><span class=\"emoji\" aria-hidden=\"true\">🐸</span><span class=\"palavra\"><b>s</b>apo</span></button>",
           "target": [
-            "button[aria-label=\"sapato\"]"
+            "button[aria-label=\"sapo\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
+          "target": [
+            "button[aria-label=\"raposa\"]"
           ]
         },
         {
@@ -1407,7 +1407,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: g, como em gorro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: rrr, como em rádio.</div>",
           "target": [
             "#vivo"
           ]
@@ -1443,7 +1443,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: g, como em gorro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: rrr, como em rádio.</div>",
           "target": [
             "#vivo"
           ]
@@ -2685,39 +2685,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐓</span>",
-          "target": [
-            "button[aria-label=\"galo\"] > .emoji[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🚲</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🦁</span>",
           "target": [
             ".vista > .emoji[aria-hidden=\"true\"]"
           ]
@@ -2749,9 +2717,41 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">👟</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐸</span>",
           "target": [
-            "button[aria-label=\"sapato\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"sapo\"] > .emoji[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🦊</span>",
+          "target": [
+            "button[aria-label=\"raposa\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3081,25 +3081,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"galo\" data-som=\"g\" data-palavra=\"galo\"><span class=\"emoji\" aria-hidden=\"true\">🐓</span><span class=\"palavra\"><b>g</b>alo</span></button>",
-          "target": [
-            "button[aria-label=\"galo\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "aria-prohibited-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "ARIA attribute is allowed"
-            }
-          ],
-          "impact": null,
-          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"bicicleta\" data-som=\"b\" data-palavra=\"bicicleta\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
             ".vista"
           ]
@@ -3117,9 +3099,27 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapato\" data-som=\"s\" data-palavra=\"sapato\"><span class=\"emoji\" aria-hidden=\"true\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapo\" data-som=\"s\" data-palavra=\"sapo\"><span class=\"emoji\" aria-hidden=\"true\">🐸</span><span class=\"palavra\"><b>s</b>apo</span></button>",
           "target": [
-            "button[aria-label=\"sapato\"]"
+            "button[aria-label=\"sapo\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
+          "target": [
+            "button[aria-label=\"raposa\"]"
           ]
         },
         {
@@ -3153,7 +3153,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: g, como em gorro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: rrr, como em rádio.</div>",
           "target": [
             "#vivo"
           ]
@@ -3189,7 +3189,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: g, como em gorro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: rrr, como em rádio.</div>",
           "target": [
             "#vivo"
           ]
@@ -3239,7 +3239,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: g, como em gorro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: rrr, como em rádio.</div>",
           "target": [
             "#vivo"
           ]
@@ -3417,39 +3417,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"galo\" data-som=\"g\" data-palavra=\"galo\"><span class=\"emoji\" aria-hidden=\"true\">🐓</span><span class=\"palavra\"><b>g</b>alo</span></button>",
-          "target": [
-            "button[aria-label=\"galo\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-valid-attr-value",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute values are valid"
-            },
-            {
-              "id": "aria-errormessage",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
-            },
-            {
-              "id": "aria-level",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-level values are valid"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"bicicleta\" data-som=\"b\" data-palavra=\"bicicleta\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
             ".vista"
           ]
@@ -3481,9 +3449,41 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapato\" data-som=\"s\" data-palavra=\"sapato\"><span class=\"emoji\" aria-hidden=\"true\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapo\" data-som=\"s\" data-palavra=\"sapo\"><span class=\"emoji\" aria-hidden=\"true\">🐸</span><span class=\"palavra\"><b>s</b>apo</span></button>",
           "target": [
-            "button[aria-label=\"sapato\"]"
+            "button[aria-label=\"sapo\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
+          "target": [
+            "button[aria-label=\"raposa\"]"
           ]
         },
         {
@@ -3545,7 +3545,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: g, como em gorro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: rrr, como em rádio.</div>",
           "target": [
             "#vivo"
           ]
@@ -3653,25 +3653,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"galo\" data-som=\"g\" data-palavra=\"galo\"><span class=\"emoji\" aria-hidden=\"true\">🐓</span><span class=\"palavra\"><b>g</b>alo</span></button>",
-          "target": [
-            "button[aria-label=\"galo\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "aria-valid-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute name is valid"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"bicicleta\" data-som=\"b\" data-palavra=\"bicicleta\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
             ".vista"
           ]
@@ -3689,9 +3671,27 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapato\" data-som=\"s\" data-palavra=\"sapato\"><span class=\"emoji\" aria-hidden=\"true\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapo\" data-som=\"s\" data-palavra=\"sapo\"><span class=\"emoji\" aria-hidden=\"true\">🐸</span><span class=\"palavra\"><b>s</b>apo</span></button>",
           "target": [
-            "button[aria-label=\"sapato\"]"
+            "button[aria-label=\"sapo\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
+          "target": [
+            "button[aria-label=\"raposa\"]"
           ]
         },
         {
@@ -3725,7 +3725,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: g, como em gorro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: rrr, como em rádio.</div>",
           "target": [
             "#vivo"
           ]
@@ -3877,24 +3877,6 @@
         {
           "any": [
             {
-              "id": "aria-label",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-label attribute exists and is not empty"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"galo\" data-som=\"g\" data-palavra=\"galo\"><span class=\"emoji\" aria-hidden=\"true\">🐓</span><span class=\"palavra\"><b>g</b>alo</span></button>",
-          "target": [
-            "button[aria-label=\"galo\"]"
-          ]
-        },
-        {
-          "any": [
-            {
               "id": "button-has-visible-text",
               "data": null,
               "relatedNodes": [],
@@ -3912,7 +3894,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"bicicleta\" data-som=\"b\" data-palavra=\"bicicleta\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
             ".vista"
           ]
@@ -3930,9 +3912,27 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapato\" data-som=\"s\" data-palavra=\"sapato\"><span class=\"emoji\" aria-hidden=\"true\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapo\" data-som=\"s\" data-palavra=\"sapo\"><span class=\"emoji\" aria-hidden=\"true\">🐸</span><span class=\"palavra\"><b>s</b>apo</span></button>",
           "target": [
-            "button[aria-label=\"sapato\"]"
+            "button[aria-label=\"sapo\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-label attribute exists and is not empty"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
+          "target": [
+            "button[aria-label=\"raposa\"]"
           ]
         },
         {
@@ -4784,7 +4784,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"bicicleta\" data-som=\"b\" data-palavra=\"bicicleta\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
             ".vista"
           ]
@@ -4931,25 +4931,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"galo\" data-som=\"g\" data-palavra=\"galo\"><span class=\"emoji\" aria-hidden=\"true\">🐓</span><span class=\"palavra\"><b>g</b>alo</span></button>",
-          "target": [
-            "button[aria-label=\"galo\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "no-focusable-content",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element does not have focusable descendants"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"bicicleta\" data-som=\"b\" data-palavra=\"bicicleta\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
             ".vista"
           ]
@@ -4967,9 +4949,27 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapato\" data-som=\"s\" data-palavra=\"sapato\"><span class=\"emoji\" aria-hidden=\"true\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapo\" data-som=\"s\" data-palavra=\"sapo\"><span class=\"emoji\" aria-hidden=\"true\">🐸</span><span class=\"palavra\"><b>s</b>apo</span></button>",
           "target": [
-            "button[aria-label=\"sapato\"]"
+            "button[aria-label=\"sapo\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
+          "target": [
+            "button[aria-label=\"raposa\"]"
           ]
         },
         {
@@ -5104,7 +5104,7 @@
           "impact": "serious",
           "html": "<span>★</span>",
           "target": [
-            "span:nth-child(3)"
+            "#estrelas > span:nth-child(3)"
           ],
           "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
         },
@@ -5239,7 +5239,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Ouve outra vez: g, como em gorro.</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Ouve outra vez: rrr, como em rádio.</p>",
           "target": [
             "#legenda"
           ],
@@ -5276,9 +5276,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"galo\" data-som=\"g\" data-palavra=\"galo\"><span class=\"emoji\" aria-hidden=\"true\">🐓</span><span class=\"palavra\"><b>g</b>alo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapo\" data-som=\"s\" data-palavra=\"sapo\"><span class=\"emoji\" aria-hidden=\"true\">🐸</span><span class=\"palavra\"><b>s</b>apo</span></button>",
           "target": [
-            "button[aria-label=\"galo\"]"
+            "button[aria-label=\"sapo\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         },
@@ -5295,9 +5295,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapato\" data-som=\"s\" data-palavra=\"sapato\"><span class=\"emoji\" aria-hidden=\"true\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
           "target": [
-            "button[aria-label=\"sapato\"]"
+            "button[aria-label=\"raposa\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

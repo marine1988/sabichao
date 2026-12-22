@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-18T19:44:27.926Z",
+  "timestamp": "2026-12-22T23:01:04.416Z",
   "url": "http://localhost:4173/#falta",
   "toolOptions": {
     "runOnly": {
@@ -1045,7 +1045,7 @@
             }
           ],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4, 5\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
           "target": [
             ".faltaFila"
           ]
@@ -1085,49 +1085,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"1, um\" data-n=\"1\" data-certo=\"0\"><span class=\"letra\">1</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
           "target": [
-            "button[aria-label=\"1, um\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-allowed-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attributes are used correctly for the defined role"
-            },
-            {
-              "id": "aria-allowed-attr-elm",
-              "data": null,
-              "relatedNodes": [],
-              "message": "ARIA attributes are allowed for this element",
-              "impact": "critical"
-            },
-            {
-              "id": "aria-no-deprecated-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "No deprecated ARIA attributes are used"
-            }
-          ],
-          "none": [
-            {
-              "id": "aria-unsupported-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute is supported"
-            }
-          ],
-          "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
-          "target": [
-            "button[aria-label=\"2, dois\"]"
+            "button[aria-label=\"3, três\"]"
           ]
         },
         {
@@ -1205,6 +1165,46 @@
             }
           ],
           "impact": null,
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "target": [
+            "button[aria-label=\"5, cinco\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
           "html": "<button class=\"ouvir\" id=\"repetir\" type=\"button\" data-ta=\"repetirAria\" aria-label=\"Ouvir outra vez a pergunta\"><span aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-som\"></use></svg></span><span class=\"rot\" data-t=\"repetir\">Ouvir outra vez</span></button>",
           "target": [
             "#repetir"
@@ -1245,7 +1245,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Um… três, quatro, cinco. Qual falta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois… quatro, cinco. Qual falta?</div>",
           "target": [
             "#vivo"
           ]
@@ -1353,7 +1353,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4, 5\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
           "target": [
             ".faltaFila"
           ]
@@ -1371,27 +1371,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"1, um\" data-n=\"1\" data-certo=\"0\"><span class=\"letra\">1</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
           "target": [
-            "button[aria-label=\"1, um\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-conditional-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "ARIA attribute is allowed"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
-          "target": [
-            "button[aria-label=\"2, dois\"]"
+            "button[aria-label=\"3, três\"]"
           ]
         },
         {
@@ -1425,6 +1407,24 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "target": [
+            "button[aria-label=\"5, cinco\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"ouvir\" id=\"repetir\" type=\"button\" data-ta=\"repetirAria\" aria-label=\"Ouvir outra vez a pergunta\"><span aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-som\"></use></svg></span><span class=\"rot\" data-t=\"repetir\">Ouvir outra vez</span></button>",
           "target": [
             "#repetir"
@@ -1443,7 +1443,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Um… três, quatro, cinco. Qual falta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois… quatro, cinco. Qual falta?</div>",
           "target": [
             "#vivo"
           ]
@@ -1479,7 +1479,7 @@
             }
           ],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4, 5\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
           "target": [
             ".faltaFila"
           ]
@@ -1497,7 +1497,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Um… três, quatro, cinco. Qual falta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois… quatro, cinco. Qual falta?</div>",
           "target": [
             "#vivo"
           ]
@@ -3039,7 +3039,7 @@
             }
           ],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4, 5\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
           "target": [
             ".faltaFila"
           ]
@@ -3057,27 +3057,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"1, um\" data-n=\"1\" data-certo=\"0\"><span class=\"letra\">1</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
           "target": [
-            "button[aria-label=\"1, um\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "aria-prohibited-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "ARIA attribute is allowed"
-            }
-          ],
-          "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
-          "target": [
-            "button[aria-label=\"2, dois\"]"
+            "button[aria-label=\"3, três\"]"
           ]
         },
         {
@@ -3111,6 +3093,24 @@
             }
           ],
           "impact": null,
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "target": [
+            "button[aria-label=\"5, cinco\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
           "html": "<button class=\"ouvir\" id=\"repetir\" type=\"button\" data-ta=\"repetirAria\" aria-label=\"Ouvir outra vez a pergunta\"><span aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-som\"></use></svg></span><span class=\"rot\" data-t=\"repetir\">Ouvir outra vez</span></button>",
           "target": [
             "#repetir"
@@ -3129,7 +3129,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Um… três, quatro, cinco. Qual falta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois… quatro, cinco. Qual falta?</div>",
           "target": [
             "#vivo"
           ]
@@ -3165,7 +3165,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4, 5\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
           "target": [
             ".faltaFila"
           ]
@@ -3183,7 +3183,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Um… três, quatro, cinco. Qual falta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois… quatro, cinco. Qual falta?</div>",
           "target": [
             "#vivo"
           ]
@@ -3233,7 +3233,7 @@
             }
           ],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4, 5\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
           "target": [
             ".faltaFila"
           ]
@@ -3265,7 +3265,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Um… três, quatro, cinco. Qual falta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois… quatro, cinco. Qual falta?</div>",
           "target": [
             "#vivo"
           ]
@@ -3443,7 +3443,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4, 5\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
           "target": [
             ".faltaFila"
           ]
@@ -3475,41 +3475,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"1, um\" data-n=\"1\" data-certo=\"0\"><span class=\"letra\">1</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
           "target": [
-            "button[aria-label=\"1, um\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-valid-attr-value",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute values are valid"
-            },
-            {
-              "id": "aria-errormessage",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
-            },
-            {
-              "id": "aria-level",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-level values are valid"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
-          "target": [
-            "button[aria-label=\"2, dois\"]"
+            "button[aria-label=\"3, três\"]"
           ]
         },
         {
@@ -3571,6 +3539,38 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "target": [
+            "button[aria-label=\"5, cinco\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"ouvir\" id=\"repetir\" type=\"button\" data-ta=\"repetirAria\" aria-label=\"Ouvir outra vez a pergunta\"><span aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-som\"></use></svg></span><span class=\"rot\" data-t=\"repetir\">Ouvir outra vez</span></button>",
           "target": [
             "#repetir"
@@ -3603,7 +3603,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Um… três, quatro, cinco. Qual falta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois… quatro, cinco. Qual falta?</div>",
           "target": [
             "#vivo"
           ]
@@ -3711,7 +3711,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4, 5\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
           "target": [
             ".faltaFila"
           ]
@@ -3729,27 +3729,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"1, um\" data-n=\"1\" data-certo=\"0\"><span class=\"letra\">1</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
           "target": [
-            "button[aria-label=\"1, um\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "aria-valid-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute name is valid"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
-          "target": [
-            "button[aria-label=\"2, dois\"]"
+            "button[aria-label=\"3, três\"]"
           ]
         },
         {
@@ -3783,6 +3765,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "target": [
+            "button[aria-label=\"5, cinco\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"ouvir\" id=\"repetir\" type=\"button\" data-ta=\"repetirAria\" aria-label=\"Ouvir outra vez a pergunta\"><span aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-som\"></use></svg></span><span class=\"rot\" data-t=\"repetir\">Ouvir outra vez</span></button>",
           "target": [
             "#repetir"
@@ -3801,7 +3801,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Um… três, quatro, cinco. Qual falta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Dois… quatro, cinco. Qual falta?</div>",
           "target": [
             "#vivo"
           ]
@@ -3970,34 +3970,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"1, um\" data-n=\"1\" data-certo=\"0\"><span class=\"letra\">1</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
           "target": [
-            "button[aria-label=\"1, um\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "button-has-visible-text",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Element has inner text that is visible to screen readers"
-            },
-            {
-              "id": "aria-label",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-label attribute exists and is not empty"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
-          "target": [
-            "button[aria-label=\"2, dois\"]"
+            "button[aria-label=\"3, três\"]"
           ]
         },
         {
@@ -4023,6 +3998,31 @@
           "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"0\"><span class=\"letra\">4</span></button>",
           "target": [
             "button[aria-label=\"4, quatro\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            },
+            {
+              "id": "aria-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-label attribute exists and is not empty"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "target": [
+            "button[aria-label=\"5, cinco\"]"
           ]
         },
         {
@@ -4906,27 +4906,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"1, um\" data-n=\"1\" data-certo=\"0\"><span class=\"letra\">1</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
           "target": [
-            "button[aria-label=\"1, um\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "label-content-name-mismatch",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element contains visible text as part of its accessible name"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
-          "target": [
-            "button[aria-label=\"2, dois\"]"
+            "button[aria-label=\"3, três\"]"
           ]
         },
         {
@@ -5107,7 +5089,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4, 5\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
           "target": [
             ".faltaFila"
           ]
@@ -5125,27 +5107,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"1, um\" data-n=\"1\" data-certo=\"0\"><span class=\"letra\">1</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
           "target": [
-            "button[aria-label=\"1, um\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "no-focusable-content",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element does not have focusable descendants"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
-          "target": [
-            "button[aria-label=\"2, dois\"]"
+            "button[aria-label=\"3, três\"]"
           ]
         },
         {
@@ -5164,6 +5128,24 @@
           "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"0\"><span class=\"letra\">4</span></button>",
           "target": [
             "button[aria-label=\"4, quatro\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "target": [
+            "button[aria-label=\"5, cinco\"]"
           ]
         },
         {
@@ -5220,7 +5202,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4, 5\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"2, ?, 4, 5\" data-nivel=\"1\" data-resposta=\"3\">",
           "target": [
             ".faltaFila"
           ]
@@ -5381,7 +5363,7 @@
           "impact": "serious",
           "html": "<span>★</span>",
           "target": [
-            "#estrelas > span:nth-child(5)"
+            "span:nth-child(5)"
           ],
           "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
         },
@@ -5461,7 +5443,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<span class=\"faltaCard\" data-i=\"0\" data-n=\"1\">1</span>",
+                  "html": "<span class=\"faltaCard\" data-i=\"0\" data-n=\"2\">2</span>",
                   "target": [
                     "span[data-i=\"0\"]"
                   ]
@@ -5474,7 +5456,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"faltaCard\" data-i=\"0\" data-n=\"1\">1</span>",
+          "html": "<span class=\"faltaCard\" data-i=\"0\" data-n=\"2\">2</span>",
           "target": [
             "span[data-i=\"0\"]"
           ],
@@ -5493,7 +5475,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<span class=\"faltaCard\" data-i=\"2\" data-n=\"3\">3</span>",
+                  "html": "<span class=\"faltaCard\" data-i=\"2\" data-n=\"4\">4</span>",
                   "target": [
                     "span[data-i=\"2\"]"
                   ]
@@ -5506,7 +5488,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"faltaCard\" data-i=\"2\" data-n=\"3\">3</span>",
+          "html": "<span class=\"faltaCard\" data-i=\"2\" data-n=\"4\">4</span>",
           "target": [
             "span[data-i=\"2\"]"
           ],
@@ -5525,7 +5507,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<span class=\"faltaCard\" data-i=\"3\" data-n=\"4\">4</span>",
+                  "html": "<span class=\"faltaCard\" data-i=\"3\" data-n=\"5\">5</span>",
                   "target": [
                     "span[data-i=\"3\"]"
                   ]
@@ -5538,7 +5520,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"faltaCard\" data-i=\"3\" data-n=\"4\">4</span>",
+          "html": "<span class=\"faltaCard\" data-i=\"3\" data-n=\"5\">5</span>",
           "target": [
             "span[data-i=\"3\"]"
           ],
@@ -5550,38 +5532,6 @@
               "id": "color-contrast",
               "data": {
                 "contrastRatio": 0,
-                "fontSize": "30.0pt (40px)",
-                "fontWeight": "bold",
-                "messageKey": "shortTextContent",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<span class=\"faltaCard\" data-i=\"4\" data-n=\"5\">5</span>",
-                  "target": [
-                    "span[data-i=\"4\"]"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element content is too short to determine if it is actual text content"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<span class=\"faltaCard\" data-i=\"4\" data-n=\"5\">5</span>",
-          "target": [
-            "span[data-i=\"4\"]"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "contrastRatio": 0,
                 "fontSize": "45.6pt (60.8px)",
                 "fontWeight": "bold",
                 "messageKey": "shortTextContent",
@@ -5589,9 +5539,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"1, um\" data-n=\"1\" data-certo=\"0\"><span class=\"letra\">1</span></button>",
+                  "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"1\"><span class=\"letra\">3</span></button>",
                   "target": [
-                    "button[aria-label=\"1, um\"]"
+                    "button[aria-label=\"3, três\"]"
                   ]
                 }
               ],
@@ -5602,41 +5552,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">1</span>",
+          "html": "<span class=\"letra\">3</span>",
           "target": [
-            "button[aria-label=\"1, um\"] > .letra"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "contrastRatio": 0,
-                "fontSize": "45.6pt (60.8px)",
-                "fontWeight": "bold",
-                "messageKey": "shortTextContent",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
-                  "target": [
-                    "button[aria-label=\"2, dois\"]"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element content is too short to determine if it is actual text content"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<span class=\"letra\">2</span>",
-          "target": [
-            "button[aria-label=\"2, dois\"] > .letra"
+            "button[aria-label=\"3, três\"] > .letra"
           ],
           "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },
@@ -5698,7 +5616,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Um… três, quatro, cinco. Qual falta?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Dois… quatro, cinco. Qual falta?</p>",
           "target": [
             "#legenda"
           ],

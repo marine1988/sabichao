@@ -698,3 +698,166 @@ body.em-onb #cenario .c-lua{display:none}
   #onboarding .sub{display:none}
   .novoJogador input{min-height:44px;padding:8px 12px;font-size:17px}
 }
+
+/* ======================================================================
+   MODO TV / ECRÃ GRANDE (body.tv — ligado por assets/tv.js)
+   Ativado sozinho em browsers de televisão (ecrã grande sem ponteiro, ou user-agent
+   de TV) e à força com ?tv=1 no endereço. Letras e alvos maiores para ver de longe,
+   início com os catorze cartões em duas linhas de sete, sem a lista para pais (vive
+   no painel), e um anel de foco grosso — :focus em vez de :focus-visible, porque
+   browsers de TV mais antigos não conhecem :focus-visible.
+   ====================================================================== */
+.tvDica{display:none}
+body.tv{font-size:22px}
+body.tv .ecra{gap:clamp(14px,2.2vh,28px);padding:clamp(16px,3vh,40px) clamp(24px,4.4vw,80px)}
+body.tv #inicio,body.tv #menu,body.tv #fim,body.tv #escolha,body.tv #modo,body.tv #companhia{gap:clamp(14px,2.2vh,28px)}
+body.tv h1{font-size:clamp(54px,8.4vmin,128px)}
+body.tv #menu h1,body.tv #fim h1,body.tv #escolha h1,body.tv #modo h1,body.tv #companhia h1,body.tv #ranking h1,body.tv #onboarding h1{font-size:clamp(32px,5.2vmin,76px)}
+body.tv .heroi{gap:8px}
+body.tv .heroi-mascote{width:clamp(84px,14vmin,160px)}
+body.tv .mascote.miudo{width:clamp(48px,7vmin,76px)}
+body.tv .mascote.festeiro{width:clamp(72px,12vmin,120px)}
+body.tv .sub{font-size:clamp(20px,2.6vmin,32px);color:rgba(237,242,255,.86)}
+body.tv .contaJog{font-size:clamp(17px,2vmin,24px)}
+/* início: catorze cartões em duas linhas de sete; a lista para pais sai do ecrã */
+body.tv .jogos{grid-template-columns:repeat(7,minmax(0,1fr));width:min(100%,1680px);gap:clamp(10px,1.6vh,24px)}
+body.tv .jogador{font-size:clamp(19px,1.7vw,30px);padding:clamp(12px,2vh,24px) 10px;border-radius:16px 44px 16px 44px}
+body.tv .jogos .jogador{min-height:clamp(104px,17vh,190px);gap:4px}
+body.tv .jogos .av,body.tv .jogos .av .des{width:clamp(54px,6.4vmin,104px);height:clamp(54px,6.4vmin,104px)}
+body.tv .jogos .jogador::before{height:8px}
+body.tv .barraInicio .roda{width:64px;height:64px}
+body.tv .roda .des{width:34px;height:34px}
+body.tv .paisinfo{display:none}
+body.tv .tvDica{display:block;margin:0;font-family:var(--letras);font-weight:700;font-size:clamp(16px,1.8vmin,22px);color:rgba(237,242,255,.86);text-align:center}
+/* foco bem visível de longe: anel grosso dourado com halo escuro */
+body.tv :focus{outline:5px solid var(--estrela);outline-offset:4px;box-shadow:0 0 0 10px rgba(8,14,26,.72)}
+body.tv .jogos .jogador:focus{transform:scale(1.05);z-index:2}
+body.tv .jogos .jogador:nth-child(odd):focus{transform:rotate(-1.1deg) scale(1.05)}
+body.tv .jogos .jogador:nth-child(even):focus{transform:rotate(1.1deg) scale(1.05)}
+/* modo e escolha de quem joga */
+body.tv .modos{width:min(100%,640px);gap:16px}
+body.tv .modoBtn{min-height:clamp(76px,12vh,110px);padding:14px 24px;gap:18px}
+body.tv .modoBtn .av .des{width:clamp(52px,7vmin,72px);height:clamp(52px,7vmin,72px)}
+body.tv .modoNome{font-size:clamp(24px,2.4vw,38px)}
+body.tv .modoSub{font-size:clamp(16px,1.6vw,24px)}
+body.tv .jogadores{gap:18px}
+body.tv .quemJogador{min-height:clamp(70px,11vh,96px);min-width:200px;padding:12px 20px;gap:14px;font-size:clamp(20px,2vw,30px)}
+body.tv .quemJogador .av .des{width:52px;height:52px}
+body.tv .quemJogador .quemMar{font-size:30px}
+body.tv .marcaJog{font-size:12px;padding:3px 9px}
+body.tv .novoJogador{width:min(100%,660px);gap:12px}
+body.tv .novoJogador input{font-size:24px;min-height:60px;padding:12px 16px}
+body.tv .grande{font-size:clamp(24px,3vmin,40px);padding:16px 44px}
+body.tv .fino{font-size:clamp(19px,2.2vmin,28px);padding:10px 16px}
+/* ecrã do jogo */
+body.tv .topo{gap:14px}
+body.tv .redondo{width:72px;height:72px;font-size:38px}
+body.tv .quem{font-size:clamp(22px,2.6vmin,36px)}
+body.tv .nivelbtn i{width:11px;height:11px}
+body.tv .estrelas{font-size:clamp(26px,4.2vmin,50px);gap:6px}
+body.tv .palco{gap:clamp(14px,3vh,34px)}
+body.tv .lupa{width:clamp(190px,32vmin,400px)}
+body.tv .letra{font-size:clamp(84px,16vmin,230px)}
+body.tv .emoji{font-size:clamp(60px,11vmin,140px)}
+body.tv .lente .emoji{font-size:clamp(78px,14vmin,170px)}
+body.tv .opcoes{gap:clamp(14px,2.2vh,26px);width:min(52vw,70vh,760px)}
+body.tv .opcoes[data-n="3"]{width:min(66vw,76vh,960px)}
+body.tv .carta{border-radius:34px 12px 34px 12px}
+body.tv .carta .letra{font-size:clamp(54px,10vmin,140px);font-size:min(44cqw,160px)}
+body.tv .carta.peca .letra{font-size:clamp(40px,8vmin,90px);font-size:min(30cqw,100px)}
+body.tv .carta.peca.longa .letra{font-size:clamp(32px,6.4vmin,76px);font-size:min(22cqw,76px)}
+body.tv .palavra{font-size:clamp(20px,3.2vmin,36px)}
+body.tv .legenda{font-size:clamp(22px,3vmin,38px)}
+body.tv .opcoes.memoria{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.8vh,18px);width:min(100%,min(52vw,60vh,700px))}
+body.tv .opcoes.memoria .carta .costa{font-size:clamp(22px,4.2vmin,44px)}
+body.tv .opcoes.memoria .carta .frente{font-size:clamp(30px,6.4vmin,72px)}
+body.tv .opcoes.palmasOps{width:min(50vw,60vh,640px)}
+body.tv .opcoes.lerOps{width:min(48vw,58vh,620px)}
+body.tv .opcoes.lerOps[data-n="3"]{width:min(56vw,70vh,760px)}
+body.tv .palmasPalavra .emoji{font-size:clamp(64px,12vmin,140px)}
+body.tv .palavra-p{font-size:clamp(30px,5.6vmin,64px)}
+body.tv .silabas{font-size:clamp(24px,4.4vmin,50px)}
+body.tv .palmas span{font-size:clamp(24px,5.4vmin,52px)}
+body.tv .palmaOpt .emoji{font-size:clamp(40px,8vmin,96px)}
+body.tv .palmaOpt .palavra-p{font-size:clamp(18px,3.2vmin,36px)}
+body.tv .palmaOpt .silabas{font-size:clamp(14px,2.4vmin,24px)}
+body.tv .palmasSplit p{font-size:clamp(18px,3.2vmin,34px)}
+body.tv .rimasAlvo .emoji{font-size:clamp(56px,11vmin,130px)}
+body.tv .rimasAlvo .palavra-p{font-size:clamp(30px,5.6vmin,64px)}
+body.tv .rimaOpt .emoji{font-size:clamp(36px,8vmin,90px)}
+body.tv .rimaOpt .palavra{font-size:clamp(17px,3vmin,32px)}
+body.tv .rimasPar p{font-size:clamp(18px,3.2vmin,34px)}
+body.tv .rimasPar .emoji{font-size:clamp(26px,5vmin,48px)}
+body.tv .lerAlvo .emoji{font-size:clamp(84px,16vmin,200px)}
+body.tv .lerPalavra{font-size:clamp(24px,4.4vmin,56px);font-size:min(24cqw,64px)}
+body.tv .lerDica{font-size:clamp(24px,4.6vmin,50px)}
+body.tv .pontosCartao{padding:clamp(14px,2.4vmin,28px)}
+body.tv .pontoCasa{width:clamp(32px,7.4vmin,62px)}
+body.tv .pontosTab.dado .pontoCasa{width:clamp(42px,10vmin,84px)}
+body.tv .pontosDica{font-size:clamp(24px,4.6vmin,50px)}
+body.tv .faltaCard{font-size:clamp(30px,6vmin,64px);min-width:clamp(46px,9vmin,88px);padding:clamp(6px,1.6vmin,12px) clamp(10px,2.2vmin,18px)}
+body.tv .faltaDica{font-size:clamp(18px,3.4vmin,34px)}
+body.tv .grupo{padding:clamp(10px,2vmin,20px)}
+body.tv .vaga{font-size:clamp(40px,8vmin,92px)}
+body.tv .total{font-size:clamp(44px,10vmin,96px)}
+body.tv .tira span{font-size:clamp(30px,7.4vmin,64px)}
+body.tv .mais{font-size:clamp(40px,8vmin,72px)}
+body.tv .conta{font-size:clamp(34px,7.4vmin,64px)}
+body.tv .placarItem{font-size:18px;padding:5px 14px 5px 8px;gap:8px}
+body.tv .placarItem .av .des{width:30px;height:30px}
+body.tv .placarItem b{font-size:24px}
+body.tv .placarItem .placarNome{max-width:9ch}
+body.tv .placarFim{gap:24px}
+body.tv .placarLado{min-width:190px;padding:18px 32px}
+body.tv .placarLado .av .des{width:60px;height:60px}
+body.tv .placarNome{font-size:clamp(22px,2.2vmin,32px);max-width:11ch}
+body.tv .placarPontos{font-size:clamp(28px,3.4vmin,42px)}
+body.tv .premio{font-size:clamp(48px,8vmin,110px)}
+body.tv .pe .legenda{flex:0 1 44ch;font-size:clamp(21px,2.6vmin,34px)}
+body.tv .ouvir{font-size:clamp(20px,2.2vmin,28px);padding:12px 24px;min-height:56px}
+body.tv .ouvir span:first-child{font-size:30px}
+/* painéis (pais, nível, conta) e demonstração */
+body.tv #demo{gap:18px}
+body.tv #demoFechar{font-size:22px;padding:12px 26px}
+body.tv .painel{width:min(100%,900px);padding:28px;gap:22px}
+body.tv .painel h2{font-size:34px}
+body.tv .painel h3{font-size:24px}
+body.tv .painel h4{font-size:20px}
+body.tv .painel p,body.tv .painel ol,body.tv .painel .linha,body.tv .painel .quemdif{font-size:18px}
+body.tv .linha input,body.tv .linha select{font-size:18px;min-height:52px}
+body.tv .linha input{width:11em}
+body.tv .teclas{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+body.tv .tecla span{font-size:28px}
+body.tv .tecla small{font-size:15px}
+body.tv .seg button,body.tv .acao{font-size:18px;min-height:52px;padding:10px 18px}
+body.tv .acao.cheio{font-size:20px}
+body.tv .niveis button{font-size:19px;padding:14px 18px}
+body.tv .niveis button b{font-size:24px}
+body.tv #conta .painel,body.tv #dlgCriar .painel,body.tv #dlgEntrar .painel,body.tv .painelConta{width:min(100%,560px)}
+body.tv #contaPergunta{font-size:26px}
+body.tv #contaResp,body.tv #criarNome,body.tv #criarPin,body.tv #criarPin2,body.tv #entrarNome,body.tv #entrarPin{font-size:26px;min-height:58px}
+body.tv .painelConta label{font-size:18px}
+body.tv .contaEstado{font-size:17px}
+body.tv .rankTopo{font-size:20px}
+body.tv .rankTopo select{font-size:20px;min-height:54px}
+body.tv .rankLista{width:min(100%,640px);gap:10px}
+body.tv .rankItem{font-size:20px;min-height:60px;padding:12px 18px}
+body.tv .rankPos{font-size:26px}
+body.tv .rankVal{font-size:20px}
+body.tv #rankEstado{font-size:20px}
+/* 720p: menos respiro para os catorze cartões caírem em duas linhas sem scroll */
+@media (max-height:780px){
+  body.tv .ecra{gap:10px;padding:12px clamp(20px,3.6vw,56px)}
+  body.tv #inicio,body.tv #menu,body.tv #fim,body.tv #escolha,body.tv #modo,body.tv #companhia{gap:10px}
+  body.tv h1{font-size:clamp(40px,7.8vmin,84px)}
+  body.tv .heroi-mascote{width:clamp(56px,11vmin,92px)}
+  body.tv .sub{font-size:clamp(16px,2.4vmin,22px)}
+  body.tv .jogos .jogador{min-height:clamp(86px,15vh,120px);padding:8px 8px}
+  body.tv .jogos .av,body.tv .jogos .av .des{width:clamp(40px,5.6vmin,64px);height:clamp(40px,5.6vmin,64px)}
+  body.tv .tvDica{font-size:15px}
+  body.tv .topo{gap:10px}
+  body.tv .redondo{width:54px;height:54px;font-size:28px}
+  body.tv .opcoes{gap:12px;width:min(46vw,64vh,620px)}
+  body.tv .opcoes.memoria{width:min(100%,min(48vw,58vh,560px))}
+}
+

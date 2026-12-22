@@ -54,6 +54,60 @@ Não é preciso build nem dependências: é HTML, CSS e JavaScript simples. O se
 worker só se regista por `http(s)`; abrir o `index.html` diretamente por `file://`
 também funciona, mas sem instalação como app.
 
+## Televisão: ecrã grande com o comando (modo TV)
+
+O Sabichão também funciona na TV, no browser que a TV já traz, com o **comando original**
+(setas, OK e Voltar) — **sem instalar nada**. O modo TV liga-se sozinho quando o aparelho
+é uma TV (user-agent de TV num ecrã grande, ou ecrã grande sem rato nem toque); para forçar
+noutro aparelho basta abrir `…/?tv=1` (`?tv=0` desliga).
+
+O que muda:
+
+- **Início**: os catorze cartões ficam em **duas linhas de sete**, maiores, e a lista para
+  pais sai do ecrã inicial (vive no painel dos pais); por baixo aparece uma dica curta do
+  comando («Usa as setas do comando para escolher, OK para entrar e Voltar para sair.»).
+- **Letras, cartas e botões maiores** em todos os jogos (títulos, perguntas, cartas de
+  resposta, cartões do placar, painéis), sem scroll nem cortes a 1920×1080 e a 1280×720.
+- **Foco bem visível**: anel dourado de 5 px com halo escuro (`:focus` e não
+  `:focus-visible`, porque browsers de TV mais antigos não conhecem `:focus-visible`) e o
+  cartão focado cresce ligeiramente.
+- **Navegação espacial** (`assets/tv.js`): as setas do comando movem o foco para o
+  controlo mais próximo na direção (geometria real — funciona em grelhas, linhas e
+  colunas); **OK/Enter** é o clique nativo do botão focado. Num `<select>`, cima/baixo
+  mudam o valor e esquerda/direita saem dele; num campo de texto, esquerda/direita são do
+  cursor e cima/baixo saem para o controlo vizinho.
+- **Voltar** (BrowserBack do webOS — código 461 —, 10009 do Tizen, `Escape`, `Backspace`
+  fora de campos de texto) faz o mesmo que os botões «Voltar»/«casa» à vista: fecha o
+  diálogo aberto ou sobe um ecrã (jogo → menu do jogo → início; modo → início;
+  companhia → modo; etc.).
+- **Foco automático**: ao entrar num ecrã o foco vai para o primeiro controlo útil
+  (1.º cartão no início, «Sozinho» no modo, 1.º jogador em quem joga, 1.ª carta de
+  resposta em cada ronda); se o foco se perder (a peça tocada desapareceu), a seta ou o OK
+  seguintes reencostam-no.
+
+Funciona em browsers de TV com motor Chromium recente (2022/2023 para cima: webOS 22/23+,
+Tizen recente, Chrome atualizado em Android TV/Fire TV; em ecrãs grandes de 1920×1080 ou
+1280×720). **Não funciona** no browser da LG 55UJ620V-ZA (webOS 3.5, motor Chromium 38):
+essa TV precisa de uma versão legada da app (o JS atual é ES2017 e o CSS usa variáveis,
+grid e `clamp`, que aquele motor não tem) — ver `docs/audit/jgp-53-modo-tv.md`.
+
+Testes do modo TV (só no projeto desktop, com viewport de TV):
+
+```bash
+npx playwright test tests/tv.spec.ts --project=desktop --reporter=list
+```
+
+Cobrem: deteção (`?tv=1`, `?tv=0`, UA de TV em ecrã grande e em ecrã pequeno); o início em
+duas linhas de sete sem scroll e com foco visível a 1920×1080 e 1280×720; os 14 jogos sem
+scroll nem corte nos dois tamanhos; setas + OK do início até à 1.ª resposta; uma ronda
+inteira só com o comando (Formas) com a ronda seguinte já focada; as teclas Voltar
+(BrowserBack 461, Tizen 10009, Escape) e os diálogos; e todos os controlos de cada ecrã
+alcançáveis só com as setas (início 16, modo 3, escolha 3, jogo, painel do nível, painel
+dos pais 73), mais selects e campos de texto no painel dos pais; e axe sem violações no
+início e numa ronda em modo TV.
+
+Capturas: `docs/audit/sabichao-tv-*.png` (início, modo, jogo Formas/Memória e painel).
+
 ## App Android
 
 Há uma app Android nativa em **Flutter** que embrulha o site num WebView, com os ficheiros
@@ -142,8 +196,12 @@ português, `?lang` com prioridade), PWA (manifest,
 viewports.
 
 A suite tem **238 testes por viewport** — **714 no total** com mobile, tablet e
-desktop —, todos verdes na última verificação (suite completa no JGP-52; os specs de
-jogadores/`CACHE` acertados no JGP-51 e os novos `tests/jogadores.spec.ts`).
+desktop — mais **10 do modo TV** (`tests/tv.spec.ts`), que só correm no projeto desktop
+(**744 listados**: 724 passam e os 10 do modo TV saltam em mobile/tablet). Suite completa
+no JGP-53: 741 listados à data (9 do modo TV), **722 passaram**, 18 saltaram e 1
+(`companhia` mobile, 4 jogadores) falhou no fecho do contexto por um artefacto de trace
+em falta (ENOENT) — repetido isolado, passou (24,3 s). `tests/tv.spec.ts`: **10/10
+verdes** (já com o axe).
 
 O E2E ao vivo contra um deployment de preview (API real e Neon real) vive em
 `tests/live-ranking.spec.ts` e tem config próprio, `playwright.live.config.ts` (a suite
@@ -192,6 +250,7 @@ lib/                    código partilhado das funções (validação, PIN, toke
 assets/
   app.css               todos os estilos (paleta, cenário, ecrãs, animações)
   app.js                toda a lógica do jogo (estado, jogos, voz, textos PT/EN)
+  tv.js                 modo TV: deteção (?tv=1 / browser de TV), setas (navegação espacial), Voltar e foco
   fonts/                Baloo 2 e Nunito (woff2 variáveis, OFL) + licenças
   favicon.svg           ícone em SVG (fonte dos PNG)
   icon-192.png          ícone PWA 192x192
@@ -200,7 +259,7 @@ scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
   live-check.mjs        verifica o site publicado (14 jogos, onboarding, modo, companhia, consola)
-tests/                  suite Playwright (smoke, onboarding, companhia, jogos, novos-jogos, palmas, comeca, rimar, ler, pontinhos, falta, pais, ranking, idiomas, PWA, axe)
+tests/                  suite Playwright (smoke, onboarding, companhia, jogos, novos-jogos, palmas, comeca, rimar, ler, pontinhos, falta, pais, ranking, idiomas, PWA, axe, tv)
 tools/ranking/          schema.sql, migrate.mjs e testes node:test do backend do ranking — docs/ranking.md
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 playwright.live.config.ts  E2E ao vivo contra PREVIEW_URL (sem webServer; tests/live-ranking.spec.ts)
@@ -520,7 +579,7 @@ no próximo `save()`/arranque.
 
 O jogo é usado por crianças e por pais, muitas vezes em tablets, por isso a
 interface segue as WCAG 2.2 AA no que o axe consegue verificar automaticamente
-(`docs/audit/axe-playwright-*.json`: **0 violações** nos 114 relatórios — página
+(`docs/audit/axe-playwright-*.json`: **0 violações** nos 116 relatórios — inclui os dois do modo TV — página
 inicial sem bandeiras, roda dentada e conta de adulto, painel dos pais com a secção
 Idioma, secção Conta online (sem conta e com conta ligada), diálogos de criar conta e
 entrar, ranking com dados, vazio e erro, apresentação de entrada (ecrã único), ecrã de
@@ -528,7 +587,7 @@ modo, escolha de quem joga (sozinho e companhia, 2 e 4 jogadores, com selos «gu
 companhia (2 e 4 jogadores), resultado de companhia, memória, memória com duas cartas abertas,
 formas, Bater Palmas, Começa Por…, Rimar, Lê e Escolhe, Pontinhos e Qual Falta?
 (estes seis últimos com a ronda normal e uma resposta errada), nos três
-viewports).
+viewports; e, no modo TV, o início e uma ronda a 1920×1080 — os outros dois relatórios).
 
 - **Estrutura**: um `<main>` com os ecrãs, `<h1>` em todas as telas (nas de jogo é
   só para leitores de ecrã, com o nome do jogo), `lang` a acompanhar o idioma.

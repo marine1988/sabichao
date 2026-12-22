@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-18T19:29:45.281Z",
+  "timestamp": "2026-12-22T22:49:02.089Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -13826,7 +13826,7 @@
                   ]
                 },
                 {
-                  "html": "<h3 data-t=\"jogadoresH\">Jogadores</h3>",
+                  "html": "<h3 data-t=\"jogadoresH\">Jogadores de sistema</h3>",
                   "target": [
                     "h3[data-t=\"jogadoresH\"]"
                   ]
@@ -23865,7 +23865,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<h3 data-t=\"jogadoresH\">Jogadores</h3>",
+          "html": "<h3 data-t=\"jogadoresH\">Jogadores de sistema</h3>",
           "target": [
             "h3[data-t=\"jogadoresH\"]"
           ],
@@ -23890,7 +23890,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p data-t=\"jogadoresP\">Até 4 jogadores. Toca no animal para o trocar.</p>",
+          "html": "<p data-t=\"jogadoresP\">Até 4 jogadores guardados. Toca no animal para o trocar. Ao abrir um jogo podes escolher estes ou escrever outros até 10; quem não está guardado aqui só joga nessa sessão.</p>",
           "target": [
             "p[data-t=\"jogadoresP\"]"
           ],
@@ -24393,31 +24393,6 @@
           "html": "<p data-t=\"difP\">Em automático, o nível sobe após 3 respostas certas à primeira e desce após 2 rondas com erro. Podes fixar um nível por jogo e por jogador.</p>",
           "target": [
             "p[data-t=\"difP\"]"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "contrastRatio": 0,
-                "fontSize": "12.0pt (16px)",
-                "fontWeight": "bold",
-                "messageKey": "bgOverlap",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element's background color could not be determined because it is overlapped by another element"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<h4>Caça às Letras</h4>",
-          "target": [
-            ".bloco:nth-child(1) > h4"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
         }

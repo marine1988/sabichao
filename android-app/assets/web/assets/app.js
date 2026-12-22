@@ -408,6 +408,7 @@ const ui={
   compMin:'É preciso escolher pelo menos 2 jogadores.',compMax:'No máximo 4 jogadores.',
   compSel:n=>n===1?'1 jogador escolhido':n+' jogadores escolhidos',
   voltarBtn:'Voltar',nivelAtual:(L,mx)=>'Nível '+L+' de '+mx,
+  tvDica:'Usa as setas do comando para escolher, OK para entrar e Voltar para sair.',
   remover:'Remover',removerConf:'Confirmar: remover?',
   auto:n=>'Automático (agora no nível '+n+')',sempre:n=>'Sempre no nível '+n,
   letraAria:L=>'Letra '+L,min3:'Mantém pelo menos 3 letras em jogo.',
@@ -848,6 +849,7 @@ const ui={
   compMin:'Choose at least 2 players.',compMax:'At most 4 players.',
   compSel:n=>n===1?'1 player chosen':n+' players chosen',
   voltarBtn:'Back',nivelAtual:(L,mx)=>'Level '+L+' of '+mx,
+  tvDica:'Use the remote arrows to choose, OK to enter and Back to leave.',
   remover:'Remove',removerConf:'Confirm: remove?',
   auto:n=>'Automatic (now at level '+n+')',sempre:n=>'Always at level '+n,
   letraAria:L=>'Letter '+L,min3:'Keep at least 3 letters in play.',
@@ -1814,7 +1816,9 @@ function show(id){DT++;
   if(!$('dlgEntrar').hidden){$('dlgEntrar').hidden=true;fecharModal($('dlgEntrar'),false)}
   disarm();FP=[];BIG=null;['inicio','modo','companhia','escolha','menu','jogo','fim','onboarding','dueloFim','ranking'].forEach(x=>$(x).hidden=x!==id);
   /* no questionário a lua decorativa esconderia o título */
-  document.body.classList.toggle('em-onb',id==='onboarding');}
+  document.body.classList.toggle('em-onb',id==='onboarding');
+  /* modo TV (assets/tv.js): o foco entra no primeiro controlo do ecrã novo */
+  if(window.TV&&window.TV.mostrar)window.TV.mostrar(id);}
 function gameCard(k,tag){const d=GAMES[k],t=meta(k),b=el(tag,'jogador');
   /* a cor do jogo pinta a barra do cartão */
   b.style.setProperty('--a',d.cor[3]);b.dataset.jogo=k;
@@ -2043,6 +2047,31 @@ function openMenu(pi){
   const box=$('jogos');box.innerHTML='';
   GIDS.forEach(k=>{const b=gameCard(k,'button');b.type='button';b.addEventListener('click',()=>startGame(k));box.append(b)});
   show('menu');say(P.m.menu(nomeJ(CUR)));
+}
+/* Voltar (tecla Voltar do comando da TV, Escape, ou o botão Voltar do browser):
+   fecha o diálogo aberto ou sobe um ecrã, fazendo o mesmo que os botões «Voltar» e
+   «casa» à vista. Devolve true quando mudou de ecrã (a tecla é consumida). */
+function voltarEcra(){
+  if(TRAP){
+    const b=TRAP.box;
+    if(b===$('demo')){closeDemo();return true}
+    if(b===$('nivelPainel')){closeNivel(false);return true}
+    if(b===$('conta')){fecharPorta();return true}
+    if(b===$('dlgCriar')){fecharDlg('criar');return true}
+    if(b===$('dlgEntrar')){fecharDlg('entrar');return true}
+    if(b===$('pais')){fecharPais();return true}
+    return false;
+  }
+  if(!$('onboarding').hidden)return false;
+  if(!$('inicio').hidden)return false;
+  if(!$('modo').hidden){goHome();return true}
+  if(!$('escolha').hidden){goHome();return true}
+  if(!$('companhia').hidden){openQuemVoltar();return true}
+  if(!$('ranking').hidden){goHome();return true}
+  if(!$('menu').hidden){goHome();return true}
+  if(!$('jogo').hidden){openMenu(CUR);return true}
+  if(!$('fim').hidden||!$('dueloFim').hidden){goHome();return true}
+  return false;
 }
 
 /* Celebração: estrelas e confetes desenhados por cima do jogo */

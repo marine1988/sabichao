@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-18T20:34:07.681Z",
+  "timestamp": "2026-12-22T22:38:09.095Z",
   "url": "http://localhost:4173/?lang=en#letras",
   "toolOptions": {
     "runOnly": {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"kiwi\"><span class=\"emoji\">🥝</span><span class=\"palavra\"><b>k</b>iwi</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elephant\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lephant</span></button>",
           "target": [
-            "button[aria-label=\"kiwi\"]"
+            "button[aria-label=\"elephant\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"tree\"><span class=\"emoji\">🌳</span><span class=\"palavra\"><b>t</b>ree</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
           "target": [
-            "button[aria-label=\"tree\"]"
+            "button[aria-label=\"snowman\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in train. Which one starts with T?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter S. S, as in sandwich. Which one starts with S?</div>",
           "target": [
             "#vivo"
           ]
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"kiwi\"><span class=\"emoji\">🥝</span><span class=\"palavra\"><b>k</b>iwi</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elephant\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lephant</span></button>",
           "target": [
-            "button[aria-label=\"kiwi\"]"
+            "button[aria-label=\"elephant\"]"
           ]
         },
         {
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"tree\"><span class=\"emoji\">🌳</span><span class=\"palavra\"><b>t</b>ree</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
           "target": [
-            "button[aria-label=\"tree\"]"
+            "button[aria-label=\"snowman\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in train. Which one starts with T?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter S. S, as in sandwich. Which one starts with S?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in train. Which one starts with T?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter S. S, as in sandwich. Which one starts with S?</div>",
           "target": [
             "#vivo"
           ]
@@ -2927,9 +2927,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"kiwi\"><span class=\"emoji\">🥝</span><span class=\"palavra\"><b>k</b>iwi</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elephant\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lephant</span></button>",
           "target": [
-            "button[aria-label=\"kiwi\"]"
+            "button[aria-label=\"elephant\"]"
           ]
         },
         {
@@ -2945,9 +2945,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"tree\"><span class=\"emoji\">🌳</span><span class=\"palavra\"><b>t</b>ree</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
           "target": [
-            "button[aria-label=\"tree\"]"
+            "button[aria-label=\"snowman\"]"
           ]
         },
         {
@@ -2981,7 +2981,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in train. Which one starts with T?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter S. S, as in sandwich. Which one starts with S?</div>",
           "target": [
             "#vivo"
           ]
@@ -3017,7 +3017,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in train. Which one starts with T?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter S. S, as in sandwich. Which one starts with S?</div>",
           "target": [
             "#vivo"
           ]
@@ -3067,7 +3067,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in train. Which one starts with T?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter S. S, as in sandwich. Which one starts with S?</div>",
           "target": [
             "#vivo"
           ]
@@ -3245,9 +3245,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"kiwi\"><span class=\"emoji\">🥝</span><span class=\"palavra\"><b>k</b>iwi</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elephant\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lephant</span></button>",
           "target": [
-            "button[aria-label=\"kiwi\"]"
+            "button[aria-label=\"elephant\"]"
           ]
         },
         {
@@ -3277,9 +3277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"tree\"><span class=\"emoji\">🌳</span><span class=\"palavra\"><b>t</b>ree</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
           "target": [
-            "button[aria-label=\"tree\"]"
+            "button[aria-label=\"snowman\"]"
           ]
         },
         {
@@ -3341,7 +3341,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in train. Which one starts with T?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter S. S, as in sandwich. Which one starts with S?</div>",
           "target": [
             "#vivo"
           ]
@@ -3449,9 +3449,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"kiwi\"><span class=\"emoji\">🥝</span><span class=\"palavra\"><b>k</b>iwi</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elephant\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lephant</span></button>",
           "target": [
-            "button[aria-label=\"kiwi\"]"
+            "button[aria-label=\"elephant\"]"
           ]
         },
         {
@@ -3467,9 +3467,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"tree\"><span class=\"emoji\">🌳</span><span class=\"palavra\"><b>t</b>ree</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
           "target": [
-            "button[aria-label=\"tree\"]"
+            "button[aria-label=\"snowman\"]"
           ]
         },
         {
@@ -3503,7 +3503,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in train. Which one starts with T?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter S. S, as in sandwich. Which one starts with S?</div>",
           "target": [
             "#vivo"
           ]
@@ -3672,9 +3672,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"kiwi\"><span class=\"emoji\">🥝</span><span class=\"palavra\"><b>k</b>iwi</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elephant\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lephant</span></button>",
           "target": [
-            "button[aria-label=\"kiwi\"]"
+            "button[aria-label=\"elephant\"]"
           ]
         },
         {
@@ -3697,9 +3697,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"tree\"><span class=\"emoji\">🌳</span><span class=\"palavra\"><b>t</b>ree</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
           "target": [
-            "button[aria-label=\"tree\"]"
+            "button[aria-label=\"snowman\"]"
           ]
         },
         {
@@ -4662,9 +4662,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"kiwi\"><span class=\"emoji\">🥝</span><span class=\"palavra\"><b>k</b>iwi</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elephant\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lephant</span></button>",
           "target": [
-            "button[aria-label=\"kiwi\"]"
+            "button[aria-label=\"elephant\"]"
           ]
         },
         {
@@ -4680,9 +4680,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"tree\"><span class=\"emoji\">🌳</span><span class=\"palavra\"><b>t</b>ree</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
           "target": [
-            "button[aria-label=\"tree\"]"
+            "button[aria-label=\"snowman\"]"
           ]
         },
         {
@@ -4939,7 +4939,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">T<small>t</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">S<small>s</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4952,7 +4952,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">T<small>t</small></span>",
+          "html": "<span class=\"letra\">S<small>s</small></span>",
           "target": [
             ".letra"
           ],
@@ -4971,7 +4971,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">T<small>t</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">S<small>s</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4984,7 +4984,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<small>t</small>",
+          "html": "<small>s</small>",
           "target": [
             "small"
           ],
@@ -5016,7 +5016,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Letter T. T, as in train. Which one starts with T?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Letter S. S, as in sandwich. Which one starts with S?</p>",
           "target": [
             "#legenda"
           ],
@@ -5053,28 +5053,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"kiwi\"><span class=\"emoji\">🥝</span><span class=\"palavra\"><b>k</b>iwi</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elephant\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lephant</span></button>",
           "target": [
-            "button[aria-label=\"kiwi\"]"
-          ],
-          "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
-        },
-        {
-          "any": [
-            {
-              "id": "label-content-name-mismatch",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Unable to determine if the visible text is part of the accessible name"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"tree\"><span class=\"emoji\">🌳</span><span class=\"palavra\"><b>t</b>ree</span></button>",
-          "target": [
-            "button[aria-label=\"tree\"]"
+            "button[aria-label=\"elephant\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

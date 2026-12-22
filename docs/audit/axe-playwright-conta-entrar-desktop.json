@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-18T19:44:33.524Z",
+  "timestamp": "2026-12-22T23:01:08.875Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -13682,7 +13682,7 @@
                   ]
                 },
                 {
-                  "html": "<h3 data-t=\"jogadoresH\">Jogadores</h3>",
+                  "html": "<h3 data-t=\"jogadoresH\">Jogadores de sistema</h3>",
                   "target": [
                     "h3[data-t=\"jogadoresH\"]"
                   ]
@@ -23631,7 +23631,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<h3 data-t=\"jogadoresH\">Jogadores</h3>",
+          "html": "<h3 data-t=\"jogadoresH\">Jogadores de sistema</h3>",
           "target": [
             "h3[data-t=\"jogadoresH\"]"
           ],
@@ -23656,7 +23656,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p data-t=\"jogadoresP\">Até 4 jogadores. Toca no animal para o trocar.</p>",
+          "html": "<p data-t=\"jogadoresP\">Até 4 jogadores guardados. Toca no animal para o trocar. Ao abrir um jogo podes escolher estes ou escrever outros até 10; quem não está guardado aqui só joga nessa sessão.</p>",
           "target": [
             "p[data-t=\"jogadoresP\"]"
           ],
@@ -24084,31 +24084,6 @@
           "html": "<p data-t=\"faixaP\">Cada criança tem a sua idade. Muda o ponto de partida da dificuldade; cada jogo continua a subir e a descer sozinho.</p>",
           "target": [
             "p[data-t=\"faixaP\"]"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "contrastRatio": 0,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "messageKey": "bgOverlap",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element's background color could not be determined because it is overlapped by another element"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<p id=\"dueloHist\">Ainda não houve nenhum jogo com companhia.</p>",
-          "target": [
-            "#dueloHist"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
         }

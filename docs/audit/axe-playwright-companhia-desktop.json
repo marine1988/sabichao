@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-18T19:44:02.670Z",
+  "timestamp": "2026-12-22T23:00:39.765Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"bicicleta\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"jornal\"><span class=\"emoji\">📰</span><span class=\"palavra\"><b>j</b>ornal</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"urso\"><span class=\"emoji\">🐻</span><span class=\"palavra\"><b>u</b>rso</span></button>",
           "target": [
-            "button[aria-label=\"jornal\"]"
+            "button[aria-label=\"urso\"]"
           ]
         },
         {
@@ -1147,9 +1147,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lua\"><span class=\"emoji\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"ananás\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -1227,7 +1227,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em abelha. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em aranha. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -1335,9 +1335,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"bicicleta\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -1353,9 +1353,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"jornal\"><span class=\"emoji\">📰</span><span class=\"palavra\"><b>j</b>ornal</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"urso\"><span class=\"emoji\">🐻</span><span class=\"palavra\"><b>u</b>rso</span></button>",
           "target": [
-            "button[aria-label=\"jornal\"]"
+            "button[aria-label=\"urso\"]"
           ]
         },
         {
@@ -1371,9 +1371,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lua\"><span class=\"emoji\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"ananás\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -1407,7 +1407,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em abelha. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em aranha. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -1443,7 +1443,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em abelha. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em aranha. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -2527,7 +2527,7 @@
           "impact": null,
           "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span>",
           "target": [
-            "#jogadores > .jogador[data-jogador=\"0\"][type=\"button\"] > .av[aria-hidden=\"true\"]"
+            "#jogadores > .jogador[data-jogador=\"0\"][data-extra=\"0\"] > .av[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2559,7 +2559,7 @@
           "impact": null,
           "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span>",
           "target": [
-            "#jogadores > .jogador[data-jogador=\"1\"][type=\"button\"] > .av[aria-hidden=\"true\"]"
+            "#jogadores > .jogador[data-jogador=\"1\"][data-extra=\"0\"] > .av[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3145,9 +3145,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"bicicleta\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -3163,9 +3163,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"jornal\"><span class=\"emoji\">📰</span><span class=\"palavra\"><b>j</b>ornal</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"urso\"><span class=\"emoji\">🐻</span><span class=\"palavra\"><b>u</b>rso</span></button>",
           "target": [
-            "button[aria-label=\"jornal\"]"
+            "button[aria-label=\"urso\"]"
           ]
         },
         {
@@ -3181,9 +3181,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lua\"><span class=\"emoji\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"ananás\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -3217,7 +3217,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em abelha. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em aranha. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -3253,7 +3253,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em abelha. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em aranha. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -3303,7 +3303,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em abelha. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em aranha. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -3481,9 +3481,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"bicicleta\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -3513,9 +3513,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"jornal\"><span class=\"emoji\">📰</span><span class=\"palavra\"><b>j</b>ornal</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"urso\"><span class=\"emoji\">🐻</span><span class=\"palavra\"><b>u</b>rso</span></button>",
           "target": [
-            "button[aria-label=\"jornal\"]"
+            "button[aria-label=\"urso\"]"
           ]
         },
         {
@@ -3545,9 +3545,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lua\"><span class=\"emoji\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"ananás\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -3609,7 +3609,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em abelha. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em aranha. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -3717,9 +3717,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"bicicleta\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -3735,9 +3735,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"jornal\"><span class=\"emoji\">📰</span><span class=\"palavra\"><b>j</b>ornal</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"urso\"><span class=\"emoji\">🐻</span><span class=\"palavra\"><b>u</b>rso</span></button>",
           "target": [
-            "button[aria-label=\"jornal\"]"
+            "button[aria-label=\"urso\"]"
           ]
         },
         {
@@ -3753,9 +3753,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lua\"><span class=\"emoji\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"ananás\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -3789,7 +3789,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em abelha. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em aranha. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -3958,9 +3958,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"bicicleta\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -3983,9 +3983,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"jornal\"><span class=\"emoji\">📰</span><span class=\"palavra\"><b>j</b>ornal</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"urso\"><span class=\"emoji\">🐻</span><span class=\"palavra\"><b>u</b>rso</span></button>",
           "target": [
-            "button[aria-label=\"jornal\"]"
+            "button[aria-label=\"urso\"]"
           ]
         },
         {
@@ -4008,9 +4008,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lua\"><span class=\"emoji\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"ananás\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -5041,9 +5041,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"bicicleta\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -5059,9 +5059,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"jornal\"><span class=\"emoji\">📰</span><span class=\"palavra\"><b>j</b>ornal</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"urso\"><span class=\"emoji\">🐻</span><span class=\"palavra\"><b>u</b>rso</span></button>",
           "target": [
-            "button[aria-label=\"jornal\"]"
+            "button[aria-label=\"urso\"]"
           ]
         },
         {
@@ -5077,9 +5077,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lua\"><span class=\"emoji\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"ananás\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -5397,7 +5397,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Letra A. A, como em abelha. Qual destes começa por A?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Letra A. A, como em aranha. Qual destes começa por A?</p>",
           "target": [
             "#legenda"
           ],
@@ -5434,9 +5434,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"bicicleta\"]"
+            "button[aria-label=\"abelha\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         },
@@ -5453,9 +5453,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"jornal\"><span class=\"emoji\">📰</span><span class=\"palavra\"><b>j</b>ornal</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"urso\"><span class=\"emoji\">🐻</span><span class=\"palavra\"><b>u</b>rso</span></button>",
           "target": [
-            "button[aria-label=\"jornal\"]"
+            "button[aria-label=\"urso\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }
