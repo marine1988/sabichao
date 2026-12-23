@@ -128,6 +128,7 @@ MP3 e a navegação espacial do `tv.js`. Verificado em Chromium moderno com `?le
 
 ## Commits e pendências
 
-- Commit local em `main`, sem `git push`.
-- Pendências: `git push`/deploy; rebuild do APK Android para embutir o web novo (inclui
+- Push + deploy em 2026-12-23 (`0eff3d6a`, run 51447448595): ver
+  `docs/audit/deploy-jgp-53-54-2026-12-23.md`.
+- Pendências: rebuild do APK Android para embutir o web novo (inclui
   `assets/legacy/`); testar noutra TV/box com browser antigo se aparecer.

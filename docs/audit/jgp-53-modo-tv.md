@@ -178,9 +178,8 @@ seria o esqueleto do HTML sem os cartões nem textos (o JS não arranca).
 
 ## Commits e pendências
 
-- Commit local em `main`, sem `git push` (o Rogério aprova o push/deploy à parte).
-- Segundo commit: `avisoBrowserAntigo` em `assets/tv.js` + teste 11 + evidência da TV real
-  (README e este doc).
-- Pendências: rebuild do APK Android para embutir o web novo; `git push`/deploy; numa TV
+- Push + deploy em 2026-12-23 (`0eff3d6a`, run 51447448595): ver
+  `docs/audit/deploy-jgp-53-54-2026-12-23.md`.
+- Pendências: rebuild do APK Android para embutir o web novo; numa TV
   compatível (Chromium 88+) o modo TV corre inteiro — na LG 2017 pelo caminho legado
   (**JGP-54**).
