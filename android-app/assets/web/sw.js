@@ -10,7 +10,7 @@
      muda), mas TEM de ser reapontada quando o conteúdo dos MP3 muda (JGP-50: voz PT trocada
      de OmniVoice/Dora para Edge TTS pt-PT; a 'sabichao-audio' antiga é apagada no activate,
      senão os clientes existentes continuariam a ouvir a voz velha em cache-first). */
-const CACHE = 'sabichao-v30';
+const CACHE = 'sabichao-v31';
 const AUDIO_CACHE = 'sabichao-audio-v2';
 const ASSETS = [
   './',
@@ -18,6 +18,12 @@ const ASSETS = [
   './assets/app.css',
   './assets/app.js',
   './assets/tv.js',
+  './assets/legacy/app.js',
+  './assets/legacy/core-js.js',
+  './assets/legacy/fetch.js',
+  './assets/legacy/shim.js',
+  './assets/legacy/regenerator.js',
+  './assets/legacy/legacy.css',
   './assets/fonts/baloo2.woff2',
   './assets/fonts/nunito.woff2',
   './manifest.webmanifest',

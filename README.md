@@ -84,19 +84,18 @@ O que muda:
   (1.º cartão no início, «Sozinho» no modo, 1.º jogador em quem joga, 1.ª carta de
   resposta em cada ronda); se o foco se perder (a peça tocada desapareceu), a seta ou o OK
   seguintes reencostam-no.
-- **Browser antigo**: se o `app.js` não arrancar (p.ex. o Chromium 38 da LG 55UJ620V), o
-  `tv.js` (ES5) mostra um aviso legível no ecrã — «O browser desta TV é demasiado
-  antigo» + o que fazer — em vez de um ecrã vazio.
+- **TVs antigas (Chromium 38 / webOS 3.5)**: o `index.html` escolhe sozinho o **caminho
+  legado** (`assets/legacy/`: o mesmo `app.js` transpilado para ES5 + polyfills + um CSS
+  simples sem variáveis/grid/`clamp`) — é o que corre na LG 55UJ620V-ZA de 2017; ver
+  «Caminho legado» abaixo. Se nem o legado arrancar, o `tv.js` (ES5) mostra um aviso
+  legível («O browser desta TV é demasiado antigo») em vez de um ecrã vazio.
 
 Funciona em browsers de TV com motor Chromium recente (2022/2023 para cima: webOS 22/23+,
 Tizen recente, Chrome atualizado em Android TV/Fire TV; em ecrãs grandes de 1920×1080 ou
-1280×720). **Não funciona** no browser da LG 55UJ620V-ZA (webOS 3.5, motor Chromium 38) —
-confirmado nessa TV (22/Dez, browser aberto a partir do HA): o `tv.js` corre (`body.tv`,
-`TV`), o `app.js` falha com `SyntaxError: Unexpected token =>` (linha 11) e o comando real
-entrega as teclas por `keyCode` sem `e.key` (baixo 40, cima 38, OK 13 — o mesmo que o
-`tv.js` prevê); em vez de ecrã vazio mostra o aviso. Para o jogo correr aí seria preciso
-uma versão legada (JS ES5 + CSS sem variáveis/grid/`clamp`) — ver
-`docs/audit/jgp-53-modo-tv.md`.
+1280×720) e, nas antigas, pelo caminho legado (confirmado na LG 55UJ620V-ZA / webOS 3.5 /
+Chromium 38 a 22–23/Dez, com o comando real: setas/OK chegam como `keyCode` 39–40/13 sem
+`e.key` e o `shim.js` reconstrói `e.key`). Ver `docs/audit/jgp-53-modo-tv.md` e
+`docs/audit/jgp-54-legado-tv.md`.
 
 Testes do modo TV (só no projeto desktop, com viewport de TV):
 
@@ -115,6 +114,63 @@ dos pais 73), mais selects e campos de texto no painel dos pais; o aviso quando 
 início e numa ronda em modo TV.
 
 Capturas: `docs/audit/sabichao-tv-*.png` (início, modo, jogo Formas/Memória e painel).
+
+## Caminho legado: TVs antigas (Chromium 38 / webOS 3.5)
+
+O browser da LG 55UJ620V-ZA (webOS 3.5, firmware 06.10.75) é de 2014: **Chromium
+38.0.2125.122**, só ES5, sem variáveis CSS (49), grid (57), `clamp()` (79) ou
+`aspect-ratio` (88). Para o jogo funcionar aí **sem instalar nada** (JGP-54), o
+`index.html` tem um carregador mínimo em ES5 que escolhe o caminho:
+
+- **moderno** (o de sempre: `assets/app.css` + `assets/app.js`), quando `CSS.supports`
+  confirma variáveis CSS e `aspect-ratio` e há `noModule`, `Promise` e `Symbol`;
+- **legado**, nos outros: `assets/legacy/legacy.css` + `core-js.js` (polyfills) +
+  `fetch.js` (só se não houver `fetch`) + `shim.js` + `regenerator.js` + `app.js`
+  (o **mesmo** `assets/app.js` passado por Babel para ES5, com `async`/`await`
+  compilado para regenerator).
+- `?legado=1` força o legado e `?legado=0` força o moderno (usados nos testes).
+
+O que o legado tem: os 14 jogos com toda a lógica (é o mesmo código transpilado), PT/EN,
+progresso no `localStorage`, voz pela biblioteca de MP3 (os *manifests* chegam pelo
+`fetch` poliffilled; confirmado na TV: `manifest.juntar.json` e MP3 a 200), navegação
+espacial e foco do `tv.js`, e o mesmo `voltarEcra`. O `shim.js` (ES5, escrito à mão) repõe
+o que o Chrome 38 não tem: `Element.append/prepend`, `closest/matches`,
+`classList.toggle(t, force)`, eventos `pointer*`→`mouse*`, `scrollIntoView({…})`→booleano,
+`<use href>`→`xlink:href` (o SVG2 não existe; sem isto não apareciam desenhos) e
+`KeyboardEvent.key` a partir de `e.keyCode` (o comando só manda códigos: 40/38/13).
+O que **não** tem: service worker (Chrome 38 não tem — offline fica só no moderno), tema
+por jogo (fica a noite índigo fixa), animações e floreados visuais do `app.css`.
+
+Build e verificação (código gerado commitado em `assets/legacy/`):
+
+```bash
+cd tools/legacy && npm install && npm run build   # Babel → assets/legacy/app.js + core-js/fetch/regenerator
+npm run verify                                     # acorn ES5 no JS + sem var()/grid/clamp no legacy.css
+```
+
+`legacy.css` e `shim.js` são escritos à mão (em `assets/legacy/`), não gerados. Testes
+(`tests/legado.spec.ts`, 8, só no projeto desktop, com `?legado=1`):
+
+```bash
+npx playwright test tests/legado.spec.ts --project=desktop --reporter=list
+```
+
+Cobrem: o carregador (`?legado=1` vs `?legado=0`); o início em 2 linhas de 7 sem scroll a
+1920×909 (janela útil da LG) e 1280×720; os 14 jogos + ecrãs sem scroll nem elementos
+fora; uma ronda inteira de Formas com setas+OK no app transpilado; uma **simulação Chrome
+38** (apaga `Promise`/`Symbol`/`Map`/`Set`/`fetch`/`Array.from`/`Object.assign`/`append`/
+`closest`/`NodeList.forEach`/`includes`/`key` antes da página e confirma que os polyfills
+os repõem, `xlink:href` nos `<use>` e o jogo arranca); o `verify` da build; e axe sem
+violações no início e numa ronda (relatórios `axe-playwright-legado-*.json`).
+
+**Na TV real (LG 55UJ620V-ZA, 23/Dez 01:33):** o browser carregou o caminho legado
+(`html.legado`, `SAB_MODERNO=false`), 14 cartões, `xlink:"#mocho"`, sem erros de JS; o
+comando original (via `webostv.button` no HA) levou o jogo do teste de fumo: ENTER no
+«Começar» → início; → direita, ENTER → modo → ENTER → escolha → ENTER → jogo «Juntar
+Letras» (2 peças, foco na 1.ª) — com `e.key` reconstruído pelo shim (`ArrowRight`/`Enter`).
+O Voltar do comando nesse browser chega como **history back** (não como keydown 461):
+saiu do jogo para o início pelo hash (`#juntar` → rota → `goHome`). Capturas em
+`docs/audit/sabichao-legado-*.png`; pormenores em `docs/audit/jgp-54-legado-tv.md`.
 
 ## App Android
 
@@ -204,12 +260,9 @@ português, `?lang` com prioridade), PWA (manifest,
 viewports.
 
 A suite tem **238 testes por viewport** — **714 no total** com mobile, tablet e
-desktop — mais **11 do modo TV** (`tests/tv.spec.ts`), que só correm no projeto desktop
-(**747 listados**: 725 passam e os 11 do modo TV saltam em mobile/tablet). Suite completa
-no JGP-53: 741 listados à data (9 do modo TV), **722 passaram**, 18 saltaram e 1
-(`companhia` mobile, 4 jogadores) falhou no fecho do contexto por um artefacto de trace
-em falta (ENOENT) — repetido isolado, passou (24,3 s). `tests/tv.spec.ts`: **11/11
-verdes** (com axe e o aviso de browser antigo).
+desktop — mais **11 do modo TV** (`tests/tv.spec.ts`) e **8 do caminho legado**
+(`tests/legado.spec.ts`), que só correm no projeto desktop (**771 listados**: 733 passam
+e esses 19 saltam em mobile/tablet). Suite completa no JGP-54: **733 passaram, 38 saltaram, 0 falharam** (38,8 min; os 38 = 19 testes só-desktop × 2 projetos mobile/tablet; `companhia` é o ficheiro lento, 6,3 min).
 
 O E2E ao vivo contra um deployment de preview (API real e Neon real) vive em
 `tests/live-ranking.spec.ts` e tem config próprio, `playwright.live.config.ts` (a suite
@@ -259,6 +312,8 @@ assets/
   app.css               todos os estilos (paleta, cenário, ecrãs, animações)
   app.js                toda a lógica do jogo (estado, jogos, voz, textos PT/EN)
   tv.js                 modo TV: deteção (?tv=1 / browser de TV), setas (navegação espacial), Voltar e foco
+  legacy/               caminho legado (ES5) para TVs antigas: legacy.css e shim.js à mão; app.js (Babel),
+                        core-js.js, fetch.js e regenerator.js gerados por tools/legacy/build.mjs
   fonts/                Baloo 2 e Nunito (woff2 variáveis, OFL) + licenças
   favicon.svg           ícone em SVG (fonte dos PNG)
   icon-192.png          ícone PWA 192x192
@@ -266,9 +321,11 @@ assets/
 scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
+  shots-legado.mjs      capturas do caminho legado (1920×909 e 1280×720) em docs/audit
   live-check.mjs        verifica o site publicado (14 jogos, onboarding, modo, companhia, consola)
-tests/                  suite Playwright (smoke, onboarding, companhia, jogos, novos-jogos, palmas, comeca, rimar, ler, pontinhos, falta, pais, ranking, idiomas, PWA, axe, tv)
+tests/                  suite Playwright (smoke, onboarding, companhia, jogos, novos-jogos, palmas, comeca, rimar, ler, pontinhos, falta, pais, ranking, idiomas, PWA, axe, tv, legado)
 tools/ranking/          schema.sql, migrate.mjs e testes node:test do backend do ranking — docs/ranking.md
+tools/legacy/           build do caminho legado (Babel → ES5, core-js, fetch, regenerator) + verify ES5/CSS
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 playwright.live.config.ts  E2E ao vivo contra PREVIEW_URL (sem webServer; tests/live-ranking.spec.ts)
 docs/audit/             capturas de ecrã e relatórios do axe
@@ -587,7 +644,7 @@ no próximo `save()`/arranque.
 
 O jogo é usado por crianças e por pais, muitas vezes em tablets, por isso a
 interface segue as WCAG 2.2 AA no que o axe consegue verificar automaticamente
-(`docs/audit/axe-playwright-*.json`: **0 violações** nos 116 relatórios — inclui os dois do modo TV — página
+(`docs/audit/axe-playwright-*.json`: **0 violações** nos 118 relatórios — inclui os dois do modo TV e os dois do caminho legado — página
 inicial sem bandeiras, roda dentada e conta de adulto, painel dos pais com a secção
 Idioma, secção Conta online (sem conta e com conta ligada), diálogos de criar conta e
 entrar, ranking com dados, vazio e erro, apresentação de entrada (ecrã único), ecrã de

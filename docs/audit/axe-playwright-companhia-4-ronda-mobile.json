@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-22T22:36:54.216Z",
+  "timestamp": "2026-12-23T01:39:30.729Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -1046,9 +1046,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovelha\"><span class=\"emoji\">🐑</span><span class=\"palavra\"><b>o</b>velha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ioiô\"><span class=\"emoji\">🪀</span><span class=\"palavra\"><b>i</b>oiô</span></button>",
           "target": [
-            "button[aria-label=\"ovelha\"]"
+            "button[aria-label=\"ioiô\"]"
           ]
         },
         {
@@ -1086,9 +1086,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"noite\"><span class=\"emoji\">🌃</span><span class=\"palavra\"><b>n</b>oite</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"óculos\"><span class=\"emoji\">👓</span><span class=\"palavra\"><b>ó</b>culos</span></button>",
           "target": [
-            "button[aria-label=\"noite\"]"
+            "button[aria-label=\"óculos\"]"
           ]
         },
         {
@@ -1126,9 +1126,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mão\"><span class=\"emoji\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"mão\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -1166,9 +1166,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sol\"><span class=\"emoji\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lua\"><span class=\"emoji\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -1246,7 +1246,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra I?</div>",
           "target": [
             "#vivo"
           ]
@@ -1354,9 +1354,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovelha\"><span class=\"emoji\">🐑</span><span class=\"palavra\"><b>o</b>velha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ioiô\"><span class=\"emoji\">🪀</span><span class=\"palavra\"><b>i</b>oiô</span></button>",
           "target": [
-            "button[aria-label=\"ovelha\"]"
+            "button[aria-label=\"ioiô\"]"
           ]
         },
         {
@@ -1372,9 +1372,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"noite\"><span class=\"emoji\">🌃</span><span class=\"palavra\"><b>n</b>oite</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"óculos\"><span class=\"emoji\">👓</span><span class=\"palavra\"><b>ó</b>culos</span></button>",
           "target": [
-            "button[aria-label=\"noite\"]"
+            "button[aria-label=\"óculos\"]"
           ]
         },
         {
@@ -1390,9 +1390,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mão\"><span class=\"emoji\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"mão\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -1408,9 +1408,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sol\"><span class=\"emoji\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lua\"><span class=\"emoji\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -1444,7 +1444,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra I?</div>",
           "target": [
             "#vivo"
           ]
@@ -1480,7 +1480,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3246,9 +3246,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovelha\"><span class=\"emoji\">🐑</span><span class=\"palavra\"><b>o</b>velha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ioiô\"><span class=\"emoji\">🪀</span><span class=\"palavra\"><b>i</b>oiô</span></button>",
           "target": [
-            "button[aria-label=\"ovelha\"]"
+            "button[aria-label=\"ioiô\"]"
           ]
         },
         {
@@ -3264,9 +3264,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"noite\"><span class=\"emoji\">🌃</span><span class=\"palavra\"><b>n</b>oite</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"óculos\"><span class=\"emoji\">👓</span><span class=\"palavra\"><b>ó</b>culos</span></button>",
           "target": [
-            "button[aria-label=\"noite\"]"
+            "button[aria-label=\"óculos\"]"
           ]
         },
         {
@@ -3282,9 +3282,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mão\"><span class=\"emoji\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"mão\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -3300,9 +3300,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sol\"><span class=\"emoji\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lua\"><span class=\"emoji\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -3336,7 +3336,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3372,7 +3372,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3422,7 +3422,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3600,9 +3600,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovelha\"><span class=\"emoji\">🐑</span><span class=\"palavra\"><b>o</b>velha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ioiô\"><span class=\"emoji\">🪀</span><span class=\"palavra\"><b>i</b>oiô</span></button>",
           "target": [
-            "button[aria-label=\"ovelha\"]"
+            "button[aria-label=\"ioiô\"]"
           ]
         },
         {
@@ -3632,9 +3632,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"noite\"><span class=\"emoji\">🌃</span><span class=\"palavra\"><b>n</b>oite</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"óculos\"><span class=\"emoji\">👓</span><span class=\"palavra\"><b>ó</b>culos</span></button>",
           "target": [
-            "button[aria-label=\"noite\"]"
+            "button[aria-label=\"óculos\"]"
           ]
         },
         {
@@ -3664,9 +3664,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mão\"><span class=\"emoji\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"mão\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -3696,9 +3696,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sol\"><span class=\"emoji\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lua\"><span class=\"emoji\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -3760,7 +3760,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3868,9 +3868,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovelha\"><span class=\"emoji\">🐑</span><span class=\"palavra\"><b>o</b>velha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ioiô\"><span class=\"emoji\">🪀</span><span class=\"palavra\"><b>i</b>oiô</span></button>",
           "target": [
-            "button[aria-label=\"ovelha\"]"
+            "button[aria-label=\"ioiô\"]"
           ]
         },
         {
@@ -3886,9 +3886,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"noite\"><span class=\"emoji\">🌃</span><span class=\"palavra\"><b>n</b>oite</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"óculos\"><span class=\"emoji\">👓</span><span class=\"palavra\"><b>ó</b>culos</span></button>",
           "target": [
-            "button[aria-label=\"noite\"]"
+            "button[aria-label=\"óculos\"]"
           ]
         },
         {
@@ -3904,9 +3904,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mão\"><span class=\"emoji\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"mão\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -3922,9 +3922,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sol\"><span class=\"emoji\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lua\"><span class=\"emoji\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -3958,7 +3958,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Qual destes começa pela letra I?</div>",
           "target": [
             "#vivo"
           ]
@@ -4127,9 +4127,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovelha\"><span class=\"emoji\">🐑</span><span class=\"palavra\"><b>o</b>velha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ioiô\"><span class=\"emoji\">🪀</span><span class=\"palavra\"><b>i</b>oiô</span></button>",
           "target": [
-            "button[aria-label=\"ovelha\"]"
+            "button[aria-label=\"ioiô\"]"
           ]
         },
         {
@@ -4152,9 +4152,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"noite\"><span class=\"emoji\">🌃</span><span class=\"palavra\"><b>n</b>oite</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"óculos\"><span class=\"emoji\">👓</span><span class=\"palavra\"><b>ó</b>culos</span></button>",
           "target": [
-            "button[aria-label=\"noite\"]"
+            "button[aria-label=\"óculos\"]"
           ]
         },
         {
@@ -4177,9 +4177,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mão\"><span class=\"emoji\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"mão\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -4202,9 +4202,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sol\"><span class=\"emoji\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lua\"><span class=\"emoji\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -5167,9 +5167,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovelha\"><span class=\"emoji\">🐑</span><span class=\"palavra\"><b>o</b>velha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ioiô\"><span class=\"emoji\">🪀</span><span class=\"palavra\"><b>i</b>oiô</span></button>",
           "target": [
-            "button[aria-label=\"ovelha\"]"
+            "button[aria-label=\"ioiô\"]"
           ]
         },
         {
@@ -5185,9 +5185,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"noite\"><span class=\"emoji\">🌃</span><span class=\"palavra\"><b>n</b>oite</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"óculos\"><span class=\"emoji\">👓</span><span class=\"palavra\"><b>ó</b>culos</span></button>",
           "target": [
-            "button[aria-label=\"noite\"]"
+            "button[aria-label=\"óculos\"]"
           ]
         },
         {
@@ -5203,9 +5203,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mão\"><span class=\"emoji\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"mão\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -5221,9 +5221,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sol\"><span class=\"emoji\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lua\"><span class=\"emoji\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -5656,7 +5656,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">O<small>o</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">I<small>i</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -5669,7 +5669,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">O<small>o</small></span>",
+          "html": "<span class=\"letra\">I<small>i</small></span>",
           "target": [
             ".letra"
           ],
@@ -5688,7 +5688,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">O<small>o</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">I<small>i</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -5701,7 +5701,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<small>o</small>",
+          "html": "<small>i</small>",
           "target": [
             "small"
           ],
@@ -5726,7 +5726,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Qual destes começa pela letra O?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Qual destes começa pela letra I?</p>",
           "target": [
             "#legenda"
           ],
@@ -5763,28 +5763,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovelha\"><span class=\"emoji\">🐑</span><span class=\"palavra\"><b>o</b>velha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ioiô\"><span class=\"emoji\">🪀</span><span class=\"palavra\"><b>i</b>oiô</span></button>",
           "target": [
-            "button[aria-label=\"ovelha\"]"
-          ],
-          "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
-        },
-        {
-          "any": [
-            {
-              "id": "label-content-name-mismatch",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Unable to determine if the visible text is part of the accessible name"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"noite\"><span class=\"emoji\">🌃</span><span class=\"palavra\"><b>n</b>oite</span></button>",
-          "target": [
-            "button[aria-label=\"noite\"]"
+            "button[aria-label=\"ioiô\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

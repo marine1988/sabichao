@@ -120,6 +120,10 @@ ecrã vazio; `sw.js` passou a `sabichao-v30` e a cópia da app Android foi sincr
 
 ## Limitações: a LG 55UJ620V-ZA da sala não corre a app atual
 
+> **Resolvido no JGP-54:** o caminho legado (`assets/legacy/`: ES5 + `legacy.css`) corre
+> nesta TV e foi testado nela com o comando — ver [`jgp-54-legado-tv.md`](jgp-54-legado-tv.md).
+> O resto desta secção é o registo do diagnóstico do JGP-53.
+
 A TV LG da sala (registada no HA como `media_player.rg_tv`, modelo **55UJ620V-ZA**,
 firmware **06.10.75**) é de 2017 e ficou no **webOS 3.5**, cujo motor de browser é
 **Chromium 38 (2014), só ES5** (tabela oficial da comunidade webOS: webOS 3.x →
@@ -133,7 +137,7 @@ seria o esqueleto do HTML sem os cartões nem textos (o JS não arranca).
   2022/2023 para cima), Tizen recente, Chrome atualizado em Android TV/Fire TV, ou
   qualquer browser moderno aberto num ecrã grande com `?tv=1`.
 - Para a LG de 2017 seria preciso um **build legado à parte** (transpilar o JS todo para
-  ES5 e reescrever o CSS sem variáveis/grid/`clamp`) — um projeto à parte, não feito aqui.
+  ES5 e reescrever o CSS sem variáveis/grid/`clamp`) — **feito no JGP-54** (`assets/legacy/`).
 - **Testado na TV real (22/Dez, 23:25–23:28, browser aberto pelo HA):** servido o probe
   local `http://192.168.1.10:4174/?tv=1` no browser da LG:
   - UA `Mozilla/5.0 (Linux; NetCast; U) … Chrome/38.0.2125.122 … SmartTV/7.5`, janela
@@ -178,4 +182,5 @@ seria o esqueleto do HTML sem os cartões nem textos (o JS não arranca).
 - Segundo commit: `avisoBrowserAntigo` em `assets/tv.js` + teste 11 + evidência da TV real
   (README e este doc).
 - Pendências: rebuild do APK Android para embutir o web novo; `git push`/deploy; numa TV
-  compatível (Chromium 88+) o modo TV corre inteiro — na LG 2017 só com build legado.
+  compatível (Chromium 88+) o modo TV corre inteiro — na LG 2017 pelo caminho legado
+  (**JGP-54**).

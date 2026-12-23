@@ -5,3 +5,5 @@ blob-report/
 .vercel/
 .vercel
 dist/
+
+tools/legacy/node_modules/

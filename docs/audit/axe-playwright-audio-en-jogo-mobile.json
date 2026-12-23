@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-22T22:38:09.095Z",
+  "timestamp": "2026-12-23T01:40:46.883Z",
   "url": "http://localhost:4173/?lang=en#letras",
   "toolOptions": {
     "runOnly": {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elephant\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lephant</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"flower\"><span class=\"emoji\">🌸</span><span class=\"palavra\"><b>f</b>lower</span></button>",
           "target": [
-            "button[aria-label=\"elephant\"]"
+            "button[aria-label=\"flower\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"pineapple\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>p</b>ineapple</span></button>",
           "target": [
-            "button[aria-label=\"snowman\"]"
+            "button[aria-label=\"pineapple\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter S. S, as in sandwich. Which one starts with S?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter P. P, as in popcorn. Which one starts with P?</div>",
           "target": [
             "#vivo"
           ]
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elephant\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lephant</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"flower\"><span class=\"emoji\">🌸</span><span class=\"palavra\"><b>f</b>lower</span></button>",
           "target": [
-            "button[aria-label=\"elephant\"]"
+            "button[aria-label=\"flower\"]"
           ]
         },
         {
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"pineapple\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>p</b>ineapple</span></button>",
           "target": [
-            "button[aria-label=\"snowman\"]"
+            "button[aria-label=\"pineapple\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter S. S, as in sandwich. Which one starts with S?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter P. P, as in popcorn. Which one starts with P?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter S. S, as in sandwich. Which one starts with S?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter P. P, as in popcorn. Which one starts with P?</div>",
           "target": [
             "#vivo"
           ]
@@ -2927,9 +2927,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elephant\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lephant</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"flower\"><span class=\"emoji\">🌸</span><span class=\"palavra\"><b>f</b>lower</span></button>",
           "target": [
-            "button[aria-label=\"elephant\"]"
+            "button[aria-label=\"flower\"]"
           ]
         },
         {
@@ -2945,9 +2945,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"pineapple\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>p</b>ineapple</span></button>",
           "target": [
-            "button[aria-label=\"snowman\"]"
+            "button[aria-label=\"pineapple\"]"
           ]
         },
         {
@@ -2981,7 +2981,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter S. S, as in sandwich. Which one starts with S?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter P. P, as in popcorn. Which one starts with P?</div>",
           "target": [
             "#vivo"
           ]
@@ -3017,7 +3017,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter S. S, as in sandwich. Which one starts with S?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter P. P, as in popcorn. Which one starts with P?</div>",
           "target": [
             "#vivo"
           ]
@@ -3067,7 +3067,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter S. S, as in sandwich. Which one starts with S?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter P. P, as in popcorn. Which one starts with P?</div>",
           "target": [
             "#vivo"
           ]
@@ -3245,9 +3245,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elephant\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lephant</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"flower\"><span class=\"emoji\">🌸</span><span class=\"palavra\"><b>f</b>lower</span></button>",
           "target": [
-            "button[aria-label=\"elephant\"]"
+            "button[aria-label=\"flower\"]"
           ]
         },
         {
@@ -3277,9 +3277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"pineapple\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>p</b>ineapple</span></button>",
           "target": [
-            "button[aria-label=\"snowman\"]"
+            "button[aria-label=\"pineapple\"]"
           ]
         },
         {
@@ -3341,7 +3341,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter S. S, as in sandwich. Which one starts with S?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter P. P, as in popcorn. Which one starts with P?</div>",
           "target": [
             "#vivo"
           ]
@@ -3449,9 +3449,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elephant\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lephant</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"flower\"><span class=\"emoji\">🌸</span><span class=\"palavra\"><b>f</b>lower</span></button>",
           "target": [
-            "button[aria-label=\"elephant\"]"
+            "button[aria-label=\"flower\"]"
           ]
         },
         {
@@ -3467,9 +3467,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"pineapple\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>p</b>ineapple</span></button>",
           "target": [
-            "button[aria-label=\"snowman\"]"
+            "button[aria-label=\"pineapple\"]"
           ]
         },
         {
@@ -3503,7 +3503,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter S. S, as in sandwich. Which one starts with S?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter P. P, as in popcorn. Which one starts with P?</div>",
           "target": [
             "#vivo"
           ]
@@ -3672,9 +3672,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elephant\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lephant</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"flower\"><span class=\"emoji\">🌸</span><span class=\"palavra\"><b>f</b>lower</span></button>",
           "target": [
-            "button[aria-label=\"elephant\"]"
+            "button[aria-label=\"flower\"]"
           ]
         },
         {
@@ -3697,9 +3697,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"pineapple\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>p</b>ineapple</span></button>",
           "target": [
-            "button[aria-label=\"snowman\"]"
+            "button[aria-label=\"pineapple\"]"
           ]
         },
         {
@@ -4662,9 +4662,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elephant\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lephant</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"flower\"><span class=\"emoji\">🌸</span><span class=\"palavra\"><b>f</b>lower</span></button>",
           "target": [
-            "button[aria-label=\"elephant\"]"
+            "button[aria-label=\"flower\"]"
           ]
         },
         {
@@ -4680,9 +4680,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"pineapple\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>p</b>ineapple</span></button>",
           "target": [
-            "button[aria-label=\"snowman\"]"
+            "button[aria-label=\"pineapple\"]"
           ]
         },
         {
@@ -4939,7 +4939,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">S<small>s</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">P<small>p</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4952,7 +4952,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">S<small>s</small></span>",
+          "html": "<span class=\"letra\">P<small>p</small></span>",
           "target": [
             ".letra"
           ],
@@ -4971,7 +4971,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">S<small>s</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">P<small>p</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4984,7 +4984,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<small>s</small>",
+          "html": "<small>p</small>",
           "target": [
             "small"
           ],
@@ -5016,7 +5016,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Letter S. S, as in sandwich. Which one starts with S?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Letter P. P, as in popcorn. Which one starts with P?</p>",
           "target": [
             "#legenda"
           ],
@@ -5053,9 +5053,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elephant\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lephant</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"flower\"><span class=\"emoji\">🌸</span><span class=\"palavra\"><b>f</b>lower</span></button>",
           "target": [
-            "button[aria-label=\"elephant\"]"
+            "button[aria-label=\"flower\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }
