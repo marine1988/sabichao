@@ -70,7 +70,7 @@ test.describe('Jogadores: sistema guardados + extras da sessão (JGP-52)', () =>
 
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
-    await page.locator('#modoSozinho').click()
+    await page.locator('#modo1').click()
     await expect(page.locator('#escolha')).toBeVisible()
 
     const cartoes = page.locator('#jogadores button.jogador')
@@ -117,7 +117,7 @@ test.describe('Jogadores: sistema guardados + extras da sessão (JGP-52)', () =>
 
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
-    await page.locator('#modoSozinho').click()
+    await page.locator('#modo1').click()
     await expect(page.locator('#escolha')).toBeVisible()
     await expect(page.locator('#jogadores button.jogador')).toHaveCount(4)
     await expect(page.locator('#jogadores')).not.toContainText('Francisco')
@@ -131,7 +131,7 @@ test.describe('Jogadores: sistema guardados + extras da sessão (JGP-52)', () =>
     await quatroSistema(page)
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo4').click()
     await expect(page.locator('#companhia')).toBeVisible()
 
     const jogadores = page.locator('#quemLista .quemJogador')
@@ -139,15 +139,21 @@ test.describe('Jogadores: sistema guardados + extras da sessão (JGP-52)', () =>
     await expect(page.locator('#quemConta')).toHaveText('4 de 10 jogadores')
     await expect(page.locator('#quemLista .marcaJog.sistema')).toHaveCount(4)
     await expect(page.locator('#quemLista .marcaJog.sistema').first()).toHaveText('guardado')
+    // com 4 jogadores vêm os 4 da casa já escolhidos (4 de 4)
+    await expect(page.locator('#quemLista .quemJogador[aria-pressed="true"]')).toHaveCount(4)
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 4 de 4')
 
-    // escolhe só 2 (Rogério e Dora) e acrescenta Francisco e Duarte ali mesmo
-    await jogadores.nth(2).click()
-    await jogadores.nth(3).click()
-    await expect(page.locator('#vivo')).toHaveText('2 jogadores escolhidos')
-    for (const nome of ['Francisco', 'Duarte']) {
-      await page.locator('#quemNome').fill(nome)
-      await page.locator('#quemAdd').click()
-    }
+    // para dar lugar aos extras Francisco e Duarte, trocam-se Xavier e Miguel
+    await jogadores.nth(2).click() // Xavier sai (fica 3 de 4)
+    await expect(page.locator('#vivo')).toHaveText('3 jogadores escolhidos')
+    await expect(page.locator('#quemComecar')).toBeDisabled()
+    await page.locator('#quemNome').fill('Francisco')
+    await page.locator('#quemAdd').click() // extra entra já escolhido (volta a 4 de 4)
+    await expect(page.locator('#vivo')).toHaveText('4 jogadores escolhidos')
+    await jogadores.nth(3).click() // Miguel sai (fica 3 de 4)
+    await expect(page.locator('#vivo')).toHaveText('3 jogadores escolhidos')
+    await page.locator('#quemNome').fill('Duarte')
+    await page.locator('#quemAdd').click()
     await expect(jogadores).toHaveCount(6)
     await expect(jogadores.nth(4)).toHaveAttribute('data-extra', '1')
     await expect(jogadores.nth(4)).toHaveAttribute('aria-pressed', 'true')
@@ -156,6 +162,7 @@ test.describe('Jogadores: sistema guardados + extras da sessão (JGP-52)', () =>
     await expect(jogadores.nth(5)).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('#quemConta')).toHaveText('6 de 10 jogadores')
     await expect(page.locator('#vivo')).toHaveText('4 jogadores escolhidos')
+    await expect(page.locator('#quemComecar')).toBeEnabled()
     // nada disto foi para o aparelho: S.players continua com os 4 de sistema
     expect((await lerGuardado(page)).players.map((p) => p.name)).toEqual(SISTEMA4)
 
@@ -198,7 +205,7 @@ test.describe('Jogadores: sistema guardados + extras da sessão (JGP-52)', () =>
     await expect(page.locator('#inicio')).toBeVisible()
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo2').click()
     await expect(page.locator('#companhia')).toBeVisible()
     await expect(page.locator('#quemLista .quemJogador')).toHaveCount(4)
     await expect(page.locator('#quemLista')).not.toContainText('Francisco')
@@ -209,7 +216,7 @@ test.describe('Jogadores: sistema guardados + extras da sessão (JGP-52)', () =>
     await quatroSistema(page)
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo2').click()
     await expect(page.locator('#companhia')).toBeVisible()
 
     for (const nome of ['Nuno', 'Rita', 'Inês', 'Luís', 'Sara', 'Tomás']) {
@@ -232,7 +239,7 @@ test.describe('Jogadores: sistema guardados + extras da sessão (JGP-52)', () =>
     // no ecrã de quem joga sozinho o limite também aparece
     await page.locator('#quemVoltar').click()
     await expect(page.locator('#modo')).toBeVisible()
-    await page.locator('#modoSozinho').click()
+    await page.locator('#modo1').click()
     await expect(page.locator('#escolha')).toBeVisible()
     await expect(page.locator('#jogadores button.jogador')).toHaveCount(10)
     await expect(page.locator('#jogadores .marcaJog.extra')).toHaveCount(6)
@@ -247,7 +254,7 @@ test.describe('Jogadores: sistema guardados + extras da sessão (JGP-52)', () =>
     // usa-se um extra nesta sessão; ao voltar ao início fica só o que está guardado
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo2').click()
     await expect(page.locator('#companhia')).toBeVisible()
     await page.locator('#quemNome').fill('Duarte')
     await page.locator('#quemAdd').click()
@@ -281,7 +288,7 @@ test.describe('Jogadores: sistema guardados + extras da sessão (JGP-52)', () =>
     // o ecrã de quem joga já mostra o nome novo, e depois de recarregar também
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
-    await page.locator('#modoSozinho').click()
+    await page.locator('#modo1').click()
     await expect(page.locator('#escolha')).toBeVisible()
     await expect(page.locator('#jogadores button.jogador').first()).toContainText('Rogério P')
     await expect(page.locator('#jogadores button.jogador')).toHaveCount(4)
@@ -305,7 +312,7 @@ test.describe('Jogadores: sistema guardados + extras da sessão (JGP-52)', () =>
 
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo2').click()
     await expect(page.locator('#companhia')).toBeVisible()
     await expect(page.locator('#quemConta')).toHaveText('4 of 10 players')
     await expect(page.locator('#quemLista .marcaJog.sistema').first()).toHaveText('saved')
@@ -326,7 +333,7 @@ test.describe('Jogadores: sistema guardados + extras da sessão (JGP-52)', () =>
     await quatroSistema(page)
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
-    await page.locator('#modoSozinho').click()
+    await page.locator('#modo1').click()
     await expect(page.locator('#escolha')).toBeVisible()
 
     await page.locator('#escolhaNome').fill('dora')

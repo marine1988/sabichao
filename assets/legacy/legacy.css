@@ -46,6 +46,7 @@ h1 span{color:#FFD479}
 #inicio .sub{max-width:38ch}
 .contaJog{font-weight:700;font-size:calc(10px + 1vmin);line-height:1.25;margin:0;color:rgba(237,242,255,.82)}
 .limiteJog{max-width:40ch;color:#FFD479}
+.avisoJog{max-width:40ch;color:#FFD479}
 .heroi{display:flex;flex-direction:column;align-items:center}
 .heroi>*+*{margin-top:0.8vmin}
 .heroi-mascote{width:calc(40px + 9vmin)}

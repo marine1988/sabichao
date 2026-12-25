@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-23T02:05:27.682Z",
+  "timestamp": "2026-12-25T05:47:28.992Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"barco\"><span class=\"emoji\">⛵</span><span class=\"palavra\"><b>b</b>arco</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"erva\"><span class=\"emoji\">🌿</span><span class=\"palavra\"><b>e</b>rva</span></button>",
           "target": [
-            "button[aria-label=\"barco\"]"
+            "button[aria-label=\"erva\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"oito\"><span class=\"emoji\">8️⃣</span><span class=\"palavra\"><b>o</b>ito</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"martelo\"><span class=\"emoji\">🔨</span><span class=\"palavra\"><b>m</b>artelo</span></button>",
           "target": [
-            "button[aria-label=\"oito\"]"
+            "button[aria-label=\"martelo\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra O. O, como em osso. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em morango. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"barco\"><span class=\"emoji\">⛵</span><span class=\"palavra\"><b>b</b>arco</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"erva\"><span class=\"emoji\">🌿</span><span class=\"palavra\"><b>e</b>rva</span></button>",
           "target": [
-            "button[aria-label=\"barco\"]"
+            "button[aria-label=\"erva\"]"
           ]
         },
         {
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"oito\"><span class=\"emoji\">8️⃣</span><span class=\"palavra\"><b>o</b>ito</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"martelo\"><span class=\"emoji\">🔨</span><span class=\"palavra\"><b>m</b>artelo</span></button>",
           "target": [
-            "button[aria-label=\"oito\"]"
+            "button[aria-label=\"martelo\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra O. O, como em osso. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em morango. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra O. O, como em osso. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em morango. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -2213,7 +2213,7 @@
           "impact": null,
           "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span>",
           "target": [
-            "#modoSozinho > .av[aria-hidden=\"true\"]"
+            "#modo1 > .av[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2245,7 +2245,71 @@
           "impact": null,
           "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg></span>",
           "target": [
-            "#modoCompanhia > .av[aria-hidden=\"true\"]"
+            "#modo2 > .av[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg></span>",
+          "target": [
+            "#modo3 > .av[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg></span>",
+          "target": [
+            "#modo4 > .av[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2927,9 +2991,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"barco\"><span class=\"emoji\">⛵</span><span class=\"palavra\"><b>b</b>arco</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"erva\"><span class=\"emoji\">🌿</span><span class=\"palavra\"><b>e</b>rva</span></button>",
           "target": [
-            "button[aria-label=\"barco\"]"
+            "button[aria-label=\"erva\"]"
           ]
         },
         {
@@ -2945,9 +3009,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"oito\"><span class=\"emoji\">8️⃣</span><span class=\"palavra\"><b>o</b>ito</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"martelo\"><span class=\"emoji\">🔨</span><span class=\"palavra\"><b>m</b>artelo</span></button>",
           "target": [
-            "button[aria-label=\"oito\"]"
+            "button[aria-label=\"martelo\"]"
           ]
         },
         {
@@ -2981,7 +3045,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra O. O, como em osso. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em morango. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -3017,7 +3081,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra O. O, como em osso. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em morango. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -3067,7 +3131,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra O. O, como em osso. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em morango. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -3245,9 +3309,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"barco\"><span class=\"emoji\">⛵</span><span class=\"palavra\"><b>b</b>arco</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"erva\"><span class=\"emoji\">🌿</span><span class=\"palavra\"><b>e</b>rva</span></button>",
           "target": [
-            "button[aria-label=\"barco\"]"
+            "button[aria-label=\"erva\"]"
           ]
         },
         {
@@ -3277,9 +3341,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"oito\"><span class=\"emoji\">8️⃣</span><span class=\"palavra\"><b>o</b>ito</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"martelo\"><span class=\"emoji\">🔨</span><span class=\"palavra\"><b>m</b>artelo</span></button>",
           "target": [
-            "button[aria-label=\"oito\"]"
+            "button[aria-label=\"martelo\"]"
           ]
         },
         {
@@ -3341,7 +3405,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra O. O, como em osso. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em morango. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -3449,9 +3513,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"barco\"><span class=\"emoji\">⛵</span><span class=\"palavra\"><b>b</b>arco</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"erva\"><span class=\"emoji\">🌿</span><span class=\"palavra\"><b>e</b>rva</span></button>",
           "target": [
-            "button[aria-label=\"barco\"]"
+            "button[aria-label=\"erva\"]"
           ]
         },
         {
@@ -3467,9 +3531,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"oito\"><span class=\"emoji\">8️⃣</span><span class=\"palavra\"><b>o</b>ito</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"martelo\"><span class=\"emoji\">🔨</span><span class=\"palavra\"><b>m</b>artelo</span></button>",
           "target": [
-            "button[aria-label=\"oito\"]"
+            "button[aria-label=\"martelo\"]"
           ]
         },
         {
@@ -3503,7 +3567,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra O. O, como em osso. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em morango. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -3672,9 +3736,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"barco\"><span class=\"emoji\">⛵</span><span class=\"palavra\"><b>b</b>arco</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"erva\"><span class=\"emoji\">🌿</span><span class=\"palavra\"><b>e</b>rva</span></button>",
           "target": [
-            "button[aria-label=\"barco\"]"
+            "button[aria-label=\"erva\"]"
           ]
         },
         {
@@ -3697,9 +3761,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"oito\"><span class=\"emoji\">8️⃣</span><span class=\"palavra\"><b>o</b>ito</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"martelo\"><span class=\"emoji\">🔨</span><span class=\"palavra\"><b>m</b>artelo</span></button>",
           "target": [
-            "button[aria-label=\"oito\"]"
+            "button[aria-label=\"martelo\"]"
           ]
         },
         {
@@ -4145,7 +4209,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h1 id=\"modoH\" data-t=\"modoH\">Quem vai jogar?</h1>",
+          "html": "<h1 id=\"modoH\" data-t=\"modoH\">Quantos jogadores?</h1>",
           "target": [
             "#modoH"
           ]
@@ -4730,9 +4794,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"barco\"><span class=\"emoji\">⛵</span><span class=\"palavra\"><b>b</b>arco</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"erva\"><span class=\"emoji\">🌿</span><span class=\"palavra\"><b>e</b>rva</span></button>",
           "target": [
-            "button[aria-label=\"barco\"]"
+            "button[aria-label=\"erva\"]"
           ]
         },
         {
@@ -4748,9 +4812,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"oito\"><span class=\"emoji\">8️⃣</span><span class=\"palavra\"><b>o</b>ito</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"martelo\"><span class=\"emoji\">🔨</span><span class=\"palavra\"><b>m</b>artelo</span></button>",
           "target": [
-            "button[aria-label=\"oito\"]"
+            "button[aria-label=\"martelo\"]"
           ]
         },
         {
@@ -5007,7 +5071,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">O<small>o</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">M<small>m</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -5020,7 +5084,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">O<small>o</small></span>",
+          "html": "<span class=\"letra\">M<small>m</small></span>",
           "target": [
             ".letra"
           ],
@@ -5039,7 +5103,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">O<small>o</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">M<small>m</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -5052,7 +5116,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<small>o</small>",
+          "html": "<small>m</small>",
           "target": [
             "small"
           ],
@@ -5084,7 +5148,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Letra O. O, como em osso. Qual destes começa por O?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Letra M. M, como em morango. Qual destes começa por M?</p>",
           "target": [
             "#legenda"
           ],
@@ -5121,9 +5185,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"barco\"><span class=\"emoji\">⛵</span><span class=\"palavra\"><b>b</b>arco</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"erva\"><span class=\"emoji\">🌿</span><span class=\"palavra\"><b>e</b>rva</span></button>",
           "target": [
-            "button[aria-label=\"barco\"]"
+            "button[aria-label=\"erva\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

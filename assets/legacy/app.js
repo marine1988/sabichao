@@ -1173,19 +1173,35 @@ function packPT() {
     faixaH: 'Idade das crianças',
     faixaP: 'Cada criança tem a sua idade. Muda o ponto de partida da dificuldade; cada jogo continua a subir e a descer sozinho.',
     duelFaltam: 'Para jogar com companhia são precisos pelo menos dois jogadores. Escreve o nome de outro jogador e toca em «Adicionar jogador».',
-    modoH: 'Quem vai jogar?',
-    modoSozinho: 'Sozinho',
-    modoSozinhoP: '1 jogador',
-    modoCompanhia: 'Com companhia',
-    modoCompanhiaP: '2 a 4 jogadores',
+    modoH: 'Quantos jogadores?',
+    modo1: '1 jogador',
+    modo1P: 'Só um — joga sozinho',
+    modo2: '2 jogadores',
+    modo2P: 'Um contra o outro',
+    modo3: '3 jogadores',
+    modo3P: 'Cada um por si',
+    modo4: '4 jogadores',
+    modo4P: 'Grupo cheio',
     quemSoH: 'Quem joga sozinho?',
     compH: 'Quem joga?',
-    compSub: 'Escolhe de 2 a 4 jogadores.',
+    compSub: function compSub(n) {
+      return 'Escolhe ' + n + ' jogadores.';
+    },
     compComecar: 'Começar',
-    compMin: 'É preciso escolher pelo menos 2 jogadores.',
-    compMax: 'No máximo 4 jogadores.',
+    compMin: function compMin(n) {
+      return 'É preciso escolher exatamente ' + n + ' jogadores.';
+    },
+    compMax: function compMax(n) {
+      return 'No máximo ' + n + ' jogadores.';
+    },
     compSel: function compSel(n) {
       return n === 1 ? '1 jogador escolhido' : n + ' jogadores escolhidos';
+    },
+    compEscolha: function compEscolha(k, n) {
+      return 'Escolhidos: ' + k + ' de ' + n;
+    },
+    compFaltam: function compFaltam(n) {
+      return 'Faltam jogadores para ' + n + '. Escreve o nome de um jogador novo e toca em «Adicionar jogador».';
     },
     voltarBtn: 'Voltar',
     nivelAtual: function nivelAtual(L, mx) {
@@ -2566,19 +2582,35 @@ function packEN() {
     faixaH: "Children\u2019s age",
     faixaP: 'Each child has their own age. It changes the starting difficulty; each game still goes up and down by itself.',
     duelFaltam: 'Playing with company needs at least two players. Type another player’s name and tap “Add player”.',
-    modoH: 'Who is playing?',
-    modoSozinho: 'Alone',
-    modoSozinhoP: '1 player',
-    modoCompanhia: 'With company',
-    modoCompanhiaP: '2 to 4 players',
+    modoH: 'How many players?',
+    modo1: '1 player',
+    modo1P: 'Just one — playing alone',
+    modo2: '2 players',
+    modo2P: 'One against the other',
+    modo3: '3 players',
+    modo3P: 'Every player for themselves',
+    modo4: '4 players',
+    modo4P: 'Full group',
     quemSoH: 'Who is playing alone?',
     compH: 'Who is playing?',
-    compSub: 'Choose 2 to 4 players.',
+    compSub: function compSub(n) {
+      return 'Choose ' + n + ' players.';
+    },
     compComecar: 'Start',
-    compMin: 'Choose at least 2 players.',
-    compMax: 'At most 4 players.',
+    compMin: function compMin(n) {
+      return 'Choose exactly ' + n + ' players.';
+    },
+    compMax: function compMax(n) {
+      return 'At most ' + n + ' players.';
+    },
     compSel: function compSel(n) {
       return n === 1 ? '1 player chosen' : n + ' players chosen';
+    },
+    compEscolha: function compEscolha(k, n) {
+      return 'Chosen: ' + k + ' of ' + n;
+    },
+    compFaltam: function compFaltam(n) {
+      return 'Not enough players for ' + n + '. Type a new player’s name and tap “Add player”.';
     },
     voltarBtn: 'Back',
     nivelAtual: function nivelAtual(L, mx) {
@@ -4517,7 +4549,7 @@ function openModo(k, silent) {
   $('modoJogo').textContent = meta(k).nome;
   show('modo');
   try {
-    $('modoSozinho').focus({
+    $('modo1').focus({
       preventScroll: true
     });
   } catch (e) {}
@@ -4602,20 +4634,25 @@ $('escolhaNovo').addEventListener('submit', function (e) {
   CUR = i;
   startGame(PEND || S.lastGame || 'letras');
 });
-function openQuem(aviso) {
+function openQuem(n, aviso) {
   quiet();
   var k = PEND || S.lastGame || 'letras';
+  var alvo = Math.max(2, Math.min(4, +(n | 0) || 2));
+  var lista = elenco();
+  var sel = new Set();
+  for (var i = 0; i < Math.min(alvo, lista.length); i++) sel.add(i);
   QUEM = {
     jogo: k,
-    sel: new Set(S.players.map(function (_, i) {
-      return i;
-    }))
+    n: alvo,
+    sel: sel
   };
   $('compH').textContent = P.ui.compH;
+  $('compSub').textContent = P.ui.compSub(alvo);
   $('quemNome').value = '';
   renderQuem();
   show('companhia');
-  say(P.ui.compH + '. ' + (aviso || P.ui.compSub));
+  var dica = lista.length < alvo ? P.ui.compFaltam(alvo) : P.ui.compSub(alvo);
+  say(P.ui.compH + '. ' + (aviso ? aviso + ' ' + dica : dica));
   try {
     ($('quemComecar').disabled ? $('quemNome') : $('quemComecar')).focus({
       preventScroll: true
@@ -4653,7 +4690,10 @@ function renderQuem() {
   var pode = podeJogadorNovo();
   $('quemConta').textContent = P.ui.elencoConta(lista.length, ELENCO_MAX);
   $('quemLimite').hidden = pode;
-  $('quemComecar').disabled = QUEM.sel.size < 2;
+  $('quemEscolha').textContent = P.ui.compEscolha(QUEM.sel.size, QUEM.n);
+  $('quemAviso').textContent = P.ui.compFaltam(QUEM.n);
+  $('quemAviso').hidden = lista.length >= QUEM.n;
+  $('quemComecar').disabled = QUEM.sel.size !== QUEM.n;
   $('quemNovo').hidden = !pode;
   quemForm();
 }
@@ -4667,10 +4707,11 @@ function addJogadorQuem() {
   var i = novoJogadorNoPicker($('quemNome').value);
   if (i < 0) return;
   $('quemNome').value = '';
-  if (QUEM.sel.size < 4) {
+  var n = QUEM.n;
+  if (QUEM.sel.size < n) {
     QUEM.sel.add(i);
     $('vivo').textContent = P.ui.compSel(QUEM.sel.size);
-  } else $('vivo').textContent = P.ui.compMax;
+  } else $('vivo').textContent = P.ui.compMax(n);
   renderQuem();
   var b = $('quemLista').querySelector('[data-jogador="' + i + '"]');
   if (b) b.focus({
@@ -4683,15 +4724,16 @@ $('quemNovo').addEventListener('submit', function (e) {
 });
 function toggleQuem(i) {
   if (!QUEM) return;
+  var n = QUEM.n;
   if (QUEM.sel.has(i)) {
-    if (QUEM.sel.size <= 2) {
-      $('vivo').textContent = P.ui.compMin;
+    if (QUEM.sel.size < n) {
+      $('vivo').textContent = P.ui.compMin(n);
       return;
     }
     QUEM.sel.delete(i);
   } else {
-    if (QUEM.sel.size >= 4) {
-      $('vivo').textContent = P.ui.compMax;
+    if (QUEM.sel.size >= n) {
+      $('vivo').textContent = P.ui.compMax(n);
       return;
     }
     QUEM.sel.add(i);
@@ -4703,11 +4745,13 @@ function toggleQuem(i) {
   });
   $('vivo').textContent = P.ui.compSel(QUEM.sel.size);
 }
-$('modoSozinho').addEventListener('click', function () {
+$('modo1').addEventListener('click', function () {
   return chooseGame(PEND || S.lastGame || 'letras');
 });
-$('modoCompanhia').addEventListener('click', function () {
-  openQuem(S.players.length < 2 ? P.ui.duelFaltam : '');
+[2, 3, 4].forEach(function (n) {
+  return $('modo' + n).addEventListener('click', function () {
+    return openQuem(n);
+  });
 });
 $('modoVoltar').addEventListener('click', goHome);
 $('quemVoltar').addEventListener('click', function () {
@@ -4720,9 +4764,11 @@ function openQuemVoltar() {
 }
 $('quemComecar').addEventListener('click', function () {
   if (!QUEM) return;
+  var n = QUEM.n;
+  if (QUEM.sel.size !== n) return;
   var jog = Array.from(QUEM.sel).sort(function (a, b) {
     return a - b;
-  }).slice(0, 4);
+  }).slice(0, n);
   if (jog.length < 2) return;
   var jogo = QUEM.jogo;
   QUEM = null;

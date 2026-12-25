@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-23T01:52:21.521Z",
+  "timestamp": "2026-12-25T05:33:38.113Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"limão\"><span class=\"emoji\">🍋</span><span class=\"palavra\"><b>l</b>imão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dado\"><span class=\"emoji\">🎲</span><span class=\"palavra\"><b>d</b>ado</span></button>",
           "target": [
-            "button[aria-label=\"limão\"]"
+            "button[aria-label=\"dado\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"anel\"><span class=\"emoji\">💍</span><span class=\"palavra\"><b>a</b>nel</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cogumelo\"><span class=\"emoji\">🍄</span><span class=\"palavra\"><b>c</b>ogumelo</span></button>",
           "target": [
-            "button[aria-label=\"anel\"]"
+            "button[aria-label=\"cogumelo\"]"
           ]
         },
         {
@@ -1147,9 +1147,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -1187,9 +1187,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"trator\"><span class=\"emoji\">🚜</span><span class=\"palavra\"><b>t</b>rator</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"trator\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -1375,9 +1375,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"limão\"><span class=\"emoji\">🍋</span><span class=\"palavra\"><b>l</b>imão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dado\"><span class=\"emoji\">🎲</span><span class=\"palavra\"><b>d</b>ado</span></button>",
           "target": [
-            "button[aria-label=\"limão\"]"
+            "button[aria-label=\"dado\"]"
           ]
         },
         {
@@ -1393,9 +1393,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"anel\"><span class=\"emoji\">💍</span><span class=\"palavra\"><b>a</b>nel</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cogumelo\"><span class=\"emoji\">🍄</span><span class=\"palavra\"><b>c</b>ogumelo</span></button>",
           "target": [
-            "button[aria-label=\"anel\"]"
+            "button[aria-label=\"cogumelo\"]"
           ]
         },
         {
@@ -1411,9 +1411,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -1429,9 +1429,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"trator\"><span class=\"emoji\">🚜</span><span class=\"palavra\"><b>t</b>rator</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"trator\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -2329,7 +2329,7 @@
           "impact": null,
           "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span>",
           "target": [
-            "#modoSozinho > .av[aria-hidden=\"true\"]"
+            "#modo1 > .av[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2361,7 +2361,71 @@
           "impact": null,
           "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg></span>",
           "target": [
-            "#modoCompanhia > .av[aria-hidden=\"true\"]"
+            "#modo2 > .av[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg></span>",
+          "target": [
+            "#modo3 > .av[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg></span>",
+          "target": [
+            "#modo4 > .av[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3267,9 +3331,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"limão\"><span class=\"emoji\">🍋</span><span class=\"palavra\"><b>l</b>imão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dado\"><span class=\"emoji\">🎲</span><span class=\"palavra\"><b>d</b>ado</span></button>",
           "target": [
-            "button[aria-label=\"limão\"]"
+            "button[aria-label=\"dado\"]"
           ]
         },
         {
@@ -3285,9 +3349,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"anel\"><span class=\"emoji\">💍</span><span class=\"palavra\"><b>a</b>nel</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cogumelo\"><span class=\"emoji\">🍄</span><span class=\"palavra\"><b>c</b>ogumelo</span></button>",
           "target": [
-            "button[aria-label=\"anel\"]"
+            "button[aria-label=\"cogumelo\"]"
           ]
         },
         {
@@ -3303,9 +3367,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -3321,9 +3385,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"trator\"><span class=\"emoji\">🚜</span><span class=\"palavra\"><b>t</b>rator</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"trator\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -3621,9 +3685,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"limão\"><span class=\"emoji\">🍋</span><span class=\"palavra\"><b>l</b>imão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dado\"><span class=\"emoji\">🎲</span><span class=\"palavra\"><b>d</b>ado</span></button>",
           "target": [
-            "button[aria-label=\"limão\"]"
+            "button[aria-label=\"dado\"]"
           ]
         },
         {
@@ -3653,9 +3717,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"anel\"><span class=\"emoji\">💍</span><span class=\"palavra\"><b>a</b>nel</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cogumelo\"><span class=\"emoji\">🍄</span><span class=\"palavra\"><b>c</b>ogumelo</span></button>",
           "target": [
-            "button[aria-label=\"anel\"]"
+            "button[aria-label=\"cogumelo\"]"
           ]
         },
         {
@@ -3685,9 +3749,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -3717,9 +3781,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"trator\"><span class=\"emoji\">🚜</span><span class=\"palavra\"><b>t</b>rator</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"trator\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -3889,9 +3953,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"limão\"><span class=\"emoji\">🍋</span><span class=\"palavra\"><b>l</b>imão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dado\"><span class=\"emoji\">🎲</span><span class=\"palavra\"><b>d</b>ado</span></button>",
           "target": [
-            "button[aria-label=\"limão\"]"
+            "button[aria-label=\"dado\"]"
           ]
         },
         {
@@ -3907,9 +3971,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"anel\"><span class=\"emoji\">💍</span><span class=\"palavra\"><b>a</b>nel</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cogumelo\"><span class=\"emoji\">🍄</span><span class=\"palavra\"><b>c</b>ogumelo</span></button>",
           "target": [
-            "button[aria-label=\"anel\"]"
+            "button[aria-label=\"cogumelo\"]"
           ]
         },
         {
@@ -3925,9 +3989,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -3943,9 +4007,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"trator\"><span class=\"emoji\">🚜</span><span class=\"palavra\"><b>t</b>rator</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"trator\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -4148,9 +4212,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"limão\"><span class=\"emoji\">🍋</span><span class=\"palavra\"><b>l</b>imão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dado\"><span class=\"emoji\">🎲</span><span class=\"palavra\"><b>d</b>ado</span></button>",
           "target": [
-            "button[aria-label=\"limão\"]"
+            "button[aria-label=\"dado\"]"
           ]
         },
         {
@@ -4173,9 +4237,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"anel\"><span class=\"emoji\">💍</span><span class=\"palavra\"><b>a</b>nel</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cogumelo\"><span class=\"emoji\">🍄</span><span class=\"palavra\"><b>c</b>ogumelo</span></button>",
           "target": [
-            "button[aria-label=\"anel\"]"
+            "button[aria-label=\"cogumelo\"]"
           ]
         },
         {
@@ -4198,9 +4262,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -4223,9 +4287,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"trator\"><span class=\"emoji\">🚜</span><span class=\"palavra\"><b>t</b>rator</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"trator\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -4671,7 +4735,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h1 id=\"modoH\" data-t=\"modoH\">Quem vai jogar?</h1>",
+          "html": "<h1 id=\"modoH\" data-t=\"modoH\">Quantos jogadores?</h1>",
           "target": [
             "#modoH"
           ]
@@ -5256,9 +5320,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"limão\"><span class=\"emoji\">🍋</span><span class=\"palavra\"><b>l</b>imão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dado\"><span class=\"emoji\">🎲</span><span class=\"palavra\"><b>d</b>ado</span></button>",
           "target": [
-            "button[aria-label=\"limão\"]"
+            "button[aria-label=\"dado\"]"
           ]
         },
         {
@@ -5274,9 +5338,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"anel\"><span class=\"emoji\">💍</span><span class=\"palavra\"><b>a</b>nel</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cogumelo\"><span class=\"emoji\">🍄</span><span class=\"palavra\"><b>c</b>ogumelo</span></button>",
           "target": [
-            "button[aria-label=\"anel\"]"
+            "button[aria-label=\"cogumelo\"]"
           ]
         },
         {
@@ -5292,9 +5356,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -5310,9 +5374,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"trator\"><span class=\"emoji\">🚜</span><span class=\"palavra\"><b>t</b>rator</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
           "target": [
-            "button[aria-label=\"trator\"]"
+            "button[aria-label=\"abelha\"]"
           ]
         },
         {
@@ -5819,9 +5883,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"limão\"><span class=\"emoji\">🍋</span><span class=\"palavra\"><b>l</b>imão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dado\"><span class=\"emoji\">🎲</span><span class=\"palavra\"><b>d</b>ado</span></button>",
           "target": [
-            "button[aria-label=\"limão\"]"
+            "button[aria-label=\"dado\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

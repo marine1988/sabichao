@@ -126,13 +126,27 @@ export async function openParents(page: Page): Promise<void> {
   await expect(page.locator('#pais')).toBeVisible()
 }
 
-/** Entra num jogo a partir do cartão da página inicial: modo «Sozinho» e 1.º jogador. */
-export async function startGame(page: Page, id: GameId): Promise<void> {
+/**
+ * Prepara um jogo sozinho até ao ecrã «Quem joga sozinho?» e limpa as falas registadas
+ * (os ecrãs de modo/escolha já falam antes de o jogo abrir). O teste clica depois no
+ * jogador e mede só o que o jogo diz a partir daí.
+ */
+export async function escolherJogadorSozinho(page: Page, id: GameId): Promise<void> {
   await page.locator(`#entrada a[href="#${id}"]`).click()
   await expect(page.locator('#modo')).toBeVisible()
-  await page.locator('#modoSozinho').click()
-  // Quem joga escolhe-se ao abrir o jogo (1 dos jogadores guardados, ou cria-se um novo).
+  await page.locator('#modo1').click()
   await expect(page.locator('#escolha')).toBeVisible()
+  await page.evaluate(() => {
+    const w = window as unknown as { __falado?: string[]; __rates?: number[] }
+    if (Array.isArray(w.__falado)) w.__falado.length = 0
+    if (Array.isArray(w.__rates)) w.__rates.length = 0
+  })
+}
+
+/** Entra num jogo a partir do cartão da página inicial: «Quantos jogadores?» -> 1 jogador -> 1.º jogador. */
+export async function startGame(page: Page, id: GameId): Promise<void> {
+  await escolherJogadorSozinho(page, id)
+  // Quem joga escolhe-se ao abrir o jogo (1 dos jogadores guardados, ou cria-se um novo).
   await page.locator('#jogadores button.jogador').first().click()
   await expect(page.locator('#jogo')).toBeVisible()
 }
@@ -247,11 +261,11 @@ export async function taxas(page: Page): Promise<number[]> {
   return page.evaluate(() => (window as unknown as { __rates: number[] }).__rates ?? [])
 }
 
-/** Entra num jogo pelo ecrã de modo, escolhe «Com companhia» e começa com os jogadores selecionados. */
-export async function startCompanhia(page: Page, id: GameId): Promise<void> {
+/** Entra num jogo pelo ecrã de modo, escolhe N jogadores (2 por omissão) e começa com eles. */
+export async function startCompanhia(page: Page, id: GameId, n: 2 | 3 | 4 = 2): Promise<void> {
   await page.locator(`#entrada a[href="#${id}"]`).click()
   await expect(page.locator('#modo')).toBeVisible()
-  await page.locator('#modoCompanhia').click()
+  await page.locator(`#modo${n}`).click()
   await expect(page.locator('#companhia')).toBeVisible()
   await page.locator('#quemComecar').click()
   await expect(page.locator('#jogo')).toBeVisible()

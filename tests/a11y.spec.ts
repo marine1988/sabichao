@@ -82,7 +82,7 @@ test.describe('Acessibilidade (axe)', () => {
     await auditar(page, 'companhia-modo', p)
 
     // escolha de quem joga sozinho (lista + campo de novo jogador)
-    await page.locator('#modoSozinho').click()
+    await page.locator('#modo1').click()
     await expect(page.locator('#escolha')).toBeVisible()
     await expect(page.locator('#escolhaNovo')).toBeVisible()
     await auditar(page, 'escolha', p)
@@ -91,7 +91,7 @@ test.describe('Acessibilidade (axe)', () => {
 
     // escolha de quem joga no modo companhia (com o campo de jogador novo aberto)
     await page.locator('#entrada a[href="#letras"]').click()
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo2').click()
     await expect(page.locator('#companhia')).toBeVisible()
     await auditar(page, 'companhia-escolha', p)
 
@@ -250,10 +250,10 @@ test.describe('Acessibilidade (axe)', () => {
       faixa: ['7+', '5-6', '3-4', '5-6'],
     })
 
-    // «Quem joga?» com os quatro jogadores guardados selecionados; o campo fica aberto para extras (JGP-52)
+    // «Quem joga?» com os quatro jogadores guardados já escolhidos; o campo fica aberto para extras (JGP-52)
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo4').click()
     await expect(page.locator('#companhia')).toBeVisible()
     await expect(page.locator('#quemLista .quemJogador')).toHaveCount(4)
     await expect(page.locator('#quemNovo')).toBeVisible()

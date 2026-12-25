@@ -167,13 +167,21 @@
   </div>
   <p class="sub" id="modoJogo"></p>
   <div class="modos" id="modos">
-    <button class="jogador modoBtn" id="modoSozinho" type="button">
+    <button class="jogador modoBtn" id="modo1" type="button">
       <span class="av" aria-hidden="true"><svg class="des" aria-hidden="true"><use href="#a-raposa"/></svg></span>
-      <span class="modoTxt"><span class="modoNome" data-t="modoSozinho"></span><span class="modoSub" data-t="modoSozinhoP"></span></span>
+      <span class="modoTxt"><span class="modoNome" data-t="modo1"></span><span class="modoSub" data-t="modo1P"></span></span>
     </button>
-    <button class="jogador modoBtn" id="modoCompanhia" type="button">
+    <button class="jogador modoBtn" id="modo2" type="button">
       <span class="av" aria-hidden="true"><svg class="des" aria-hidden="true"><use href="#j-duelo"/></svg></span>
-      <span class="modoTxt"><span class="modoNome" data-t="modoCompanhia"></span><span class="modoSub" data-t="modoCompanhiaP"></span></span>
+      <span class="modoTxt"><span class="modoNome" data-t="modo2"></span><span class="modoSub" data-t="modo2P"></span></span>
+    </button>
+    <button class="jogador modoBtn" id="modo3" type="button">
+      <span class="av" aria-hidden="true"><svg class="des" aria-hidden="true"><use href="#j-duelo"/></svg></span>
+      <span class="modoTxt"><span class="modoNome" data-t="modo3"></span><span class="modoSub" data-t="modo3P"></span></span>
+    </button>
+    <button class="jogador modoBtn" id="modo4" type="button">
+      <span class="av" aria-hidden="true"><svg class="des" aria-hidden="true"><use href="#j-duelo"/></svg></span>
+      <span class="modoTxt"><span class="modoNome" data-t="modo4"></span><span class="modoSub" data-t="modo4P"></span></span>
     </button>
   </div>
   <button class="fino" id="modoVoltar" type="button" data-t="voltar"></button>
@@ -184,15 +192,17 @@
     <span class="mascote miudo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mocho"/></svg></span>
     <h1 id="compH" data-t="compH"></h1>
   </div>
-  <p class="sub" id="compSub" data-t="compSub"></p>
+  <p class="sub" id="compSub"></p>
   <p class="contaJog" id="quemConta"></p>
   <div class="jogadores" id="quemLista"></div>
+  <p class="contaJog" id="quemEscolha"></p>
   <form class="novoJogador" id="quemNovo" novalidate>
     <label class="sr-only" for="quemNome" data-t="pickNomeAria"></label>
     <input id="quemNome" type="text" maxlength="12" autocomplete="off" spellcheck="false" data-tp="pickNome">
     <button class="acao" id="quemAdd" type="submit" data-t="addJog"></button>
   </form>
   <p class="contaJog limiteJog" id="quemLimite" role="status" hidden data-t="elencoLimite"></p>
+  <p class="contaJog avisoJog" id="quemAviso" hidden></p>
   <button class="grande" id="quemComecar" type="button" data-t="compComecar"></button>
   <button class="fino" id="quemVoltar" type="button" data-t="voltarBtn"></button>
 </section>

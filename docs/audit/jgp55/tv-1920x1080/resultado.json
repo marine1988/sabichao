@@ -1,0 +1,774 @@
+{
+  "visto": "tv-1920x1080",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "jogos": 14,
+  "modos": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "sessoes": 56,
+  "rondas": 705,
+  "registos": [
+    {
+      "jogo": "letras",
+      "modo": 1,
+      "rondas": 8,
+      "tituloFim": "Muito bem, Xavier!",
+      "r1": "letras-m1-r1.png",
+      "fim": "letras-m1-fim.png",
+      "max": 8
+    },
+    {
+      "jogo": "letras",
+      "modo": 2,
+      "rondas": 10,
+      "pontosFim": [
+        5,
+        4
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "letras-m2-r1.png",
+      "fim": "letras-m2-fim.png"
+    },
+    {
+      "jogo": "letras",
+      "modo": 3,
+      "rondas": 15,
+      "pontosFim": [
+        5,
+        4,
+        3
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "letras-m3-r1.png",
+      "fim": "letras-m3-fim.png"
+    },
+    {
+      "jogo": "letras",
+      "modo": 4,
+      "rondas": 20,
+      "pontosFim": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "letras-m4-r1.png",
+      "fim": "letras-m4-fim.png"
+    },
+    {
+      "jogo": "juntar",
+      "modo": 1,
+      "rondas": 8,
+      "tituloFim": "Muito bem, Xavier!",
+      "r1": "juntar-m1-r1.png",
+      "fim": "juntar-m1-fim.png",
+      "max": 8
+    },
+    {
+      "jogo": "juntar",
+      "modo": 2,
+      "rondas": 10,
+      "pontosFim": [
+        5,
+        4
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "juntar-m2-r1.png",
+      "fim": "juntar-m2-fim.png"
+    },
+    {
+      "jogo": "juntar",
+      "modo": 3,
+      "rondas": 15,
+      "pontosFim": [
+        5,
+        4,
+        3
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "juntar-m3-r1.png",
+      "fim": "juntar-m3-fim.png"
+    },
+    {
+      "jogo": "juntar",
+      "modo": 4,
+      "rondas": 20,
+      "pontosFim": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "juntar-m4-r1.png",
+      "fim": "juntar-m4-fim.png"
+    },
+    {
+      "jogo": "contar",
+      "modo": 1,
+      "rondas": 8,
+      "tituloFim": "Muito bem, Xavier!",
+      "r1": "contar-m1-r1.png",
+      "fim": "contar-m1-fim.png",
+      "max": 8
+    },
+    {
+      "jogo": "contar",
+      "modo": 2,
+      "rondas": 10,
+      "pontosFim": [
+        5,
+        4
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "contar-m2-r1.png",
+      "fim": "contar-m2-fim.png"
+    },
+    {
+      "jogo": "contar",
+      "modo": 3,
+      "rondas": 15,
+      "pontosFim": [
+        5,
+        4,
+        3
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "contar-m3-r1.png",
+      "fim": "contar-m3-fim.png"
+    },
+    {
+      "jogo": "contar",
+      "modo": 4,
+      "rondas": 20,
+      "pontosFim": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "contar-m4-r1.png",
+      "fim": "contar-m4-fim.png"
+    },
+    {
+      "jogo": "numeros",
+      "modo": 1,
+      "rondas": 8,
+      "tituloFim": "Muito bem, Xavier!",
+      "r1": "numeros-m1-r1.png",
+      "fim": "numeros-m1-fim.png",
+      "max": 8
+    },
+    {
+      "jogo": "numeros",
+      "modo": 2,
+      "rondas": 10,
+      "pontosFim": [
+        5,
+        4
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "numeros-m2-r1.png",
+      "fim": "numeros-m2-fim.png"
+    },
+    {
+      "jogo": "numeros",
+      "modo": 3,
+      "rondas": 15,
+      "pontosFim": [
+        5,
+        4,
+        3
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "numeros-m3-r1.png",
+      "fim": "numeros-m3-fim.png"
+    },
+    {
+      "jogo": "numeros",
+      "modo": 4,
+      "rondas": 20,
+      "pontosFim": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "numeros-m4-r1.png",
+      "fim": "numeros-m4-fim.png"
+    },
+    {
+      "jogo": "mais",
+      "modo": 1,
+      "rondas": 8,
+      "tituloFim": "Muito bem, Xavier!",
+      "r1": "mais-m1-r1.png",
+      "fim": "mais-m1-fim.png",
+      "max": 8
+    },
+    {
+      "jogo": "mais",
+      "modo": 2,
+      "rondas": 10,
+      "pontosFim": [
+        5,
+        4
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "mais-m2-r1.png",
+      "fim": "mais-m2-fim.png"
+    },
+    {
+      "jogo": "mais",
+      "modo": 3,
+      "rondas": 15,
+      "pontosFim": [
+        5,
+        4,
+        3
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "mais-m3-r1.png",
+      "fim": "mais-m3-fim.png"
+    },
+    {
+      "jogo": "mais",
+      "modo": 4,
+      "rondas": 20,
+      "pontosFim": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "mais-m4-r1.png",
+      "fim": "mais-m4-fim.png"
+    },
+    {
+      "jogo": "somar",
+      "modo": 1,
+      "rondas": 8,
+      "tituloFim": "Muito bem, Xavier!",
+      "r1": "somar-m1-r1.png",
+      "fim": "somar-m1-fim.png",
+      "max": 8
+    },
+    {
+      "jogo": "somar",
+      "modo": 2,
+      "rondas": 10,
+      "pontosFim": [
+        5,
+        4
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "somar-m2-r1.png",
+      "fim": "somar-m2-fim.png"
+    },
+    {
+      "jogo": "somar",
+      "modo": 3,
+      "rondas": 15,
+      "pontosFim": [
+        5,
+        4,
+        3
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "somar-m3-r1.png",
+      "fim": "somar-m3-fim.png"
+    },
+    {
+      "jogo": "somar",
+      "modo": 4,
+      "rondas": 20,
+      "pontosFim": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "somar-m4-r1.png",
+      "fim": "somar-m4-fim.png"
+    },
+    {
+      "jogo": "memoria",
+      "modo": 1,
+      "rondas": 4,
+      "tituloFim": "Encontraste todos os pares!",
+      "r1": "memoria-m1-r1.png",
+      "fim": "memoria-m1-fim.png",
+      "max": 1
+    },
+    {
+      "jogo": "memoria",
+      "modo": 2,
+      "rondas": 4,
+      "pontosFim": [
+        4,
+        0
+      ],
+      "max": 4,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "memoria-m2-r1.png",
+      "fim": "memoria-m2-fim.png"
+    },
+    {
+      "jogo": "memoria",
+      "modo": 3,
+      "rondas": 4,
+      "pontosFim": [
+        4,
+        0,
+        0
+      ],
+      "max": 4,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "memoria-m3-r1.png",
+      "fim": "memoria-m3-fim.png"
+    },
+    {
+      "jogo": "memoria",
+      "modo": 4,
+      "rondas": 4,
+      "pontosFim": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "max": 4,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "memoria-m4-r1.png",
+      "fim": "memoria-m4-fim.png"
+    },
+    {
+      "jogo": "formas",
+      "modo": 1,
+      "rondas": 8,
+      "tituloFim": "Muito bem, Xavier!",
+      "r1": "formas-m1-r1.png",
+      "fim": "formas-m1-fim.png",
+      "max": 8
+    },
+    {
+      "jogo": "formas",
+      "modo": 2,
+      "rondas": 10,
+      "pontosFim": [
+        5,
+        4
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "formas-m2-r1.png",
+      "fim": "formas-m2-fim.png"
+    },
+    {
+      "jogo": "formas",
+      "modo": 3,
+      "rondas": 15,
+      "pontosFim": [
+        5,
+        4,
+        3
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "formas-m3-r1.png",
+      "fim": "formas-m3-fim.png"
+    },
+    {
+      "jogo": "formas",
+      "modo": 4,
+      "rondas": 20,
+      "pontosFim": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "formas-m4-r1.png",
+      "fim": "formas-m4-fim.png"
+    },
+    {
+      "jogo": "palmas",
+      "modo": 1,
+      "rondas": 8,
+      "tituloFim": "Muito bem, Xavier!",
+      "r1": "palmas-m1-r1.png",
+      "fim": "palmas-m1-fim.png",
+      "max": 8
+    },
+    {
+      "jogo": "palmas",
+      "modo": 2,
+      "rondas": 10,
+      "pontosFim": [
+        5,
+        4
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "palmas-m2-r1.png",
+      "fim": "palmas-m2-fim.png"
+    },
+    {
+      "jogo": "palmas",
+      "modo": 3,
+      "rondas": 15,
+      "pontosFim": [
+        5,
+        4,
+        3
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "palmas-m3-r1.png",
+      "fim": "palmas-m3-fim.png"
+    },
+    {
+      "jogo": "palmas",
+      "modo": 4,
+      "rondas": 20,
+      "pontosFim": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "palmas-m4-r1.png",
+      "fim": "palmas-m4-fim.png"
+    },
+    {
+      "jogo": "comeca",
+      "modo": 1,
+      "rondas": 8,
+      "tituloFim": "Muito bem, Xavier!",
+      "r1": "comeca-m1-r1.png",
+      "fim": "comeca-m1-fim.png",
+      "max": 8
+    },
+    {
+      "jogo": "comeca",
+      "modo": 2,
+      "rondas": 10,
+      "pontosFim": [
+        5,
+        4
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "comeca-m2-r1.png",
+      "fim": "comeca-m2-fim.png"
+    },
+    {
+      "jogo": "comeca",
+      "modo": 3,
+      "rondas": 15,
+      "pontosFim": [
+        5,
+        4,
+        3
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "comeca-m3-r1.png",
+      "fim": "comeca-m3-fim.png"
+    },
+    {
+      "jogo": "comeca",
+      "modo": 4,
+      "rondas": 20,
+      "pontosFim": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "comeca-m4-r1.png",
+      "fim": "comeca-m4-fim.png"
+    },
+    {
+      "jogo": "rimar",
+      "modo": 1,
+      "rondas": 8,
+      "tituloFim": "Muito bem, Xavier!",
+      "r1": "rimar-m1-r1.png",
+      "fim": "rimar-m1-fim.png",
+      "max": 8
+    },
+    {
+      "jogo": "rimar",
+      "modo": 2,
+      "rondas": 10,
+      "pontosFim": [
+        5,
+        4
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "rimar-m2-r1.png",
+      "fim": "rimar-m2-fim.png"
+    },
+    {
+      "jogo": "rimar",
+      "modo": 3,
+      "rondas": 15,
+      "pontosFim": [
+        5,
+        4,
+        3
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "rimar-m3-r1.png",
+      "fim": "rimar-m3-fim.png"
+    },
+    {
+      "jogo": "rimar",
+      "modo": 4,
+      "rondas": 20,
+      "pontosFim": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "rimar-m4-r1.png",
+      "fim": "rimar-m4-fim.png"
+    },
+    {
+      "jogo": "ler",
+      "modo": 1,
+      "rondas": 8,
+      "tituloFim": "Muito bem, Xavier!",
+      "r1": "ler-m1-r1.png",
+      "fim": "ler-m1-fim.png",
+      "max": 8
+    },
+    {
+      "jogo": "ler",
+      "modo": 2,
+      "rondas": 10,
+      "pontosFim": [
+        5,
+        4
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "ler-m2-r1.png",
+      "fim": "ler-m2-fim.png"
+    },
+    {
+      "jogo": "ler",
+      "modo": 3,
+      "rondas": 15,
+      "pontosFim": [
+        5,
+        4,
+        3
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "ler-m3-r1.png",
+      "fim": "ler-m3-fim.png"
+    },
+    {
+      "jogo": "ler",
+      "modo": 4,
+      "rondas": 20,
+      "pontosFim": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "ler-m4-r1.png",
+      "fim": "ler-m4-fim.png"
+    },
+    {
+      "jogo": "pontinhos",
+      "modo": 1,
+      "rondas": 8,
+      "tituloFim": "Muito bem, Xavier!",
+      "r1": "pontinhos-m1-r1.png",
+      "fim": "pontinhos-m1-fim.png",
+      "max": 8
+    },
+    {
+      "jogo": "pontinhos",
+      "modo": 2,
+      "rondas": 10,
+      "pontosFim": [
+        5,
+        4
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "pontinhos-m2-r1.png",
+      "fim": "pontinhos-m2-fim.png"
+    },
+    {
+      "jogo": "pontinhos",
+      "modo": 3,
+      "rondas": 15,
+      "pontosFim": [
+        5,
+        4,
+        3
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "pontinhos-m3-r1.png",
+      "fim": "pontinhos-m3-fim.png"
+    },
+    {
+      "jogo": "pontinhos",
+      "modo": 4,
+      "rondas": 20,
+      "pontosFim": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "pontinhos-m4-r1.png",
+      "fim": "pontinhos-m4-fim.png"
+    },
+    {
+      "jogo": "falta",
+      "modo": 1,
+      "rondas": 8,
+      "tituloFim": "Muito bem, Xavier!",
+      "r1": "falta-m1-r1.png",
+      "fim": "falta-m1-fim.png",
+      "max": 8
+    },
+    {
+      "jogo": "falta",
+      "modo": 2,
+      "rondas": 10,
+      "pontosFim": [
+        5,
+        4
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "falta-m2-r1.png",
+      "fim": "falta-m2-fim.png"
+    },
+    {
+      "jogo": "falta",
+      "modo": 3,
+      "rondas": 15,
+      "pontosFim": [
+        5,
+        4,
+        3
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "falta-m3-r1.png",
+      "fim": "falta-m3-fim.png"
+    },
+    {
+      "jogo": "falta",
+      "modo": 4,
+      "rondas": 20,
+      "pontosFim": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "max": 5,
+      "vencedor": "Xavier",
+      "tituloFim": "O Xavier ganhou!",
+      "r1": "falta-m4-r1.png",
+      "fim": "falta-m4-fim.png"
+    }
+  ]
+}

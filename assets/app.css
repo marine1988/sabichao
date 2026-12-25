@@ -80,7 +80,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .marca-agua{position:absolute;left:1%;bottom:0;width:clamp(44px,9vmin,76px);opacity:.16;pointer-events:none}
 
 /* Início e menu */
-#inicio,#fim,#menu,#escolha,#modo,#companhia{align-items:center;justify-content:center;text-align:center;gap:20px}
+#inicio,#fim,#menu,#escolha,#modo,#companhia{align-items:center;justify-content:safe center;text-align:center;gap:20px}
 .heroi{display:flex;flex-direction:column;align-items:center;gap:8px}
 .heroi-mascote{width:clamp(82px,21vmin,130px)}
 .cabecaMenu{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
@@ -107,8 +107,31 @@ h1 span{color:var(--estrela)}
 .rankVal{flex:none;font-weight:800;color:var(--tecla);font-variant-numeric:tabular-nums}
 .sub{font-family:var(--letras);font-weight:600;font-size:clamp(17px,3.2vmin,24px);line-height:1.35;margin:0;color:var(--luz-fraca)}
 .jogadores{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
-.jogos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,540px)}
-@media (min-aspect-ratio:5/4){.jogos{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,720px);gap:18px}}
+.jogos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(100%,540px)}
+/* Catorze cartões sempre à vista: 3 colunas no telemóvel, 4 no tablet, 5 no computador */
+@media (max-width:520px){
+  .jogos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+  #inicio{gap:12px}
+  #inicio .sub{font-size:14px;max-width:32ch}
+  #inicio h1{font-size:clamp(30px,9.5vw,42px)}
+  .heroi-mascote{width:clamp(52px,15vw,82px)}
+  .jogos .jogador{padding:8px 4px 7px;font-size:clamp(12px,3.5vw,16px);gap:3px;border-radius:8px 22px 8px 22px}
+  .jogos .jogador:nth-child(even){border-radius:22px 8px 22px 8px}
+  .jogos .jogador::before{height:5px}
+  .jogos .jogador .av,.jogos .jogador .av .des{width:clamp(34px,10vw,44px);height:clamp(34px,10vw,44px)}
+  .jogos .jogador .av .des{border-radius:10px}
+}
+@media (min-width:521px) and (max-width:900px){
+  .jogos{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,760px)}
+  #inicio{gap:10px}
+  .heroi-mascote{width:clamp(52px,10vmin,76px)}
+  .jogos .jogador{padding:12px 8px 10px}
+  .jogos .jogador .av,.jogos .jogador .av .des{width:clamp(48px,10vmin,64px);height:clamp(48px,10vmin,64px)}
+}
+@media (min-width:901px){
+  .jogos{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;width:min(100%,1120px)}
+  #inicio{gap:16px}
+}
 /* Cartões "autocolante": canto oposto cortado, barra da cor do jogo em cima e inclinação alternada */
 .jogador{
   position:relative;overflow:hidden;
@@ -154,8 +177,9 @@ a.jogador{text-decoration:none}
 .marcaJog.extra{background:transparent;border:1px dashed rgba(19,32,58,.45);color:var(--tinta)}
 .contaJog{font-family:var(--letras);font-weight:700;font-size:14px;line-height:1.25;margin:0;text-align:center;color:var(--luz-fraca);font-variant-numeric:tabular-nums}
 .limiteJog{max-width:36ch;color:var(--estrela)}
+.avisoJog{max-width:40ch;color:var(--estrela)}
 .nivelbtn[disabled]{opacity:.55;cursor:default}
-.placar.placarJogo{flex-wrap:wrap;row-gap:6px;margin:0;justify-content:center;width:100%}
+.placar.placarJogo{flex:0 0 auto;flex-wrap:wrap;row-gap:4px;margin:0;justify-content:center;width:100%}
 .jogador:active,.carta:active,.grande:active{transform:translateY(4px);box-shadow:0 3px 0 var(--sombra)}
 .paisinfo{background:linear-gradient(180deg,rgba(251,247,236,.97),rgba(240,232,214,.94));color:var(--tinta);
   border-radius:22px 22px 22px 8px;padding:16px 20px 18px;width:min(100%,560px);text-align:left;
@@ -697,6 +721,47 @@ body.em-onb #cenario .c-lua{display:none}
   #onboarding .heroi-mascote,#onboarding .mascote{width:40px}
   #onboarding .sub{display:none}
   .novoJogador input{min-height:44px;padding:8px 12px;font-size:17px}
+  /* início deitado e baixo: os 14 cartões em 3 linhas, tudo à vista */
+  #inicio{gap:6px;padding:8px 12px}
+  #inicio .heroi{flex-direction:row;gap:10px}
+  #inicio .heroi-mascote{width:34px}
+  #inicio .sub{display:none}
+  #inicio h1{font-size:clamp(22px,5.4vmin,30px)}
+  .jogos{gap:6px;width:100%;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .jogos .jogador{padding:6px 3px 5px;font-size:clamp(11px,2.7vmin,15px);gap:2px;border-radius:6px 16px 6px 16px;
+    box-shadow:0 4px 0 var(--sombra),inset 0 0 0 1.5px rgba(255,255,255,.5)}
+  .jogos .jogador:nth-child(even){border-radius:16px 6px 16px 6px}
+  .jogos .jogador::before{height:4px}
+  .jogos .jogador .av,.jogos .jogador .av .des{width:clamp(22px,6.6vmin,32px);height:clamp(22px,6.6vmin,32px)}
+  .jogos .jogador .av .des{border-radius:8px}
+  .paisinfo{padding:10px 12px;font-size:13px;gap:6px}
+  /* modo (1–4 jogadores) em 2x2 e companhia/escolha compactas: cabem sem scroll */
+  #modo,#companhia,#escolha,#fim{gap:6px}
+  #modo h1,#companhia h1,#escolha h1,#fim h1{font-size:clamp(20px,5.6vmin,28px)}
+  #modo .sub,#companhia .sub,#escolha .sub{font-size:13px;line-height:1.2}
+  #companhia .contaJog,#escolha .contaJog{font-size:11px}
+  .mascote.miudo{width:32px}
+  .modos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,640px)}
+  .modoBtn{min-height:46px;padding:6px 10px;gap:10px}
+  .modoBtn .av .des{width:30px;height:30px}
+  .modoNome{font-size:clamp(15px,3.6vmin,19px)}
+  .modoSub{font-size:clamp(11px,2.6vmin,13px)}
+  .jogadores{gap:6px}
+  .quemJogador{min-width:110px;min-height:38px;padding:4px 9px;gap:7px;font-size:15px;
+    box-shadow:0 4px 0 var(--sombra),inset 0 0 0 1.5px rgba(255,255,255,.5)}
+  .quemJogador:not(.sel){box-shadow:0 4px 0 var(--sombra),inset 0 0 0 1.5px rgba(255,255,255,.5)}
+  .quemJogador.sel{box-shadow:0 4px 0 var(--sombra),inset 0 0 0 3px var(--estrela)}
+  .quemJogador .av .des{width:26px;height:26px}
+  .quemJogador .quemMar{font-size:16px}
+  .quemTxt{gap:1px}
+  .marcaJog{font-size:9px;padding:2px 6px}
+  #escolha .jogador{flex-direction:row;min-width:120px;min-height:40px;padding:5px 10px;gap:8px;font-size:15px}
+  #escolha .jogador .av .des{width:26px;height:26px}
+  .novoJogador{gap:6px}
+  .novoJogador input{min-height:38px;padding:6px 10px;font-size:16px;flex:1 1 150px}
+  .novoJogador .acao{padding:8px 12px;min-height:38px;font-size:15px}
+  .grande{padding:8px 22px;font-size:19px;min-height:38px;box-shadow:0 4px 0 rgba(6,11,22,.4)}
+  .fino{font-size:15px;padding:4px 8px;min-height:34px}
 }
 
 /* ======================================================================

@@ -4,7 +4,17 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { falado, GAMES, gotoHome, openParents, startGame, stubVoz, swCacheVersion, taxas } from './helpers'
+import {
+  escolherJogadorSozinho,
+  falado,
+  GAMES,
+  gotoHome,
+  openParents,
+  startGame,
+  stubVoz,
+  swCacheVersion,
+  taxas,
+} from './helpers'
 
 /**
  * Biblioteca de áudio PT-PT gravada (JGP-32) e manifests por jogo (JGP-44).
@@ -335,8 +345,10 @@ test.describe('Biblioteca de áudio PT-PT', () => {
     await gotoHome(page)
     await waitManifest(page)
 
+    await escolherJogadorSozinho(page, 'letras')
     const inicio = Date.now()
-    await startGame(page, 'letras')
+    await page.locator('#jogadores button.jogador').first().click()
+    await expect(page.locator('#jogo')).toBeVisible()
     await expect.poll(async () => (await falado(page)).length, { timeout: 3_000 }).toBeGreaterThan(0)
     expect(Date.now() - inicio, 'timeout curto (~800 ms) + min da fala').toBeLessThan(1_600)
 

@@ -88,8 +88,8 @@ test.describe('Entrada (apresentação breve, nomes só ao abrir o jogo)', () =>
 
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
-    await expect(page.locator('#modos button')).toHaveCount(2)
-    await page.locator('#modoSozinho').click()
+    await expect(page.locator('#modos button')).toHaveCount(4)
+    await page.locator('#modo1').click()
 
     // ecrã de quem joga: o jogador por omissão aparece como «Jogador 1» (sem «Criança»)
     await expect(page.locator('#escolha')).toBeVisible()
@@ -116,7 +116,7 @@ test.describe('Entrada (apresentação breve, nomes só ao abrir o jogo)', () =>
     await page.goto('/', { waitUntil: 'load' })
     await expect(page.locator('#inicio')).toBeVisible()
     await page.locator('#entrada a[href="#letras"]').click()
-    await page.locator('#modoSozinho').click()
+    await page.locator('#modo1').click()
     await expect(page.locator('#escolha')).toBeVisible()
     await expect(page.locator('#jogadores button.jogador')).toHaveCount(1)
     await expect(page.locator('#jogadores')).toContainText('Xavier')
@@ -128,20 +128,24 @@ test.describe('Entrada (apresentação breve, nomes só ao abrir o jogo)', () =>
     expect(estado.players.map((p) => p.name)).toEqual(['Xavier', 'Maria'])
   })
 
-  test('com companhia: ao abrir o jogo escrevem-se os nomes de 2 a 4 jogadores', async ({
+  test('com companhia: escolhe-se 3 jogadores ao abrir o jogo e escrevem-se os nomes que faltam', async ({
     page,
   }) => {
     await gotoFirstRun(page)
     await page.locator('#onbComecar').click()
 
     await page.locator('#entrada a[href="#letras"]').click()
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo3').click()
     await expect(page.locator('#companhia')).toBeVisible()
-    // só existe o jogador por omissão: não chega para começar
+    await expect(page.locator('#compSub')).toHaveText('Escolhe 3 jogadores.')
+    // só existe o jogador por omissão: não chega para os 3, avisa e deixa escrever nomes
     await expect(page.locator('#quemLista button.jogador')).toHaveCount(1)
     await expect(page.locator('#quemLista')).toContainText('Jogador 1')
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 1 de 3')
+    await expect(page.locator('#quemAviso')).toBeVisible()
+    await expect(page.locator('#quemAviso')).toContainText('Faltam jogadores para 3')
     await expect(page.locator('#quemComecar')).toBeDisabled()
-    await expect(page.locator('#vivo')).toContainText('pelo menos dois jogadores')
+    await expect(page.locator('#vivo')).toContainText('Faltam jogadores para 3')
 
     // o 1.º nome dá nome ao jogador por omissão (em vez de criar um segundo «Jogador 1»)
     await page.locator('#quemNome').fill('Dora')
@@ -150,28 +154,51 @@ test.describe('Entrada (apresentação breve, nomes só ao abrir o jogo)', () =>
     await expect(page.locator('#quemLista')).toContainText('Dora')
     await expect(page.locator('#quemComecar')).toBeDisabled()
 
-    // o 2.º nome cria um jogador novo, já escolhido
+    // o 2.º nome cria um jogador novo, já escolhido (2 de 3)
     await page.locator('#quemNome').fill('Xavier')
     await page.locator('#quemAdd').click()
     await expect(page.locator('#quemLista button.jogador')).toHaveCount(2)
     await expect(page.locator('#quemLista button.jogador[aria-pressed="true"]')).toHaveCount(2)
-    await expect(page.locator('#quemComecar')).toBeEnabled()
-    await expect(page.locator('#vivo')).toHaveText('2 jogadores escolhidos')
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 2 de 3')
+    await expect(page.locator('#quemComecar')).toBeDisabled()
 
-    // os 4 de sistema ficam guardados; o campo continua aberto para extras até 10 (JGP-52)
+    // o 3.º nome fecha os 3 e o Começar ativa
     await page.locator('#quemNome').fill('Rita')
     await page.locator('#quemAdd').click()
+    await expect(page.locator('#quemLista button.jogador')).toHaveCount(3)
+    await expect(page.locator('#quemLista button.jogador[aria-pressed="true"]')).toHaveCount(3)
+    await expect(page.locator('#vivo')).toHaveText('3 jogadores escolhidos')
+    await expect(page.locator('#quemComecar')).toBeEnabled()
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 3 de 3')
+    await expect(page.locator('#quemAviso')).toBeHidden()
+
+    // os 4 de sistema ficam guardados; o 4.º nome (João) não entra na seleção (máximo 3)
     await page.locator('#quemNome').fill('João')
     await page.locator('#quemAdd').click()
     await expect(page.locator('#quemLista button.jogador')).toHaveCount(4)
+    await expect(page.locator('#quemLista button.jogador[aria-pressed="true"]')).toHaveCount(3)
+    await expect(page.locator('#vivo')).toHaveText('No máximo 3 jogadores.')
     await expect(page.locator('#quemConta')).toHaveText('4 de 10 jogadores')
     await expect(page.locator('#quemNovo')).toBeVisible()
-
-    // desmarcar 1 (fica 3) e começar
+    // e um 4.º escolhido é recusado (máximo = 3)
     await page.locator('#quemLista button.jogador').nth(3).click()
-    await expect(page.locator('#vivo')).toHaveText('3 jogadores escolhidos')
+    await expect(page.locator('#quemLista button.jogador[aria-pressed="true"]')).toHaveCount(3)
+    await expect(page.locator('#vivo')).toHaveText('No máximo 3 jogadores.')
+    // desmarcar um dos escolhidos deixa escolher outro (troca) e volta a ativar com 3
+    await page.locator('#quemLista button.jogador').nth(0).click()
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 2 de 3')
+    await expect(page.locator('#quemComecar')).toBeDisabled()
+    await page.locator('#quemLista button.jogador').nth(3).click()
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 3 de 3')
+    await expect(page.locator('#quemComecar')).toBeEnabled()
+
     await page.locator('#quemComecar').click()
     await expect(page.locator('#jogo')).toBeVisible()
+    await expect(page.locator('#placarJogo .placarItem')).toHaveCount(3)
+    await expect(page.locator('#placarJogo')).toContainText('Xavier')
+    await expect(page.locator('#placarJogo')).toContainText('Rita')
+    await expect(page.locator('#placarJogo')).toContainText('João')
+    await expect(page.locator('#placarJogo')).not.toContainText('Dora')
     const estado = await lerEstado(page)
     expect(estado.players.map((p) => p.name)).toEqual(['Dora', 'Xavier', 'Rita', 'João'])
   })
@@ -184,7 +211,7 @@ test.describe('Entrada (apresentação breve, nomes só ao abrir o jogo)', () =>
 
     // um nome comprido é cortado nas 12 letras
     await page.locator('#entrada a[href="#letras"]').click()
-    await page.locator('#modoSozinho').click()
+    await page.locator('#modo1').click()
     await expect(page.locator('#escolha')).toBeVisible()
     await expect(page.locator('#escolhaNome')).toHaveAttribute('maxlength', '12')
     await page.locator('#escolhaNome').fill('ABCDEFGHIJKLMNOPQRST')
@@ -201,7 +228,7 @@ test.describe('Entrada (apresentação breve, nomes só ao abrir o jogo)', () =>
     await page.goto('/', { waitUntil: 'load' })
     await expect(page.locator('#inicio')).toBeVisible()
     await page.locator('#entrada a[href="#letras"]').click()
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo2').click()
     await expect(page.locator('#companhia')).toBeVisible()
     await page.locator('#quemNome').fill('<b>Ana</b>')
     await page.locator('#quemAdd').click()
@@ -237,8 +264,8 @@ test.describe('Entrada (apresentação breve, nomes só ao abrir o jogo)', () =>
     await expect(page.locator('#entrada a[data-duelo]')).toHaveCount(0)
 
     await page.locator('#entrada a[href="#letras"]').click()
-    await expect(page.locator('#modo')).toContainText('Who is playing?')
-    await page.locator('#modoSozinho').click()
+    await expect(page.locator('#modo')).toContainText('How many players?')
+    await page.locator('#modo1').click()
     await expect(page.locator('#escolha')).toBeVisible()
     await expect(page.locator('#jogadores')).toContainText('Player 1')
     await expect(page.locator('#jogadores')).not.toContainText('Child')
@@ -254,7 +281,7 @@ test.describe('Entrada (apresentação breve, nomes só ao abrir o jogo)', () =>
     await gotoFirstRun(page, '?lang=en')
     await page.locator('#onbComecar').click()
     await page.locator('#entrada a[href="#letras"]').click()
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo2').click()
     await expect(page.locator('#companhia')).toBeVisible()
     await expect(page.locator('#quemLista')).toContainText('Player 1')
     await expect(page.locator('#quemAdd')).toHaveText('Add player')

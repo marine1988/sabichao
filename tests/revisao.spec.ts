@@ -161,20 +161,23 @@ test.describe('Revisão geral: textos, idiomas, endereços e demonstrações', (
     // ---- modo ----
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
-    await expect(page.locator('#modoH')).toHaveText('Who is playing?')
+    await expect(page.locator('#modoH')).toHaveText('How many players?')
     await expect(page.locator('#modoJogo')).toHaveText('Letter Hunt')
-    await expect(page.locator('#modoSozinho')).toContainText('Alone')
-    await expect(page.locator('#modoSozinho')).toContainText('1 player')
-    await expect(page.locator('#modoCompanhia')).toContainText('With company')
-    await expect(page.locator('#modoCompanhia')).toContainText('2 to 4 players')
+    await expect(page.locator('#modos button.modoBtn')).toHaveCount(4)
+    await expect(page.locator('#modo1')).toContainText('1 player')
+    await expect(page.locator('#modo1')).toContainText('Just one — playing alone')
+    await expect(page.locator('#modo2')).toContainText('2 players')
+    await expect(page.locator('#modo2')).toContainText('One against the other')
+    await expect(page.locator('#modo3')).toContainText('3 players')
+    await expect(page.locator('#modo4')).toContainText('4 players')
     await expect(page.locator('#modoVoltar')).toHaveText('Back to the start')
     await semPortugues('modo EN')
 
     // ---- companhia («Quem joga?») ----
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo2').click()
     await expect(page.locator('#companhia')).toBeVisible()
     await expect(page.locator('#compH')).toHaveText('Who is playing?')
-    await expect(page.locator('#compSub')).toHaveText('Choose 2 to 4 players.')
+    await expect(page.locator('#compSub')).toHaveText('Choose 2 players.')
     await expect(page.locator('#quemComecar')).toHaveText('Start')
     await expect(page.locator('#quemAdd')).toHaveText('Add player')
     await expect(page.locator('#quemNome')).toHaveAttribute('placeholder', 'Player name')
@@ -237,7 +240,7 @@ test.describe('Revisão geral: textos, idiomas, endereços e demonstrações', (
 
     // a jogar, mudar o hash para #duelo volta ao início e limpa o endereço
     await page.locator('#entrada a[href="#letras"]').click()
-    await page.locator('#modoSozinho').click()
+    await page.locator('#modo1').click()
     await page.locator('#jogadores button.jogador').first().click()
     await expect(page.locator('#jogo')).toBeVisible()
     expect(await page.evaluate(() => location.hash)).toBe('#letras')
@@ -287,7 +290,7 @@ test.describe('Revisão geral: textos, idiomas, endereços e demonstrações', (
     await expect(page.locator('#entrada a[href="#letras"]')).toContainText('Letter Hunt')
     // com os nomes por omissão, em inglês o nome é «Player N»
     await page.locator('#entrada a[href="#letras"]').click()
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo2').click()
     await expect(page.locator('#companhia')).toBeVisible()
     await expect(page.locator('#quemLista')).toContainText('Player 1')
     await expect(page.locator('#quemLista')).toContainText('Player 2')

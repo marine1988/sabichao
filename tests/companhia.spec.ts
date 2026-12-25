@@ -112,25 +112,29 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     await expect(page.locator('#entrada a[href="#duelo"]')).toHaveCount(0)
   })
 
-  test('tocar num jogo abre o ecrã de modo e «Sozinho» entra no jogo como antes', async ({ page }) => {
+  test('tocar num jogo abre «Quantos jogadores?» (1–4) e «1 jogador» entra no jogo como o antigo sozinho', async ({ page }) => {
     await duasCriancas(page)
 
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
-    await expect(page.locator('#modoH')).toHaveText('Quem vai jogar?')
+    await expect(page.locator('#modoH')).toHaveText('Quantos jogadores?')
     await expect(page.locator('#modoJogo')).toHaveText('Caça às Letras')
-    await expect(page.locator('#modoSozinho')).toContainText('Sozinho')
-    await expect(page.locator('#modoSozinho')).toContainText('1 jogador')
-    await expect(page.locator('#modoCompanhia')).toContainText('Com companhia')
-    await expect(page.locator('#modoCompanhia')).toContainText('2 a 4 jogadores')
-    // só dois botões no ecrã de modo: Sozinho e Com companhia
-    await expect(page.locator('#modos button.modoBtn')).toHaveCount(2)
+    // quatro opções de quantidade: 1, 2, 3 e 4 jogadores
+    await expect(page.locator('#modos button.modoBtn')).toHaveCount(4)
+    await expect(page.locator('#modo1')).toContainText('1 jogador')
+    await expect(page.locator('#modo1')).toContainText('Só um — joga sozinho')
+    await expect(page.locator('#modo2')).toContainText('2 jogadores')
+    await expect(page.locator('#modo2')).toContainText('Um contra o outro')
+    await expect(page.locator('#modo3')).toContainText('3 jogadores')
+    await expect(page.locator('#modo3')).toContainText('Cada um por si')
+    await expect(page.locator('#modo4')).toContainText('4 jogadores')
+    await expect(page.locator('#modo4')).toContainText('Grupo cheio')
     await expect(page.locator('#modoContas')).toHaveCount(0)
-    await expect(page.locator('#vivo')).toHaveText('Quem vai jogar?')
-    expect((await falado(page)).join(' | ')).toContain('Quem vai jogar?')
+    await expect(page.locator('#vivo')).toHaveText('Quantos jogadores?')
+    expect((await falado(page)).join(' | ')).toContain('Quantos jogadores?')
 
-    // «Sozinho» com duas crianças pergunta primeiro qual delas joga
-    await page.locator('#modoSozinho').click()
+    // «1 jogador» com duas crianças pergunta primeiro qual delas joga
+    await page.locator('#modo1').click()
     await expect(page.locator('#escolha')).toBeVisible()
     await expect(page.locator('#escolhaJogo')).toHaveText('Caça às Letras')
     await expect(page.locator('#jogadores button.jogador')).toHaveCount(2)
@@ -160,18 +164,31 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
 
       await page.locator('#entrada a[href="#letras"]').click()
       await expect(page.locator('#modo')).toBeVisible()
-      await page.locator('#modoCompanhia').click()
+      await page.locator('#modo2').click()
       await expect(page.locator('#companhia')).toBeVisible()
       await expect(page.locator('#compH')).toHaveText('Quem joga?')
-      await expect(page.locator('#compSub')).toHaveText('Escolhe de 2 a 4 jogadores.')
-      // as duas crianças vêm selecionadas; tentar tirar uma é recusado (mínimo 2)
+      await expect(page.locator('#compSub')).toHaveText('Escolhe 2 jogadores.')
+      // as duas crianças vêm escolhidas (2 de 2); tirar uma desativa o Começar
       const jogadores = page.locator('#quemLista .quemJogador')
       await expect(jogadores).toHaveCount(2)
       await expect(jogadores.nth(0)).toHaveAttribute('aria-pressed', 'true')
       await expect(jogadores.nth(1)).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 2 de 2')
+      await expect(page.locator('#quemComecar')).toBeEnabled()
       await jogadores.nth(0).click()
-      await expect(jogadores.nth(0)).toHaveAttribute('aria-pressed', 'true')
-      await expect(page.locator('#vivo')).toHaveText('É preciso escolher pelo menos 2 jogadores.')
+      await expect(jogadores.nth(0)).toHaveAttribute('aria-pressed', 'false')
+      await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 1 de 2')
+      await expect(page.locator('#vivo')).toHaveText('1 jogador escolhido')
+      await expect(page.locator('#quemComecar')).toBeDisabled()
+      // com 1 escolhido, tentar tirar o outro é recusado (mínimo 2 para começar)
+      await jogadores.nth(1).click()
+      await expect(jogadores.nth(1)).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.locator('#vivo')).toHaveText('É preciso escolher exatamente 2 jogadores.')
+      await expect(page.locator('#quemComecar')).toBeDisabled()
+      // volta a escolher o Xavier: 2 de 2 e Começar ativa
+      await jogadores.nth(0).click()
+      await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 2 de 2')
+      await expect(page.locator('#vivo')).toHaveText('2 jogadores escolhidos')
       await expect(page.locator('#quemComecar')).toBeEnabled()
 
       await page.locator('#quemComecar').click()
@@ -275,7 +292,7 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     },
   )
 
-  test('com 4 crianças registadas: escolher 2, 3 e 4 (mín. 2/máx. 4), placar com todos e nomes anunciados', async ({
+  test('com 4 crianças registadas: 2, 3 e 4 jogadores no ecrã de modo, troca de escolhidos, placar com todos e nomes anunciados', async ({
     page,
   }) => {
     await duasCriancas(page)
@@ -296,10 +313,10 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     expect(est.players).toHaveLength(4)
     expect(est.players.map((p: { name: string }) => p.name)).toEqual(['Xavier', 'Maria', 'Rita', 'João'])
 
-    const irPara = async () => {
+    const irPara = async (n: 2 | 3 | 4) => {
       await page.locator('#entrada a[href="#letras"]').click()
       await expect(page.locator('#modo')).toBeVisible()
-      await page.locator('#modoCompanhia').click()
+      await page.locator(`#modo${n}`).click()
       await expect(page.locator('#companhia')).toBeVisible()
     }
     const voltarACasa = async () => {
@@ -308,46 +325,56 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
       await page.locator('#menuVoltar').click()
       await expect(page.locator('#inicio')).toBeVisible()
     }
-
-    // ---- 2 selecionados: tira Rita e João; tentar tirar mais é recusado ----
-    await irPara()
     const jogadores = page.locator('#quemLista .quemJogador')
+    const escolhidos = page.locator('#quemLista .quemJogador[aria-pressed="true"]')
+
+    // ---- 2 jogadores: Xavier e Maria já escolhidos; tirar um desativa, e troca-se ----
+    await irPara(2)
     await expect(jogadores).toHaveCount(4)
-    // com 4 registados vêm todos selecionados (máximo 4)
-    for (let i = 0; i < 4; i++) await expect(jogadores.nth(i)).toHaveAttribute('aria-pressed', 'true')
-    await jogadores.nth(2).click()
-    await expect(jogadores.nth(2)).toHaveAttribute('aria-pressed', 'false')
-    await expect(page.locator('#vivo')).toHaveText('3 jogadores escolhidos')
-    await jogadores.nth(3).click()
-    await expect(jogadores.nth(3)).toHaveAttribute('aria-pressed', 'false')
-    await expect(page.locator('#vivo')).toHaveText('2 jogadores escolhidos')
-    // mínimo 2: clicar num dos dois selecionados não o tira
-    await jogadores.nth(0).click()
+    await expect(escolhidos).toHaveCount(2)
     await expect(jogadores.nth(0)).toHaveAttribute('aria-pressed', 'true')
     await expect(jogadores.nth(1)).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.locator('#vivo')).toHaveText('É preciso escolher pelo menos 2 jogadores.')
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 2 de 2')
+    await expect(page.locator('#quemComecar')).toBeEnabled()
+    // tirar o Xavier: fica 1 de 2 e o Começar desativa
+    await jogadores.nth(0).click()
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 1 de 2')
+    await expect(page.locator('#quemComecar')).toBeDisabled()
+    // com 1 escolhido, clicar no outro é recusado (mínimo 2 para começar)
+    await jogadores.nth(1).click()
+    await expect(jogadores.nth(1)).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#vivo')).toHaveText('É preciso escolher exatamente 2 jogadores.')
+    // escolher a Rita (troca): fica Maria + Rita, 2 de 2, Começar ativa
+    await jogadores.nth(2).click()
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 2 de 2')
+    await expect(page.locator('#quemComecar')).toBeEnabled()
+    // clicar no João com 2 escolhidos é recusado (máximo = 2)
+    await jogadores.nth(3).click()
+    await expect(jogadores.nth(3)).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('#vivo')).toHaveText('No máximo 2 jogadores.')
     await expect(page.locator('#quemComecar')).toBeEnabled()
     await page.locator('#quemComecar').click()
     await expect(page.locator('#jogo')).toBeVisible()
     await expect(page.locator('#placarJogo .placarItem')).toHaveCount(2)
-    await expect(page.locator('#placarJogo')).toContainText('Xavier')
     await expect(page.locator('#placarJogo')).toContainText('Maria')
-    await expect(page.locator('#placarJogo')).not.toContainText('Rita')
+    await expect(page.locator('#placarJogo')).toContainText('Rita')
+    await expect(page.locator('#placarJogo')).not.toContainText('Xavier')
     await expect(page.locator('#placarJogo')).not.toContainText('João')
-    await expect(page.locator('#quem')).toContainText('Xavier')
-    await expect(page.locator('#vivo')).toContainText('Vez do Xavier')
-    expect((await falado(page)).join(' | ')).toContain('Vez do Xavier')
-    await responderCompanhia(page, 'letras', false)
     await expect(page.locator('#quem')).toContainText('Maria')
     await expect(page.locator('#vivo')).toContainText('Vez da Maria')
     expect((await falado(page)).join(' | ')).toContain('Vez da Maria')
+    await responderCompanhia(page, 'letras', false)
+    await expect(page.locator('#quem')).toContainText('Rita')
+    await expect(page.locator('#vivo')).toContainText('Vez da Rita')
+    expect((await falado(page)).join(' | ')).toContain('Vez da Rita')
     await voltarACasa()
 
-    // ---- 3 selecionados: tira só João ----
-    await irPara()
+    // ---- 3 jogadores: Xavier, Maria e Rita já escolhidos; o João fica de fora ----
+    await irPara(3)
     await expect(jogadores).toHaveCount(4)
-    await jogadores.nth(3).click()
-    await expect(page.locator('#vivo')).toHaveText('3 jogadores escolhidos')
+    await expect(escolhidos).toHaveCount(3)
+    await expect(jogadores.nth(3)).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 3 de 3')
     await page.locator('#quemComecar').click()
     await expect(page.locator('#jogo')).toBeVisible()
     await expect(page.locator('#placarJogo .placarItem')).toHaveCount(3)
@@ -369,10 +396,11 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     }
     await voltarACasa()
 
-    // ---- 4 selecionados: todos no placar e todos anunciados por voz ----
-    await irPara()
+    // ---- 4 jogadores: todos no placar e todos anunciados por voz ----
+    await irPara(4)
     await expect(jogadores).toHaveCount(4)
-    for (let i = 0; i < 4; i++) await expect(jogadores.nth(i)).toHaveAttribute('aria-pressed', 'true')
+    await expect(escolhidos).toHaveCount(4)
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 4 de 4')
     await expect(page.locator('#quemComecar')).toBeEnabled()
     await page.locator('#quemComecar').click()
     await expect(page.locator('#jogo')).toBeVisible()
@@ -658,19 +686,23 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     // ecrã de modo em inglês
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
-    await expect(page.locator('#modoH')).toHaveText('Who is playing?')
+    await expect(page.locator('#modoH')).toHaveText('How many players?')
     await expect(page.locator('#modoJogo')).toHaveText('Letter Hunt')
-    await expect(page.locator('#modoSozinho')).toContainText('Alone')
-    await expect(page.locator('#modoCompanhia')).toContainText('With company')
-    await expect(page.locator('#modos button.modoBtn')).toHaveCount(2)
-    await expect(page.locator('#vivo')).toHaveText('Who is playing?')
-    expect((await falado(page)).join(' | ')).toContain('Who is playing?')
+    await expect(page.locator('#modo1')).toContainText('1 player')
+    await expect(page.locator('#modo1')).toContainText('Just one — playing alone')
+    await expect(page.locator('#modo2')).toContainText('2 players')
+    await expect(page.locator('#modo2')).toContainText('One against the other')
+    await expect(page.locator('#modo3')).toContainText('3 players')
+    await expect(page.locator('#modo4')).toContainText('4 players')
+    await expect(page.locator('#modos button.modoBtn')).toHaveCount(4)
+    await expect(page.locator('#vivo')).toHaveText('How many players?')
+    expect((await falado(page)).join(' | ')).toContain('How many players?')
 
     // escolha de jogadores em inglês
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo2').click()
     await expect(page.locator('#companhia')).toBeVisible()
     await expect(page.locator('#compH')).toHaveText('Who is playing?')
-    await expect(page.locator('#compSub')).toHaveText('Choose 2 to 4 players.')
+    await expect(page.locator('#compSub')).toHaveText('Choose 2 players.')
     await expect(page.locator('#quemComecar')).toHaveText('Start')
     await page.locator('#quemComecar').click()
     await expect(page.locator('#jogo')).toBeVisible()
@@ -712,54 +744,77 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     expect((await falado(page)).join(' | ')).toContain('Xavier wins!')
   })
 
-  test('«Quem joga?»: adicionar jogador até 4 guardados e extras até 10', async ({ page }) => {
+  test('«Quem joga?» com 4: adicionar até 4 guardados, extra até 10 e trocar um escolhido', async ({ page }) => {
     await duasCriancas(page)
     await page.locator('#entrada a[href="#letras"]').click()
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo4').click()
     await expect(page.locator('#companhia')).toBeVisible()
+    await expect(page.locator('#compSub')).toHaveText('Escolhe 4 jogadores.')
 
-    const add = page.locator('#quemAdd')
-    await expect(add).toBeVisible()
-    await expect(add).toHaveText('Adicionar jogador')
-    await expect(page.locator('#quemLista .quemJogador')).toHaveCount(2)
-    await expect(page.locator('#quemAdd')).toBeDisabled()
-
-    // escreve-se o nome de um jogador novo, já escolhido e selecionável
-    await page.locator('#quemNome').fill('Rita')
-    await page.locator('#quemAdd').click()
     const jogadores = page.locator('#quemLista .quemJogador')
+    const add = page.locator('#quemAdd')
+    await expect(page.locator('#quemLista .quemJogador')).toHaveCount(2)
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 2 de 4')
+    await expect(page.locator('#quemAviso')).toBeVisible()
+    await expect(page.locator('#quemAviso')).toContainText('Faltam jogadores para 4')
+    await expect(page.locator('#quemComecar')).toBeDisabled()
+    await expect(add).toBeDisabled()
+
+    // escreve-se o nome de um jogador novo: entra já escolhido (3 de 4)
+    await page.locator('#quemNome').fill('Rita')
+    await add.click()
     await expect(jogadores).toHaveCount(3)
     await expect(page.locator('#quemLista')).toContainText('Rita')
     await expect(jogadores.nth(2)).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.locator('#quemComecar')).toBeEnabled()
     await expect(jogadores.nth(2)).toBeFocused()
-    // dá para a retirar (fica com 2) e voltar a escolher (3)
-    await jogadores.nth(2).click()
-    await expect(jogadores.nth(2)).toHaveAttribute('aria-pressed', 'false')
-    await expect(page.locator('#quemComecar')).toBeEnabled()
-    await jogadores.nth(2).click()
-    await expect(jogadores.nth(2)).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 3 de 4')
+    await expect(page.locator('#vivo')).toHaveText('3 jogadores escolhidos')
+    await expect(page.locator('#quemComecar')).toBeDisabled()
 
-    const s3 = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null'), STATE_KEY)
-    expect(s3.players).toHaveLength(3)
-    expect(s3.players[2].name).toBe('Rita')
-
-    // o quarto jogador fica guardado (4 de sistema): o campo continua aberto para extras
+    // o 4.º jogador de sistema fecha os 4: o Começar ativa e o campo continua aberto para extras
     await page.locator('#quemNome').fill('João')
-    await page.locator('#quemAdd').click()
+    await add.click()
     await expect(jogadores).toHaveCount(4)
+    await expect(page.locator('#quemLista button.jogador[aria-pressed="true"]')).toHaveCount(4)
+    await expect(page.locator('#vivo')).toHaveText('4 jogadores escolhidos')
+    await expect(page.locator('#quemComecar')).toBeEnabled()
     await expect(page.locator('#quemNovo')).toBeVisible()
-    await expect(add).toBeVisible()
-    await expect(page.locator('#quemConta')).toHaveText('4 de 10 jogadores')
+    await expect(page.locator('#quemAviso')).toBeHidden()
+    const s4 = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null'), STATE_KEY)
+    expect(s4.players).toHaveLength(4)
+    expect(s4.players[2].name).toBe('Rita')
+
+    // um extra (5.º nome) entra no elenco mas não na seleção (máximo 4)
+    await page.locator('#quemNome').fill('Nuno')
+    await add.click()
+    await expect(jogadores).toHaveCount(5)
+    await expect(jogadores.nth(4)).toHaveAttribute('data-extra', '1')
+    await expect(jogadores.nth(4)).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('#quemConta')).toHaveText('5 de 10 jogadores')
+    await expect(page.locator('#vivo')).toHaveText('No máximo 4 jogadores.')
     await expect(page.locator('#quemComecar')).toBeEnabled()
 
-    // e o jogo começa com as 4 selecionadas
+    // trocar: retirar o 1.º desativa o Começar, escolher o extra volta a 4 de 4
+    await jogadores.nth(0).click()
+    await expect(jogadores.nth(0)).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 3 de 4')
+    await expect(page.locator('#quemComecar')).toBeDisabled()
+    await jogadores.nth(4).click()
+    await expect(jogadores.nth(4)).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 4 de 4')
+    await expect(page.locator('#quemComecar')).toBeEnabled()
+
     await page.locator('#quemComecar').click()
     await expect(page.locator('#jogo')).toBeVisible()
     await expect(page.locator('#placarJogo .placarItem')).toHaveCount(4)
+    await expect(page.locator('#placarJogo')).toContainText('Maria')
+    await expect(page.locator('#placarJogo')).toContainText('Rita')
+    await expect(page.locator('#placarJogo')).toContainText('João')
+    await expect(page.locator('#placarJogo')).toContainText('Nuno')
+    await expect(page.locator('#placarJogo')).not.toContainText('Xavier')
   })
 
-  test('com 1 criança: «Com companhia» abre «Quem joga?» com o campo de novo jogador', async ({
+  test('com 1 criança: «2 jogadores» abre «Quem joga?» com aviso e campo de novo jogador', async ({
     page,
   }) => {
     await stubVoz(page)
@@ -767,17 +822,22 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     await completarOnb(page, { n: 1, nomes: ['Rita'], sexos: ['f'] })
 
     await page.locator('#entrada a[href="#letras"]').click()
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo2').click()
     await expect(page.locator('#companhia')).toBeVisible()
     await expect(page.locator('#quemLista .quemJogador')).toHaveCount(1)
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 1 de 2')
     await expect(page.locator('#quemComecar')).toBeDisabled()
     await expect(page.locator('#quemAdd')).toBeVisible()
-    await expect(page.locator('#vivo')).toContainText('pelo menos dois jogadores')
+    await expect(page.locator('#quemAviso')).toBeVisible()
+    await expect(page.locator('#quemAviso')).toContainText('Faltam jogadores para 2')
+    await expect(page.locator('#vivo')).toContainText('Faltam jogadores para 2')
 
     // escrever o nome do segundo jogador desbloqueia o Começar
     await page.locator('#quemNome').fill('Xavier')
     await page.locator('#quemAdd').click()
     await expect(page.locator('#quemLista .quemJogador')).toHaveCount(2)
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 2 de 2')
+    await expect(page.locator('#quemAviso')).toBeHidden()
     await expect(page.locator('#quemComecar')).toBeEnabled()
     await page.locator('#quemComecar').click()
     await expect(page.locator('#jogo')).toBeVisible()
@@ -830,7 +890,7 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     await expect(page.locator('#inicio')).toBeVisible()
 
     await page.locator('#entrada a[href="#letras"]').click()
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo2').click()
     await expect(page.locator('#companhia')).toBeVisible()
     await expect(page.locator('#quemLista')).toContainText('Player 1')
     await expect(page.locator('#quemAdd')).toHaveText('Add player')
@@ -849,7 +909,7 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     )
   })
 
-  test('ecrã de modo: os 14 jogos têm exatamente dois botões, sem «Contas»/«Sums»/«Duelo» (PT e EN)', async ({
+  test('ecrã de modo: os 14 jogos têm exatamente quatro botões (1–4 jogadores), sem «Contas»/«Sums»/«Duelo» (PT e EN)', async ({
     page,
   }) => {
     await duasCriancas(page)
@@ -859,11 +919,13 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
       for (const g of GAMES) {
         await page.locator(`#entrada a[href="#${g.id}"]`).click()
         await expect(page.locator('#modo')).toBeVisible()
-        // exatamente os dois modos: Sozinho e Com companhia
-        await expect(page.locator('#modos button')).toHaveCount(2)
-        await expect(page.locator('#modos button.modoBtn')).toHaveCount(2)
-        await expect(page.locator('#modoSozinho')).toBeVisible()
-        await expect(page.locator('#modoCompanhia')).toBeVisible()
+        // exatamente as quatro quantidades: 1, 2, 3 e 4 jogadores
+        await expect(page.locator('#modos button')).toHaveCount(4)
+        await expect(page.locator('#modos button.modoBtn')).toHaveCount(4)
+        await expect(page.locator('#modo1')).toBeVisible()
+        await expect(page.locator('#modo2')).toBeVisible()
+        await expect(page.locator('#modo3')).toBeVisible()
+        await expect(page.locator('#modo4')).toBeVisible()
         await expect(page.locator('#modoContas')).toHaveCount(0)
         const texto = await page.locator('body').innerText()
         expect(texto, `${lingua}: «Contas/Sums/Duelo» à vista no modo de ${g.pt}`).not.toMatch(
@@ -885,13 +947,14 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     await percorrer('EN')
   })
 
-  test('«Quem joga?» com 3 crianças: 3 escolhidas, descer até 2 e não abaixo, começar com 3', async ({
+  test('«Quem joga?» com 3: 3 já escolhidas; tirar uma desativa, não desce a 1 e começa com 3', async ({
     page,
   }) => {
     await tresCriancas(page)
     await page.locator('#entrada a[href="#letras"]').click()
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo3').click()
     await expect(page.locator('#companhia')).toBeVisible()
+    await expect(page.locator('#compSub')).toHaveText('Escolhe 3 jogadores.')
 
     const jogadores = page.locator('#quemLista .quemJogador')
     await expect(jogadores).toHaveCount(3)
@@ -899,23 +962,27 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
       await expect(jogadores.nth(i)).toHaveAttribute('aria-pressed', 'true')
     }
     await expect(page.locator('#quemAdd')).toBeVisible()
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 3 de 3')
     await expect(page.locator('#quemComecar')).toBeEnabled()
 
-    // tira uma: ficam 2
+    // tira uma: ficam 2 de 3 e o Começar desativa
     await jogadores.nth(2).click()
     await expect(jogadores.nth(2)).toHaveAttribute('aria-pressed', 'false')
     await expect(page.locator('#vivo')).toHaveText('2 jogadores escolhidos')
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 2 de 3')
+    await expect(page.locator('#quemComecar')).toBeDisabled()
 
-    // não deixa descer abaixo de 2
+    // não deixa descer abaixo de 2 (é preciso 3 para começar)
     await jogadores.nth(0).click()
     await expect(jogadores.nth(0)).toHaveAttribute('aria-pressed', 'true')
     await expect(jogadores.nth(1)).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.locator('#vivo')).toHaveText('É preciso escolher pelo menos 2 jogadores.')
-    await expect(page.locator('#quemComecar')).toBeEnabled()
+    await expect(page.locator('#vivo')).toHaveText('É preciso escolher exatamente 3 jogadores.')
+    await expect(page.locator('#quemComecar')).toBeDisabled()
 
     // volta a escolher a terceira e começa com 3
     await jogadores.nth(2).click()
     await expect(page.locator('#vivo')).toHaveText('3 jogadores escolhidos')
+    await expect(page.locator('#quemComecar')).toBeEnabled()
     await page.locator('#quemComecar').click()
     await expect(page.locator('#jogo')).toBeVisible()
     await expect(page.locator('#placarJogo .placarItem')).toHaveCount(3)
@@ -933,9 +1000,9 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     await expect(page.locator('#pais')).toBeHidden()
     await expect(page.locator('#inicio')).toBeVisible()
 
-    // a criança acrescentada no painel aparece já em «Quem joga?», selecionada e selecionável
+    // a criança acrescentada no painel aparece já em «Quem joga?» (3 de 3)
     await page.locator('#entrada a[href="#letras"]').click()
-    await page.locator('#modoCompanhia').click()
+    await page.locator('#modo3').click()
     await expect(page.locator('#companhia')).toBeVisible()
     const jogadores = page.locator('#quemLista .quemJogador')
     await expect(jogadores).toHaveCount(3)
@@ -944,8 +1011,10 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     await expect(page.locator('#quemAdd')).toBeVisible()
     await jogadores.nth(2).click()
     await expect(jogadores.nth(2)).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 2 de 3')
     await jogadores.nth(2).click()
     await expect(jogadores.nth(2)).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#quemEscolha')).toHaveText('Escolhidos: 3 de 3')
   })
 
   for (const g of JOGOS_SEM_MEMORIA) {
@@ -969,7 +1038,7 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
 
       await page.locator(`#entrada a[href="#${g.id}"]`).click()
       await expect(page.locator('#modo')).toBeVisible()
-      await page.locator('#modoCompanhia').click()
+      await page.locator('#modo4').click()
       await expect(page.locator('#companhia')).toBeVisible()
       await expect(page.locator('#quemLista .quemJogador')).toHaveCount(4)
       await expect(page.locator('#quemAdd')).toBeVisible()
@@ -1006,7 +1075,7 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     await tresCriancas(page)
     const nomes = ['Xavier', 'Maria', 'Rita']
     const vezes = ['Vez do Xavier', 'Vez da Maria', 'Vez da Rita']
-    await startCompanhia(page, 'contar')
+    await startCompanhia(page, 'contar', 3)
     await expect(page.locator('#placarJogo .placarItem')).toHaveCount(3)
     await expect(page.locator('#placarJogo .placarNome')).toHaveText(nomes)
 
@@ -1053,7 +1122,7 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     page,
   }) => {
     await quatroCriancas(page)
-    await startCompanhia(page, 'letras')
+    await startCompanhia(page, 'letras', 4)
     await expect(page.locator('#placarJogo .placarItem')).toHaveCount(4)
     await expect(page.locator('#placarJogo .placarNome')).toHaveText(NOMES4)
 
@@ -1234,7 +1303,7 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
 
     await page.locator('#entrada a[href="#letras"]').click()
     await expect(page.locator('#modo')).toBeVisible()
-    await page.locator('#modoSozinho').click()
+    await page.locator('#modo1').click()
     await expect(page.locator('#escolha')).toBeVisible()
     await expect(page.locator('#escolhaJogo')).toHaveText('Caça às Letras')
     const jogadores = page.locator('#jogadores button.jogador')

@@ -630,7 +630,7 @@ test.describe('Painel dos pais', () => {
 
     // a sessão seguinte tem 6 estrelas e o Xavier joga no nível fixo 2
     await page.locator('#entrada a[href="#letras"]').click()
-    await page.locator('#modoSozinho').click()
+    await page.locator('#modo1').click()
     await expect(page.locator('#escolha')).toBeVisible()
     await page.locator('#jogadores button.jogador').first().click()
     await expect(page.locator('#jogo')).toBeVisible()

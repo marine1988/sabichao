@@ -313,11 +313,11 @@ test.describe('Setas, OK e Voltar', () => {
     // OK (Enter) no cartão focado: ecrã de modo já com o foco em «Sozinho»
     await page.keyboard.press('Enter')
     await expect(page.locator('#modo')).toBeVisible()
-    await expect(page.locator('#modoSozinho')).toBeFocused()
+    await expect(page.locator('#modo1')).toBeFocused()
     await page.keyboard.press('ArrowDown')
-    await expect(page.locator('#modoCompanhia')).toBeFocused()
+    await expect(page.locator('#modo2')).toBeFocused()
     await page.keyboard.press('ArrowUp')
-    await expect(page.locator('#modoSozinho')).toBeFocused()
+    await expect(page.locator('#modo1')).toBeFocused()
     await page.keyboard.press('Enter')
 
     // escolher quem joga: foco no 1.º jogador; OK abre o jogo e a ronda foca a 1.ª opção
@@ -340,6 +340,15 @@ test.describe('Setas, OK e Voltar', () => {
 
     const ops = page.locator('#opcoes .carta')
     await expect(ops.first()).toBeFocused()
+    // espera que a animação de entrada dos cartões (chega, 0,38s + atraso por cartão) acabe
+    // para a grelha medida em baixo ser a geometria final (senão as setas podem falhar)
+    await page.evaluate(() =>
+      Promise.all(
+        Array.from(document.querySelectorAll('#opcoes .carta')).flatMap((e) =>
+          e.getAnimations().map((a) => a.finished.catch(() => {})),
+        ),
+      ),
+    )
 
     // onde está a resposta certa e como é a grelha (colunas pela 1.ª linha)
     const grelha = await page.evaluate(() => {
@@ -413,7 +422,7 @@ test.describe('Setas, OK e Voltar', () => {
     await expect(page.locator('#companhia')).toBeVisible()
     await teclaVoltar(page, 'BrowserBack', 461)
     await expect(page.locator('#modo')).toBeVisible()
-    await expect(page.locator('#modoSozinho')).toBeFocused()
+    await expect(page.locator('#modo1')).toBeFocused()
     await page.keyboard.press('Escape')
     await expect(page.locator('#inicio')).toBeVisible()
 
@@ -442,9 +451,9 @@ test.describe('Setas, OK e Voltar', () => {
     await expect(page.locator('#modo')).toBeVisible()
     const modo = await alcancaveis(page)
     expect(modo.falta, 'modo').toEqual([])
-    expect(modo.total).toBe(3)
+    expect(modo.total).toBe(5)
 
-    await focar(page, '#modoSozinho')
+    await focar(page, '#modo1')
     await page.keyboard.press('Enter')
     await expect(page.locator('#escolha')).toBeVisible()
     const escolha = await alcancaveis(page)

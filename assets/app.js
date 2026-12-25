@@ -400,13 +400,19 @@ const ui={
   faixaH:'Idade das crianças',
   faixaP:'Cada criança tem a sua idade. Muda o ponto de partida da dificuldade; cada jogo continua a subir e a descer sozinho.',
   duelFaltam:'Para jogar com companhia são precisos pelo menos dois jogadores. Escreve o nome de outro jogador e toca em «Adicionar jogador».',
-  /* Escolha de modo (jogo -> modo) */
-  modoH:'Quem vai jogar?',modoSozinho:'Sozinho',modoSozinhoP:'1 jogador',
-  modoCompanhia:'Com companhia',modoCompanhiaP:'2 a 4 jogadores',
+  /* Escolha de quantidade (jogo -> quantos jogadores?) e de quem joga */
+  modoH:'Quantos jogadores?',
+  modo1:'1 jogador',modo1P:'Só um — joga sozinho',
+  modo2:'2 jogadores',modo2P:'Um contra o outro',
+  modo3:'3 jogadores',modo3P:'Cada um por si',
+  modo4:'4 jogadores',modo4P:'Grupo cheio',
   quemSoH:'Quem joga sozinho?',
-  compH:'Quem joga?',compSub:'Escolhe de 2 a 4 jogadores.',compComecar:'Começar',
-  compMin:'É preciso escolher pelo menos 2 jogadores.',compMax:'No máximo 4 jogadores.',
+  compH:'Quem joga?',compSub:n=>'Escolhe '+n+' jogadores.',compComecar:'Começar',
+  compMin:n=>'É preciso escolher exatamente '+n+' jogadores.',
+  compMax:n=>'No máximo '+n+' jogadores.',
   compSel:n=>n===1?'1 jogador escolhido':n+' jogadores escolhidos',
+  compEscolha:(k,n)=>'Escolhidos: '+k+' de '+n,
+  compFaltam:n=>'Faltam jogadores para '+n+'. Escreve o nome de um jogador novo e toca em «Adicionar jogador».',
   voltarBtn:'Voltar',nivelAtual:(L,mx)=>'Nível '+L+' de '+mx,
   tvDica:'Usa as setas do comando para escolher, OK para entrar e Voltar para sair.',
   remover:'Remover',removerConf:'Confirmar: remover?',
@@ -841,13 +847,19 @@ const ui={
   faixaH:'Children\u2019s age',
   faixaP:'Each child has their own age. It changes the starting difficulty; each game still goes up and down by itself.',
   duelFaltam:'Playing with company needs at least two players. Type another player’s name and tap “Add player”.',
-  /* Mode choice (game -> mode) */
-  modoH:'Who is playing?',modoSozinho:'Alone',modoSozinhoP:'1 player',
-  modoCompanhia:'With company',modoCompanhiaP:'2 to 4 players',
+  /* How many players (game -> how many?) and who plays */
+  modoH:'How many players?',
+  modo1:'1 player',modo1P:'Just one — playing alone',
+  modo2:'2 players',modo2P:'One against the other',
+  modo3:'3 players',modo3P:'Every player for themselves',
+  modo4:'4 players',modo4P:'Full group',
   quemSoH:'Who is playing alone?',
-  compH:'Who is playing?',compSub:'Choose 2 to 4 players.',compComecar:'Start',
-  compMin:'Choose at least 2 players.',compMax:'At most 4 players.',
+  compH:'Who is playing?',compSub:n=>'Choose '+n+' players.',compComecar:'Start',
+  compMin:n=>'Choose exactly '+n+' players.',
+  compMax:n=>'At most '+n+' players.',
   compSel:n=>n===1?'1 player chosen':n+' players chosen',
+  compEscolha:(k,n)=>'Chosen: '+k+' of '+n,
+  compFaltam:n=>'Not enough players for '+n+'. Type a new player’s name and tap “Add player”.',
   voltarBtn:'Back',nivelAtual:(L,mx)=>'Level '+L+' of '+mx,
   tvDica:'Use the remote arrows to choose, OK to enter and Back to leave.',
   remover:'Remove',removerConf:'Confirm: remove?',
@@ -1829,7 +1841,7 @@ function renderHome(){
   GIDS.forEach(k=>{const b=gameCard(k,'a');b.href='#'+k;
     b.addEventListener('click',e=>{e.preventDefault();openModo(k)});box.append(b)});
 }
-/* Ecrã de modo: escolher o jogo leva primeiro a «Quem vai jogar?» (sozinho ou com companhia) */
+/* Ecrã de modo: escolher o jogo pergunta primeiro quantos jogadores vão jogar (1–4) */
 function openModo(k,silent){
   if(!GIDS.includes(k))k='letras';
   pararPrefetch();quiet();G=null;TOK++;PEND=k;
@@ -1837,7 +1849,7 @@ function openModo(k,silent){
   tema(k);setHash(k);
   $('modoJogo').textContent=meta(k).nome;
   show('modo');
-  try{$('modoSozinho').focus({preventScroll:true})}catch(e){}
+  try{$('modo1').focus({preventScroll:true})}catch(e){}
   if(!silent)say(P.ui.modoH);
 }
 /* Há lugar para mais um jogador no elenco (sistema + extras, até 10)? */
@@ -1897,16 +1909,24 @@ $('escolhaNovo').addEventListener('submit',e=>{
   if(i<0)return;
   CUR=i;startGame(PEND||S.lastGame||'letras');
 });
-/* Escolha de quem joga no modo companhia (2 a 4 jogadores, misturando sistema e extras) */
-function openQuem(aviso){
+/* Escolha de quem joga com N jogadores (2 a 4): abre já com N escolhidos (os primeiros
+   do elenco: sistema e extras); máximo = N; tirar um só é permitido enquanto sobram
+   pelo menos N-1 (permite trocar) e o Começar só ativa com exatamente N. */
+function openQuem(n,aviso){
   quiet();
   const k=PEND||S.lastGame||'letras';
-  QUEM={jogo:k,sel:new Set(S.players.map((_,i)=>i))};
+  const alvo=Math.max(2,Math.min(4,+(n|0)||2));
+  const lista=elenco();
+  const sel=new Set();
+  for(let i=0;i<Math.min(alvo,lista.length);i++)sel.add(i);
+  QUEM={jogo:k,n:alvo,sel};
   $('compH').textContent=P.ui.compH;
+  $('compSub').textContent=P.ui.compSub(alvo);
   $('quemNome').value='';
   renderQuem();
   show('companhia');
-  say(P.ui.compH+'. '+(aviso||P.ui.compSub));
+  const dica=lista.length<alvo?P.ui.compFaltam(alvo):P.ui.compSub(alvo);
+  say(P.ui.compH+'. '+(aviso?aviso+' '+dica:dica));
   try{($('quemComecar').disabled?$('quemNome'):$('quemComecar')).focus({preventScroll:true})}catch(e){}
 }
 function renderQuem(){
@@ -1928,20 +1948,24 @@ function renderQuem(){
   const pode=podeJogadorNovo();
   $('quemConta').textContent=P.ui.elencoConta(lista.length,ELENCO_MAX);
   $('quemLimite').hidden=pode;
-  $('quemComecar').disabled=QUEM.sel.size<2;
+  $('quemEscolha').textContent=P.ui.compEscolha(QUEM.sel.size,QUEM.n);
+  $('quemAviso').textContent=P.ui.compFaltam(QUEM.n);
+  $('quemAviso').hidden=lista.length>=QUEM.n;
+  $('quemComecar').disabled=QUEM.sel.size!==QUEM.n;
   $('quemNovo').hidden=!pode;
   quemForm();
 }
 function quemForm(){const inp=$('quemNome');$('quemAdd').disabled=!inp.value.trim()}
 $('quemNome').addEventListener('input',quemForm);
-/* acrescenta o jogador escrito no campo e deixa-o escolhido (se ainda houver lugar nos 4) */
+/* acrescenta o jogador escrito no campo e deixa-o escolhido (se ainda houver lugar nos N) */
 function addJogadorQuem(){
   if(!QUEM)return;
   const i=novoJogadorNoPicker($('quemNome').value);
   if(i<0)return;
   $('quemNome').value='';
-  if(QUEM.sel.size<4){QUEM.sel.add(i);$('vivo').textContent=P.ui.compSel(QUEM.sel.size)}
-  else $('vivo').textContent=P.ui.compMax;
+  const n=QUEM.n;
+  if(QUEM.sel.size<n){QUEM.sel.add(i);$('vivo').textContent=P.ui.compSel(QUEM.sel.size)}
+  else $('vivo').textContent=P.ui.compMax(n);
   renderQuem();
   const b=$('quemLista').querySelector('[data-jogador="'+i+'"]');
   if(b)b.focus({preventScroll:true});
@@ -1949,11 +1973,12 @@ function addJogadorQuem(){
 $('quemNovo').addEventListener('submit',e=>{e.preventDefault();addJogadorQuem()});
 function toggleQuem(i){
   if(!QUEM)return;
+  const n=QUEM.n;
   if(QUEM.sel.has(i)){
-    if(QUEM.sel.size<=2){$('vivo').textContent=P.ui.compMin;return}
+    if(QUEM.sel.size<n){$('vivo').textContent=P.ui.compMin(n);return}
     QUEM.sel.delete(i);
   }else{
-    if(QUEM.sel.size>=4){$('vivo').textContent=P.ui.compMax;return}
+    if(QUEM.sel.size>=n){$('vivo').textContent=P.ui.compMax(n);return}
     QUEM.sel.add(i);
   }
   renderQuem();
@@ -1961,10 +1986,8 @@ function toggleQuem(i){
   if(b)b.focus({preventScroll:true});
   $('vivo').textContent=P.ui.compSel(QUEM.sel.size);
 }
-$('modoSozinho').addEventListener('click',()=>chooseGame(PEND||S.lastGame||'letras'));
-$('modoCompanhia').addEventListener('click',()=>{
-  openQuem(S.players.length<2?P.ui.duelFaltam:'');
-});
+$('modo1').addEventListener('click',()=>chooseGame(PEND||S.lastGame||'letras'));
+[2,3,4].forEach(n=>$('modo'+n).addEventListener('click',()=>openQuem(n)));
 $('modoVoltar').addEventListener('click',goHome);
 $('quemVoltar').addEventListener('click',()=>openQuemVoltar());
 function openQuemVoltar(){
@@ -1973,7 +1996,9 @@ function openQuemVoltar(){
 }
 $('quemComecar').addEventListener('click',()=>{
   if(!QUEM)return;
-  const jog=Array.from(QUEM.sel).sort((a,b)=>a-b).slice(0,4);
+  const n=QUEM.n;
+  if(QUEM.sel.size!==n)return;
+  const jog=Array.from(QUEM.sel).sort((a,b)=>a-b).slice(0,n);
   if(jog.length<2)return;
   const jogo=QUEM.jogo;
   QUEM=null;
