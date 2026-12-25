@@ -49,7 +49,7 @@ for (const [w, h] of SIZES) {
   // 3. um jogo novo (Memória) abre com tabuleiro
   await page.locator('#entrada a[href="#memoria"]').click()
   await page.locator('#modo').waitFor({ state: 'visible' })
-  await page.locator('#modoSozinho').click()
+  await page.locator('#modo1').click()
   await page.locator('#escolha').waitFor({ state: 'visible' })
   await page.locator('#jogadores button.jogador').first().click()
   await page.locator('#jogo').waitFor({ state: 'visible' })
@@ -65,7 +65,7 @@ for (const [w, h] of SIZES) {
   for (const id of NOVOS) {
     await page.locator(`#entrada a[href="#${id}"]`).click()
     await page.locator('#modo').waitFor({ state: 'visible' })
-    await page.locator('#modoSozinho').click()
+    await page.locator('#modo1').click()
     await page.locator('#escolha').waitFor({ state: 'visible' })
     await page.locator('#jogadores button.jogador').first().click()
     await page.locator('#jogo').waitFor({ state: 'visible' })
@@ -79,14 +79,17 @@ for (const [w, h] of SIZES) {
     await page.locator('#inicio').waitFor({ state: 'visible' })
   }
 
-  // 4. ecrã de modo: só dois botões (Sozinho e Com companhia) e a companhia abre
+  // 4. ecrã de modo: quatro botões (1/2/3/4 jogadores) e a companhia abre em 2
   await page.locator('#entrada a[href="#letras"]').click()
   await page.locator('#modo').waitFor({ state: 'visible' })
   const modos = await page.locator('#modos button.modoBtn').count()
-  if (modos !== 2) problemas.push(`${tag} ecrã de modo com ${modos} botões (esperava 2)`)
+  if (modos !== 4) problemas.push(`${tag} ecrã de modo com ${modos} botões (esperava 4)`)
+  for (const n of [1, 2, 3, 4]) {
+    if (!(await page.locator(`#modo${n}`).count())) problemas.push(`${tag} falta #modo${n}`)
+  }
   if (await page.locator('#modoContas').count()) problemas.push(`${tag} ainda tem #modoContas`)
   await page.screenshot({ path: `${OUT}/live-sabichao-modo-${tag}.png` })
-  await page.locator('#modoCompanhia').click()
+  await page.locator('#modo2').click()
   await page.locator('#companhia').waitFor({ state: 'visible', timeout: 15_000 })
   // o nome do segundo jogador escreve-se aqui mesmo, no ecrã de quem joga; o primeiro
   // nome pode apenas baptizar o jogador por omissão (continua a ser 1), por isso
