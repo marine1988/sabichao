@@ -36,7 +36,7 @@
   var PADRAO={
     onboarding:'#onbComecar',
     inicio:'#entrada a',
-    modo:'#modoSozinho',
+    modo:'#modo1',
     escolha:'#jogadores button.jogador',
     companhia:'#quemComecar',
     menu:'#jogos button',

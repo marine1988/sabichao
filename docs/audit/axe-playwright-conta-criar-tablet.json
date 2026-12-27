@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-25T05:33:40.413Z",
+  "timestamp": "2026-12-27T13:35:05.429Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -14304,7 +14304,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-memoria-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-memoria-0\">",
           "target": [
             "#dif-memoria-0"
           ]
@@ -14324,7 +14324,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-memoria-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-memoria-1\">",
           "target": [
             "#dif-memoria-1"
           ]
@@ -15385,7 +15385,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-memoria-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-memoria-0\">",
           "target": [
             "#dif-memoria-0"
           ]
@@ -15403,7 +15403,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-memoria-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-memoria-1\">",
           "target": [
             "#dif-memoria-1"
           ]
@@ -16288,7 +16288,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-memoria-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-memoria-0\">",
           "target": [
             "#dif-memoria-0"
           ]
@@ -16313,7 +16313,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-memoria-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-memoria-1\">",
           "target": [
             "#dif-memoria-1"
           ]
@@ -17154,7 +17154,7 @@
             }
           ],
           "impact": null,
-          "html": "<ol><li>4 pares</li><li>6 pares</li><li>8 pares</li></ol>",
+          "html": "<ol><li>4 pares</li><li>6 pares</li><li>8 pares</li><li>9 pares</li><li>10 pares</li></ol>",
           "target": [
             ".bloco:nth-child(7) > ol"
           ]
@@ -17769,6 +17769,42 @@
           "html": "<li>8 pares</li>",
           "target": [
             ".bloco:nth-child(7) > ol > li:nth-child(3)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>9 pares</li>",
+          "target": [
+            ".bloco:nth-child(7) > ol > li:nth-child(4)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>10 pares</li>",
+          "target": [
+            ".bloco:nth-child(7) > ol > li:nth-child(5)"
           ]
         },
         {
@@ -19803,6 +19839,42 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-memoria-0 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-memoria-0 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
           "target": [
             "#dif-memoria-1 > option[value=\"0\"]"
@@ -19860,6 +19932,42 @@
           "html": "<option value=\"3\">Sempre no nível 3</option>",
           "target": [
             "#dif-memoria-1 > option[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-memoria-1 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-memoria-1 > option[value=\"5\"]"
           ]
         },
         {
@@ -22715,7 +22823,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-memoria-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-memoria-0\">",
           "target": [
             "#dif-memoria-0"
           ]
@@ -22764,7 +22872,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-memoria-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-memoria-1\">",
           "target": [
             "#dif-memoria-1"
           ]

@@ -60,14 +60,69 @@ function formaDesenho(id, cor) {
   if (id === 'quadrado') return '<rect x="12" y="12" width="76" height="76" rx="6" fill="' + cor + '" ' + TRACO + '/>';
   if (id === 'retangulo') return '<rect x="5" y="27" width="90" height="46" rx="6" fill="' + cor + '" ' + TRACO + '/>';
   if (id === 'triangulo') return '<path d="M50 10 93 86 7 86Z" fill="' + cor + '" ' + TRACO + '/>';
+  if (id === 'losango') return '<path d="M50 8 92 50 50 92 8 50Z" fill="' + cor + '" ' + TRACO + '/>';
+  if (id === 'pentagono') return '<path d="M50 7 91 37 75 85 25 85 9 37Z" fill="' + cor + '" ' + TRACO + '/>';
+  if (id === 'hexagono') return '<path d="M50 8 86 29 86 71 50 92 14 71 14 29Z" fill="' + cor + '" ' + TRACO + '/>';
+  if (id === 'oval') return '<ellipse cx="50" cy="50" rx="43" ry="27" fill="' + cor + '" ' + TRACO + '/>';
   return '<path d="M50 6 62 36 94 40 70 61 77 93 50 75 23 93 30 61 6 40 38 36Z" fill="' + cor + '" ' + TRACO + '/>';
 }
 function formaSVG(id, cor, rot, esc) {
   var t = rot || esc ? ' transform="translate(50 50) rotate(' + (rot || 0) + ') scale(' + (esc || 1) + ') translate(-50 -50)"' : '';
   return '<svg class="forma" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g' + t + '>' + formaDesenho(id, cor) + '</g></svg>';
 }
+var FORMA_NIVEIS = [{
+  formas: 3,
+  opcoes: 3,
+  cor: 0,
+  rot: 0,
+  esc: [1, 1]
+}, {
+  formas: 5,
+  opcoes: 3,
+  cor: 0,
+  rot: 0,
+  esc: [1, 1]
+}, {
+  formas: 5,
+  opcoes: 4,
+  cor: 1,
+  rot: 30,
+  esc: [.64, .88]
+}, {
+  formas: 9,
+  opcoes: 4,
+  cor: 1,
+  rot: 34,
+  esc: [.6, .88]
+}, {
+  formas: 9,
+  opcoes: 5,
+  cor: 1,
+  rot: 44,
+  esc: [.56, .88],
+  parecidas: 1
+}];
+var CORES_FORMA = ['#FFD479', '#2EC4B6', '#FF8A6B', '#8FD8FF', '#C4A7FF', '#7BE3A6', '#FF9ECF', '#FFB86B'];
+var FORMA_PARES = {
+  circulo: ['oval'],
+  oval: ['circulo'],
+  quadrado: ['retangulo', 'losango'],
+  retangulo: ['quadrado', 'losango'],
+  losango: ['quadrado', 'retangulo'],
+  triangulo: ['pentagono', 'estrela'],
+  pentagono: ['hexagono', 'triangulo'],
+  hexagono: ['pentagono', 'oval'],
+  estrela: ['pentagono', 'triangulo']
+};
+function formaRot(id, max) {
+  if (!max) return 0;
+  var r = pick([-max, -Math.round(max * .6), 0, Math.round(max * .6), max]);
+  if ((id === 'quadrado' || id === 'losango') && Math.abs(Math.abs(r) - 45) < 14) return r > 0 ? 30 : -30;
+  return r;
+}
 var MEMPT = [['🍎', 'maçã'], ['⚽', 'bola'], ['🐟', 'peixe'], ['⭐', 'estrela'], ['🚗', 'carro'], ['🍌', 'banana'], ['🦆', 'pato'], ['🌸', 'flor'], ['🎈', 'balão'], ['🍓', 'morango'], ['🐱', 'gato'], ['🌙', 'lua'], ['🐻', 'urso'], ['🚀', 'foguete'], ['🍇', 'uva'], ['☀️', 'sol']];
 var MEMEN = [['🍎', 'apple'], ['⚽', 'ball'], ['🐟', 'fish'], ['⭐', 'star'], ['🚗', 'car'], ['🍌', 'banana'], ['🦆', 'duck'], ['🌸', 'flower'], ['🎈', 'balloon'], ['🍓', 'strawberry'], ['🐱', 'cat'], ['🌙', 'moon'], ['🐻', 'bear'], ['🚀', 'rocket'], ['🍇', 'grapes'], ['☀️', 'sun']];
+var MEMPARS = [4, 6, 8, 9, 10];
 var LANG = 'pt',
   P = null,
   PRON = {},
@@ -165,7 +220,7 @@ function packPT() {
   var qt = function qt(n, o) {
     return gw(n, fem(o)) + ' ' + (n === 1 ? objs[o][0] : objs[o][1]);
   };
-  var FORM = [['circulo', 'círculo', 'o', '#FFD479'], ['quadrado', 'quadrado', 'o', '#2EC4B6'], ['triangulo', 'triângulo', 'o', '#FF8A6B'], ['retangulo', 'retângulo', 'o', '#8FD8FF'], ['estrela', 'estrela', 'a', '#C4A7FF']];
+  var FORM = [['circulo', 'círculo', 'o', '#FFD479'], ['quadrado', 'quadrado', 'o', '#2EC4B6'], ['triangulo', 'triângulo', 'o', '#FF8A6B'], ['retangulo', 'retângulo', 'o', '#8FD8FF'], ['estrela', 'estrela', 'a', '#C4A7FF'], ['losango', 'losango', 'o', '#7BE3A6'], ['pentagono', 'pentágono', 'o', '#FFB86B'], ['hexagono', 'hexágono', 'o', '#FF9ECF'], ['oval', 'oval', 'o', '#9BD1FF']];
   var PAL = [{
     p: 'pé',
     e: '👣',
@@ -1173,19 +1228,35 @@ function packPT() {
     faixaH: 'Idade das crianças',
     faixaP: 'Cada criança tem a sua idade. Muda o ponto de partida da dificuldade; cada jogo continua a subir e a descer sozinho.',
     duelFaltam: 'Para jogar com companhia são precisos pelo menos dois jogadores. Escreve o nome de outro jogador e toca em «Adicionar jogador».',
-    modoH: 'Quem vai jogar?',
-    modoSozinho: 'Sozinho',
-    modoSozinhoP: '1 jogador',
-    modoCompanhia: 'Com companhia',
-    modoCompanhiaP: '2 a 4 jogadores',
+    modoH: 'Quantos jogadores?',
+    modo1: '1 jogador',
+    modo1P: 'Só um — joga sozinho',
+    modo2: '2 jogadores',
+    modo2P: 'Um contra o outro',
+    modo3: '3 jogadores',
+    modo3P: 'Cada um por si',
+    modo4: '4 jogadores',
+    modo4P: 'Grupo cheio',
     quemSoH: 'Quem joga sozinho?',
     compH: 'Quem joga?',
-    compSub: 'Escolhe de 2 a 4 jogadores.',
+    compSub: function compSub(n) {
+      return 'Escolhe ' + n + ' jogadores.';
+    },
     compComecar: 'Começar',
-    compMin: 'É preciso escolher pelo menos 2 jogadores.',
-    compMax: 'No máximo 4 jogadores.',
+    compMin: function compMin(n) {
+      return 'É preciso escolher exatamente ' + n + ' jogadores.';
+    },
+    compMax: function compMax(n) {
+      return 'No máximo ' + n + ' jogadores.';
+    },
     compSel: function compSel(n) {
       return n === 1 ? '1 jogador escolhido' : n + ' jogadores escolhidos';
+    },
+    compEscolha: function compEscolha(k, n) {
+      return 'Escolhidos: ' + k + ' de ' + n;
+    },
+    compFaltam: function compFaltam(n) {
+      return 'Faltam jogadores para ' + n + '. Escreve o nome de um jogador novo e toca em «Adicionar jogador».';
     },
     voltarBtn: 'Voltar',
     nivelAtual: function nivelAtual(L, mx) {
@@ -1304,11 +1375,11 @@ function packPT() {
     },
     memoria: {
       nome: 'Memória',
-      niveis: ['4 pares', '6 pares', '8 pares']
+      niveis: ['4 pares', '6 pares', '8 pares', '9 pares', '10 pares']
     },
     formas: {
       nome: 'Formas',
-      niveis: ['Círculo, quadrado e triângulo', 'Juntam-se o retângulo e a estrela', 'Formas rodadas, em tamanhos diferentes']
+      niveis: ['Círculo, quadrado e triângulo', 'Juntam-se o retângulo e a estrela', 'Rodadas, tamanhos diferentes e uma só cor', 'Chegam o losango, o pentágono, o hexágono e o oval', 'Cinco opções e as formas mais parecidas']
     },
     palmas: {
       nome: 'Bater Palmas',
@@ -1349,6 +1420,7 @@ function packPT() {
     conf: {},
     letras0: ['A', 'E', 'I', 'O', 'U', 'M', 'P', 'B'],
     MEM: MEMPT,
+    MEMPARS: MEMPARS,
     FORM: FORM,
     PAL: PAL,
     PALN: PALN,
@@ -1443,7 +1515,7 @@ function packEN() {
   var ob = function ob(o) {
     return o === 'd-joaninha' ? uk() ? ['ladybird', 'ladybirds'] : ['ladybug', 'ladybugs'] : objs[o];
   };
-  var FORM = [['circulo', 'circle', 'the', '#FFD479'], ['quadrado', 'square', 'the', '#2EC4B6'], ['triangulo', 'triangle', 'the', '#FF8A6B'], ['retangulo', 'rectangle', 'the', '#8FD8FF'], ['estrela', 'star', 'the', '#C4A7FF']];
+  var FORM = [['circulo', 'circle', 'the', '#FFD479'], ['quadrado', 'square', 'the', '#2EC4B6'], ['triangulo', 'triangle', 'the', '#FF8A6B'], ['retangulo', 'rectangle', 'the', '#8FD8FF'], ['estrela', 'star', 'the', '#C4A7FF'], ['losango', 'diamond', 'the', '#7BE3A6'], ['pentagono', 'pentagon', 'the', '#FFB86B'], ['hexagono', 'hexagon', 'the', '#FF9ECF'], ['oval', 'oval', 'the', '#9BD1FF']];
   var PAL = [{
     p: 'sun',
     e: '☀️',
@@ -2566,19 +2638,35 @@ function packEN() {
     faixaH: "Children\u2019s age",
     faixaP: 'Each child has their own age. It changes the starting difficulty; each game still goes up and down by itself.',
     duelFaltam: 'Playing with company needs at least two players. Type another player’s name and tap “Add player”.',
-    modoH: 'Who is playing?',
-    modoSozinho: 'Alone',
-    modoSozinhoP: '1 player',
-    modoCompanhia: 'With company',
-    modoCompanhiaP: '2 to 4 players',
+    modoH: 'How many players?',
+    modo1: '1 player',
+    modo1P: 'Just one — playing alone',
+    modo2: '2 players',
+    modo2P: 'One against the other',
+    modo3: '3 players',
+    modo3P: 'Every player for themselves',
+    modo4: '4 players',
+    modo4P: 'Full group',
     quemSoH: 'Who is playing alone?',
     compH: 'Who is playing?',
-    compSub: 'Choose 2 to 4 players.',
+    compSub: function compSub(n) {
+      return 'Choose ' + n + ' players.';
+    },
     compComecar: 'Start',
-    compMin: 'Choose at least 2 players.',
-    compMax: 'At most 4 players.',
+    compMin: function compMin(n) {
+      return 'Choose exactly ' + n + ' players.';
+    },
+    compMax: function compMax(n) {
+      return 'At most ' + n + ' players.';
+    },
     compSel: function compSel(n) {
       return n === 1 ? '1 player chosen' : n + ' players chosen';
+    },
+    compEscolha: function compEscolha(k, n) {
+      return 'Chosen: ' + k + ' of ' + n;
+    },
+    compFaltam: function compFaltam(n) {
+      return 'Not enough players for ' + n + '. Type a new player’s name and tap “Add player”.';
     },
     voltarBtn: 'Back',
     nivelAtual: function nivelAtual(L, mx) {
@@ -2697,11 +2785,11 @@ function packEN() {
     },
     memoria: {
       nome: 'Memory',
-      niveis: ['4 pairs', '6 pairs', '8 pairs']
+      niveis: ['4 pairs', '6 pairs', '8 pairs', '9 pairs', '10 pairs']
     },
     formas: {
       nome: 'Shapes',
-      niveis: ['Circle, square and triangle', 'Rectangle and star join in', 'Turned shapes, different sizes']
+      niveis: ['Circle, square and triangle', 'Rectangle and star join in', 'Turned, different sizes and one colour', 'Diamond, pentagon, hexagon and oval join in', 'Five options and the most alike shapes']
     },
     palmas: {
       nome: 'Clap the Syllables',
@@ -2745,6 +2833,7 @@ function packEN() {
     },
     letras0: ['S', 'A', 'T', 'P', 'I', 'N', 'M', 'D'],
     MEM: MEMEN,
+    MEMPARS: MEMPARS,
     FORM: FORM,
     PAL: PAL,
     PALN: PALN,
@@ -2993,8 +3082,9 @@ function viraMem(b, item) {
       drawPlacar();
       if (mem.pares === mem.total) {
         mem.bloq = true;
+        var tok = G.tok;
         setTimeout(function () {
-          return memFim(y.b);
+          if (G && G.tok === tok) memFim(y.b);
         }, 700);
       } else {
         var n = nomeJ(CUR);
@@ -3003,8 +3093,9 @@ function viraMem(b, item) {
       }
     } else if (mem.pares === mem.total) {
       mem.bloq = true;
+      var _tok = G.tok;
       setTimeout(function () {
-        return memFim(y.b);
+        if (G && G.tok === _tok) memFim(y.b);
       }, 700);
     }
   } else {
@@ -3034,22 +3125,26 @@ function viraMem(b, item) {
 }
 function memFim(origem) {
   if (!G || G.game !== 'memoria' || !G.mem || G.locked) return;
+  G.locked = true;
   if (G.mode === 'companhia') {
-    G.locked = true;
-    disarm();
     festa(2, origem);
     return fimCompanhia();
   }
-  var first = G.tries === 0;
-  festa(first ? 2 : 0, origem);
-  G.locked = true;
+  var first = G.tries === 0,
+    tok = G.tok,
+    L0 = G.lv;
   disarm();
-  G.stars.push(first);
   score(first);
+  drawNivel();
+  G.stars.push(first);
   drawStars();
+  G.subiu = G.lv > L0;
+  festa(first ? Math.round(1 + 3 * (((gsAtual().fixed || gsAtual().level) - 1) / (GAMES.memoria.nv - 1))) : 0, origem);
   G.fimTitulo = P.m.memFim;
   G.fimFala = P.m.memFim;
-  endGame();
+  say(P.m.memFim).then(function () {
+    if (G && G.tok === tok) endGame();
+  });
 }
 var palmasHTML = function palmasHTML(n) {
   return '<span class="palmas" style="--n:' + n + '">' + Array.from({
@@ -3419,11 +3514,11 @@ var GAMES = {
   memoria: {
     icon: 'j-memoria',
     cor: ['#232B52', '#1B2242', '#101A2E', '#C4A7FF'],
-    nv: 3,
+    nv: MEMPARS.length,
     rondas: 1,
     round: function round(gs, level) {
       var u = P.ui,
-        npares = [4, 6, 8][level - 1],
+        npares = P.MEMPARS[level - 1],
         itens = sample(P.MEM, npares);
       G.key = 'mem';
       G.mem = {
@@ -3453,21 +3548,31 @@ var GAMES = {
   formas: {
     icon: 'j-formas',
     cor: ['#2B2740', '#221F35', '#171528', '#FFD479'],
-    nv: 3,
+    nv: FORMA_NIVEIS.length,
     round: function round(gs, level) {
       var m = P.m,
-        u = P.ui,
-        F = P.FORM;
-      var ativas = level === 1 ? F.slice(0, 3) : F;
-      var alvo = pick(ativas);
+        F = P.FORM,
+        n = FORMA_NIVEIS[level - 1];
+      var ativas = F.slice(0, n.formas),
+        alvo = pick(ativas);
       G.key = alvo[0];
-      var outras = sample(ativas.filter(function (x) {
+      var resto = ativas.filter(function (x) {
         return x[0] !== alvo[0];
-      }), level === 3 ? 3 : 2);
+      });
+      var cor = n.cor ? pick(CORES_FORMA) : 0;
+      var outras;
+      if (n.parecidas) {
+        var _perto = resto.filter(function (x) {
+          return (FORMA_PARES[alvo[0]] || []).indexOf(x[0]) >= 0;
+        });
+        outras = sample(_perto, Math.min(_perto.length, Math.round((n.opcoes - 1) / 2)));
+        outras = outras.concat(sample(resto.filter(function (x) {
+          return outras.indexOf(x) < 0;
+        }), n.opcoes - 1 - outras.length));
+      } else outras = sample(resto, n.opcoes - 1);
       shuffle([alvo].concat(outras)).forEach(function (s) {
-        var rot = level === 3 ? pick([-32, -18, 0, 18, 32]) : 0;
-        var esc = level === 3 ? pick([.62, .75, .88]) : 1;
-        var b = card(formaSVG(s[0], s[3], rot, esc), s[0] === alvo[0], s[0] === alvo[0] ? m.formasOk(alvo[2], alvo[1]) : m.formasNo(s[2], s[1], alvo[2], alvo[1]), s[1]);
+        var esc = n.esc[0] === 1 ? 1 : +(n.esc[0] + Math.random() * (n.esc[1] - n.esc[0])).toFixed(2);
+        var b = card(formaSVG(s[0], cor || s[3], formaRot(s[0], n.rot), esc), s[0] === alvo[0], s[0] === alvo[0] ? m.formasOk(alvo[2], alvo[1]) : m.formasNo(s[2], s[1], alvo[2], alvo[1]), s[1]);
         b.dataset.forma = s[0];
         b.classList.add('formaCarta');
         $('opcoes').append(b);
@@ -3475,7 +3580,13 @@ var GAMES = {
       $('opcoes').dataset.formas = ativas.map(function (x) {
         return x[0];
       }).join(' ');
-      G.prompt = level === 3 ? m.formasPrompt(alvo[2], alvo[1]) + ' ' + m.formasRodado : m.formasPrompt(alvo[2], alvo[1]);
+      G.prompt = m.formasPrompt(alvo[2], alvo[1]);
+      if (n.rot && !G.aviso[level]) {
+        G.aviso[level] = 1;
+        var nota = el('p', 'nota formaNota');
+        nota.textContent = m.formasRodado;
+        $('cena').append(nota);
+      }
     }
   },
   palmas: {
@@ -4517,7 +4628,7 @@ function openModo(k, silent) {
   $('modoJogo').textContent = meta(k).nome;
   show('modo');
   try {
-    $('modoSozinho').focus({
+    $('modo1').focus({
       preventScroll: true
     });
   } catch (e) {}
@@ -4602,20 +4713,25 @@ $('escolhaNovo').addEventListener('submit', function (e) {
   CUR = i;
   startGame(PEND || S.lastGame || 'letras');
 });
-function openQuem(aviso) {
+function openQuem(n, aviso) {
   quiet();
   var k = PEND || S.lastGame || 'letras';
+  var alvo = Math.max(2, Math.min(4, +(n | 0) || 2));
+  var lista = elenco();
+  var sel = new Set();
+  for (var i = 0; i < Math.min(alvo, lista.length); i++) sel.add(i);
   QUEM = {
     jogo: k,
-    sel: new Set(S.players.map(function (_, i) {
-      return i;
-    }))
+    n: alvo,
+    sel: sel
   };
   $('compH').textContent = P.ui.compH;
+  $('compSub').textContent = P.ui.compSub(alvo);
   $('quemNome').value = '';
   renderQuem();
   show('companhia');
-  say(P.ui.compH + '. ' + (aviso || P.ui.compSub));
+  var dica = lista.length < alvo ? P.ui.compFaltam(alvo) : P.ui.compSub(alvo);
+  say(P.ui.compH + '. ' + (aviso ? aviso + ' ' + dica : dica));
   try {
     ($('quemComecar').disabled ? $('quemNome') : $('quemComecar')).focus({
       preventScroll: true
@@ -4653,7 +4769,10 @@ function renderQuem() {
   var pode = podeJogadorNovo();
   $('quemConta').textContent = P.ui.elencoConta(lista.length, ELENCO_MAX);
   $('quemLimite').hidden = pode;
-  $('quemComecar').disabled = QUEM.sel.size < 2;
+  $('quemEscolha').textContent = P.ui.compEscolha(QUEM.sel.size, QUEM.n);
+  $('quemAviso').textContent = P.ui.compFaltam(QUEM.n);
+  $('quemAviso').hidden = lista.length >= QUEM.n;
+  $('quemComecar').disabled = QUEM.sel.size !== QUEM.n;
   $('quemNovo').hidden = !pode;
   quemForm();
 }
@@ -4667,10 +4786,11 @@ function addJogadorQuem() {
   var i = novoJogadorNoPicker($('quemNome').value);
   if (i < 0) return;
   $('quemNome').value = '';
-  if (QUEM.sel.size < 4) {
+  var n = QUEM.n;
+  if (QUEM.sel.size < n) {
     QUEM.sel.add(i);
     $('vivo').textContent = P.ui.compSel(QUEM.sel.size);
-  } else $('vivo').textContent = P.ui.compMax;
+  } else $('vivo').textContent = P.ui.compMax(n);
   renderQuem();
   var b = $('quemLista').querySelector('[data-jogador="' + i + '"]');
   if (b) b.focus({
@@ -4683,15 +4803,16 @@ $('quemNovo').addEventListener('submit', function (e) {
 });
 function toggleQuem(i) {
   if (!QUEM) return;
+  var n = QUEM.n;
   if (QUEM.sel.has(i)) {
-    if (QUEM.sel.size <= 2) {
-      $('vivo').textContent = P.ui.compMin;
+    if (QUEM.sel.size < n) {
+      $('vivo').textContent = P.ui.compMin(n);
       return;
     }
     QUEM.sel.delete(i);
   } else {
-    if (QUEM.sel.size >= 4) {
-      $('vivo').textContent = P.ui.compMax;
+    if (QUEM.sel.size >= n) {
+      $('vivo').textContent = P.ui.compMax(n);
       return;
     }
     QUEM.sel.add(i);
@@ -4703,11 +4824,13 @@ function toggleQuem(i) {
   });
   $('vivo').textContent = P.ui.compSel(QUEM.sel.size);
 }
-$('modoSozinho').addEventListener('click', function () {
+$('modo1').addEventListener('click', function () {
   return chooseGame(PEND || S.lastGame || 'letras');
 });
-$('modoCompanhia').addEventListener('click', function () {
-  openQuem(S.players.length < 2 ? P.ui.duelFaltam : '');
+[2, 3, 4].forEach(function (n) {
+  return $('modo' + n).addEventListener('click', function () {
+    return openQuem(n);
+  });
 });
 $('modoVoltar').addEventListener('click', goHome);
 $('quemVoltar').addEventListener('click', function () {
@@ -4720,9 +4843,11 @@ function openQuemVoltar() {
 }
 $('quemComecar').addEventListener('click', function () {
   if (!QUEM) return;
+  var n = QUEM.n;
+  if (QUEM.sel.size !== n) return;
   var jog = Array.from(QUEM.sel).sort(function (a, b) {
     return a - b;
-  }).slice(0, 4);
+  }).slice(0, n);
   if (jog.length < 2) return;
   var jogo = QUEM.jogo;
   QUEM = null;
@@ -5077,7 +5202,9 @@ function startGame(game) {
     last: null,
     tok: 0,
     count: 0,
-    okCard: null
+    okCard: null,
+    subiu: false,
+    aviso: {}
   };
   $('jogoTitulo').textContent = meta(game).nome;
   $('estrelas').hidden = false;
@@ -5171,7 +5298,8 @@ function startCompanhia(game, jog) {
     last: null,
     tok: 0,
     count: 0,
-    okCard: null
+    okCard: null,
+    aviso: {}
   };
   $('jogoTitulo').textContent = meta(game).nome;
   $('estrelas').hidden = true;
@@ -5362,7 +5490,7 @@ function score(first) {
   var gs = gsAtual(),
     mx = GAMES[G.game].nv,
     m = gs.m[G.key] || 0;
-  gs.m[G.key] = first ? Math.min(5, m + 1) : Math.max(0, m - 1);
+  if (G.game !== 'memoria') gs.m[G.key] = first ? Math.min(5, m + 1) : Math.max(0, m - 1);
   if (!gs.fixed) {
     if (first) {
       gs.up++;
@@ -5385,14 +5513,24 @@ function score(first) {
 function drawStars() {
   var box = $('estrelas');
   box.innerHTML = '';
-  for (var i = 0; i < rondasDe(G.game); i++) {
+  var total = G && G.game === 'memoria' && G.mode !== 'companhia' ? 3 : rondasDe(G.game);
+  for (var i = 0; i < total; i++) {
     var s = el('span');
     s.textContent = '★';
-    if (i < G.stars.length) s.className = G.stars[i] ? 'cheia' : 'meia';
+    if (i < Math.min(3, G.stars.length)) s.className = G.stars[i] ? 'cheia' : 'meia';
     box.append(s);
   }
 }
 function endGame() {
+  if (G && G.mode !== 'companhia' && G.game === 'memoria') {
+    var fim = G.fimTitulo || P.m.memFim,
+      estrelas = G.subiu ? [] : G.stars.slice();
+    startGame('memoria');
+    $('legenda').textContent = fim;
+    G.stars = estrelas;
+    drawStars();
+    return;
+  }
   var n = G.stars.filter(Boolean).length;
   G.tok = ++TOK;
   $('fimTitulo').textContent = G.fimTitulo || P.m.fimT(nomeJ(CUR));
@@ -5855,30 +5993,37 @@ var DEMOS = {
   },
   formas: function formas(level, step, cena) {
     return _asyncToGenerator(_regenerator().m(function _callee8() {
-      var m, F, alvo, outras, ops, mk, cAlvo, cOutras;
+      var m, n, F, alvo, cor, ops, cartas, cAlvo, cErrada, errada;
       return _regenerator().w(function (_context8) {
         while (1) switch (_context8.n) {
           case 0:
-            m = P.m, F = level >= 2 ? P.FORM : P.FORM.slice(0, 3), alvo = F[0], outras = F.slice(1);
+            m = P.m, n = FORMA_NIVEIS[level - 1], F = P.FORM.slice(0, n.formas), alvo = F[0];
+            cor = n.cor ? pick(CORES_FORMA) : 0;
             ops = el('div', 'opcoes');
-            mk = function mk(s) {
+            ops.dataset.n = String(n.opcoes);
+            cartas = shuffle([alvo].concat(sample(F.slice(1), n.opcoes - 1))).map(function (s) {
               var c = el('div', 'carta formaCarta');
-              c.innerHTML = formaSVG(s[0], s[3], 0, 1);
+              c.dataset.forma = s[0];
+              c.innerHTML = formaSVG(s[0], cor || s[3], formaRot(s[0], n.rot), n.esc[0] === 1 ? 1 : n.esc[1]);
+              ops.append(c);
               return c;
-            };
-            cAlvo = mk(alvo), cOutras = outras.map(mk);
-            shuffle([cAlvo].concat(cOutras)).forEach(function (c) {
-              return ops.append(c);
             });
-            ops.dataset.n = String(ops.children.length);
-            ops.style.gridTemplateColumns = 'repeat(' + ops.children.length + ',minmax(0,1fr))';
             cena.append(ops);
             _context8.n = 1;
             return step(m.formasPrompt(alvo[2], alvo[1]));
           case 1:
-            cOutras[0].classList.add('vista', 'no');
+            cAlvo = cartas.filter(function (c) {
+              return c.dataset.forma === alvo[0];
+            })[0];
+            cErrada = cartas.filter(function (c) {
+              return c.dataset.forma !== alvo[0];
+            })[0];
+            errada = F.filter(function (x) {
+              return x[0] === cErrada.dataset.forma;
+            })[0];
+            cErrada.classList.add('vista', 'no');
             _context8.n = 2;
-            return step(m.formasNo(outras[0][2], outras[0][1], alvo[2], alvo[1]));
+            return step(m.formasNo(errada[2], errada[1], alvo[2], alvo[1]));
           case 2:
             cAlvo.classList.add('vista', 'ok');
             _context8.n = 3;

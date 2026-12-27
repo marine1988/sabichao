@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-25T05:46:09.137Z",
+  "timestamp": "2026-12-27T13:47:43.459Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -3183,7 +3183,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p id=\"contaPergunta\">Para entrar, resolve: 5 × 6</p>",
+          "html": "<p id=\"contaPergunta\">Para entrar, resolve: 6 × 3</p>",
           "target": [
             "#contaPergunta"
           ]

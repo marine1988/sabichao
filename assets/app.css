@@ -245,7 +245,12 @@ button.obj{min-width:44px;min-height:44px}
 
 .opcoes{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,46vh,470px)}
 .opcoes[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,560px)}
-@media (min-aspect-ratio:5/4){.opcoes,.opcoes[data-n="3"]{width:min(46vw,74vh,520px)}}
+/* cinco opções (Formas, nível 5): três cartas na primeira fila e duas centradas na segunda */
+.opcoes[data-n="5"]{grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,560px)}
+.opcoes[data-n="5"] .carta{grid-column:span 2}
+.opcoes[data-n="5"] .carta:nth-child(4){grid-column:2/span 2}
+.opcoes[data-n="5"] .carta:nth-child(5){grid-column:4/span 2}
+@media (min-aspect-ratio:5/4){.opcoes,.opcoes[data-n="3"],.opcoes[data-n="5"]{width:min(46vw,74vh,520px)}}
 /* cartões de resposta: papel claro com um canto cortado, o oposto do cartão de menu */
 .carta{
   aspect-ratio:1;min-width:0;background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);border:0;border-radius:26px 8px 26px 8px;
@@ -256,7 +261,7 @@ button.obj{min-width:44px;min-height:44px}
 .carta:nth-child(even){border-radius:8px 26px 8px 26px}
 /* os cartões chegam um a um no início de cada ronda */
 .opcoes .carta{animation:chega .38s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i,0)*.09s)}
-.opcoes .carta:nth-child(2){--i:1}.opcoes .carta:nth-child(3){--i:2}.opcoes .carta:nth-child(4){--i:3}
+.opcoes .carta:nth-child(2){--i:1}.opcoes .carta:nth-child(3){--i:2}.opcoes .carta:nth-child(4){--i:3}.opcoes .carta:nth-child(5){--i:4}
 .carta .letra{font-size:clamp(30px,8vmin,56px);font-size:min(40cqw,96px)}
 .mini{display:grid;grid-template-columns:repeat(var(--c,5),auto);gap:2px;justify-content:center;font-size:clamp(11px,2.4vmin,17px);line-height:1.2}
 @supports (width:1cqw){.mini{grid-template-columns:repeat(var(--c,5),17cqw);gap:1cqw;font-size:13cqw}}
@@ -291,9 +296,14 @@ button.obj{min-width:44px;min-height:44px}
    A 58vh as quatro filas cabem e o rodapé continua à vista. */
 @media (min-aspect-ratio:5/4){.opcoes.memoria{width:min(100%,58vh)}}
 
-/* Formas: SVG desenhado em casa, sempre na mesma cor por forma. O certo e o errado ganham
-   uma marca desenhada (visto e cruz), para o feedback não depender só da cor. */
+/* Formas: SVG desenhado em casa (cor por forma até ao nível 2; do 3 em diante todas as
+   formas da ronda têm a mesma cor). O certo e o errado ganham uma marca desenhada (visto e
+   cruz), para o feedback não depender só da cor. */
 .formaCarta{position:relative}
+/* aviso das formas rodadas: aparece uma vez, na primeira ronda do nível, por cima das cartas;
+   não se repete em cada pergunta (a legenda diz só «Onde está…?») */
+.formaNota{max-width:34ch;margin:0;text-align:center;color:var(--luz);opacity:.9;font-family:var(--letras);
+  font-weight:600;font-size:clamp(13px,2vmin,17px);line-height:1.25;text-wrap:balance}
 .formaCarta .forma{width:76%;height:76%;display:block}
 .carta.no .forma{opacity:.4}
 .formaCarta.no{transform:scale(.9)}

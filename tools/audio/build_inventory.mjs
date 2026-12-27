@@ -37,8 +37,8 @@ function loadPacks() {
   const fim = src.indexOf('const PACKS={pt:packPT(),en:packEN()}');
   if (ini < 0 || fim < 0) throw new Error('não encontrei packPT()/packEN() em ' + APP);
   const memIni = src.indexOf('const MEMPT=');
-  const memFim = src.indexOf('];', src.indexOf('const MEMEN=')) + 2;
-  if (memIni < 0 || memFim < 2) throw new Error('não encontrei MEMPT/MEMEN em ' + APP);
+  const memFim = src.indexOf('];', src.indexOf('const MEMPARS=')) + 2;
+  if (memIni < 0 || memFim < 2) throw new Error('não encontrei MEMPT/MEMPARS em ' + APP);
   const sandbox = {
     APP_TAGLINE: 'Jogos para miúdos curiosos',
     navigator: { language: 'en-GB' }, // voz por omissão en-GB (P.fala): ladybird, não ladybug

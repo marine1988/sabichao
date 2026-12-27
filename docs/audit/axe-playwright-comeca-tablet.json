@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-25T05:33:27.640Z",
+  "timestamp": "2026-12-27T13:34:54.378Z",
   "url": "http://localhost:4173/#comeca",
   "toolOptions": {
     "runOnly": {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"guitarra\" data-som=\"g\" data-palavra=\"guitarra\"><span class=\"emoji\" aria-hidden=\"true\">🎸</span><span class=\"palavra\"><b>g</b>uitarra</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sol\" data-som=\"s\" data-palavra=\"sol\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
           "target": [
-            "button[aria-label=\"guitarra\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"bicicleta\" data-som=\"b\" data-palavra=\"bicicleta\"><span class=\"emoji\" aria-hidden=\"true\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"bicicleta\"]"
           ]
         },
         {
@@ -1147,9 +1147,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"raposa\"]"
           ]
         },
         {
@@ -1227,7 +1227,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: guitarra, laranja, rato. Qual começa como leão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: sol, bicicleta, raposa. Qual começa como rato?</div>",
           "target": [
             "#vivo"
           ]
@@ -1335,9 +1335,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"guitarra\" data-som=\"g\" data-palavra=\"guitarra\"><span class=\"emoji\" aria-hidden=\"true\">🎸</span><span class=\"palavra\"><b>g</b>uitarra</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sol\" data-som=\"s\" data-palavra=\"sol\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
           "target": [
-            "button[aria-label=\"guitarra\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -1353,9 +1353,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"bicicleta\" data-som=\"b\" data-palavra=\"bicicleta\"><span class=\"emoji\" aria-hidden=\"true\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"bicicleta\"]"
           ]
         },
         {
@@ -1371,9 +1371,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"raposa\"]"
           ]
         },
         {
@@ -1407,7 +1407,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: guitarra, laranja, rato. Qual começa como leão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: sol, bicicleta, raposa. Qual começa como rato?</div>",
           "target": [
             "#vivo"
           ]
@@ -1443,7 +1443,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: guitarra, laranja, rato. Qual começa como leão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: sol, bicicleta, raposa. Qual começa como rato?</div>",
           "target": [
             "#vivo"
           ]
@@ -2749,9 +2749,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🎸</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">☀️</span>",
           "target": [
-            "button[aria-label=\"guitarra\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"sol\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2781,9 +2781,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🍊</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🚲</span>",
           "target": [
-            "button[aria-label=\"laranja\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"bicicleta\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2813,9 +2813,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐭</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🦊</span>",
           "target": [
-            "button[aria-label=\"rato\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"raposa\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3145,9 +3145,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"guitarra\" data-som=\"g\" data-palavra=\"guitarra\"><span class=\"emoji\" aria-hidden=\"true\">🎸</span><span class=\"palavra\"><b>g</b>uitarra</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sol\" data-som=\"s\" data-palavra=\"sol\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
           "target": [
-            "button[aria-label=\"guitarra\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -3163,9 +3163,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"bicicleta\" data-som=\"b\" data-palavra=\"bicicleta\"><span class=\"emoji\" aria-hidden=\"true\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"bicicleta\"]"
           ]
         },
         {
@@ -3181,9 +3181,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"raposa\"]"
           ]
         },
         {
@@ -3217,7 +3217,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: guitarra, laranja, rato. Qual começa como leão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: sol, bicicleta, raposa. Qual começa como rato?</div>",
           "target": [
             "#vivo"
           ]
@@ -3253,7 +3253,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: guitarra, laranja, rato. Qual começa como leão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: sol, bicicleta, raposa. Qual começa como rato?</div>",
           "target": [
             "#vivo"
           ]
@@ -3303,7 +3303,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: guitarra, laranja, rato. Qual começa como leão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: sol, bicicleta, raposa. Qual começa como rato?</div>",
           "target": [
             "#vivo"
           ]
@@ -3481,9 +3481,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"guitarra\" data-som=\"g\" data-palavra=\"guitarra\"><span class=\"emoji\" aria-hidden=\"true\">🎸</span><span class=\"palavra\"><b>g</b>uitarra</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sol\" data-som=\"s\" data-palavra=\"sol\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
           "target": [
-            "button[aria-label=\"guitarra\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -3513,9 +3513,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"bicicleta\" data-som=\"b\" data-palavra=\"bicicleta\"><span class=\"emoji\" aria-hidden=\"true\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"bicicleta\"]"
           ]
         },
         {
@@ -3545,9 +3545,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"raposa\"]"
           ]
         },
         {
@@ -3609,7 +3609,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: guitarra, laranja, rato. Qual começa como leão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: sol, bicicleta, raposa. Qual começa como rato?</div>",
           "target": [
             "#vivo"
           ]
@@ -3717,9 +3717,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"guitarra\" data-som=\"g\" data-palavra=\"guitarra\"><span class=\"emoji\" aria-hidden=\"true\">🎸</span><span class=\"palavra\"><b>g</b>uitarra</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sol\" data-som=\"s\" data-palavra=\"sol\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
           "target": [
-            "button[aria-label=\"guitarra\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -3735,9 +3735,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"bicicleta\" data-som=\"b\" data-palavra=\"bicicleta\"><span class=\"emoji\" aria-hidden=\"true\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"bicicleta\"]"
           ]
         },
         {
@@ -3753,9 +3753,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"raposa\"]"
           ]
         },
         {
@@ -3789,7 +3789,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: guitarra, laranja, rato. Qual começa como leão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: sol, bicicleta, raposa. Qual começa como rato?</div>",
           "target": [
             "#vivo"
           ]
@@ -3951,9 +3951,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"guitarra\" data-som=\"g\" data-palavra=\"guitarra\"><span class=\"emoji\" aria-hidden=\"true\">🎸</span><span class=\"palavra\"><b>g</b>uitarra</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sol\" data-som=\"s\" data-palavra=\"sol\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
           "target": [
-            "button[aria-label=\"guitarra\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -3969,9 +3969,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"bicicleta\" data-som=\"b\" data-palavra=\"bicicleta\"><span class=\"emoji\" aria-hidden=\"true\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"bicicleta\"]"
           ]
         },
         {
@@ -3987,9 +3987,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"raposa\"]"
           ]
         },
         {
@@ -5020,9 +5020,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"guitarra\" data-som=\"g\" data-palavra=\"guitarra\"><span class=\"emoji\" aria-hidden=\"true\">🎸</span><span class=\"palavra\"><b>g</b>uitarra</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sol\" data-som=\"s\" data-palavra=\"sol\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
           "target": [
-            "button[aria-label=\"guitarra\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -5038,9 +5038,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"bicicleta\" data-som=\"b\" data-palavra=\"bicicleta\"><span class=\"emoji\" aria-hidden=\"true\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"bicicleta\"]"
           ]
         },
         {
@@ -5056,9 +5056,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"raposa\"]"
           ]
         },
         {
@@ -5328,7 +5328,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Ouve bem: guitarra, laranja, rato. Qual começa como leão?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Ouve bem: sol, bicicleta, raposa. Qual começa como rato?</p>",
           "target": [
             "#legenda"
           ],
@@ -5365,9 +5365,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"guitarra\" data-som=\"g\" data-palavra=\"guitarra\"><span class=\"emoji\" aria-hidden=\"true\">🎸</span><span class=\"palavra\"><b>g</b>uitarra</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sol\" data-som=\"s\" data-palavra=\"sol\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
           "target": [
-            "button[aria-label=\"guitarra\"]"
+            "button[aria-label=\"sol\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         },
@@ -5384,9 +5384,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"bicicleta\" data-som=\"b\" data-palavra=\"bicicleta\"><span class=\"emoji\" aria-hidden=\"true\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"bicicleta\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

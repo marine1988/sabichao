@@ -215,7 +215,8 @@ gravados, desaparece ao voltar ao início, limite aos 10 com aviso e campo fecha
 repetido não duplica, editar um jogador de sistema nas definições e extras ausentes do
 painel, PT/EN),
 **Memória** e **Formas** (`tests/novos-jogos.spec.ts`: pares iguais e diferentes,
-volta a virar aos 800 ms, teclado, níveis 1–3, formas rodadas, PT/EN e a
+volta a virar aos 800 ms, teclado, níveis 1–5, formas rodadas, mesma cor, formas novas,
+aviso das formas só uma vez, PT/EN e a
 demonstração da lâmpada), os seis jogos de apoio à aprendizagem
 (`tests/palmas.spec.ts`, `tests/comeca.spec.ts`, `tests/rimar.spec.ts`,
 `tests/ler.spec.ts`, `tests/pontinhos.spec.ts`, `tests/falta.spec.ts`: regras,
@@ -413,20 +414,38 @@ de cada jogador (`players[i].companhia`, últimos 10).
 
 ## Memória e Formas
 
-**Memória** (`#memoria`) é um tabuleiro de pares: **4 pares no nível 1, 6 no nível 2 e 8
-no nível 3**, com os desenhos que a casa já usa nas outras atividades. As cartas começam
-viradas para baixo; ao tocar, a carta vira e a voz diz o nome do objeto. Duas iguais ficam
-à vista (com um visto desenhado), duas diferentes voltam a virar ao fim de **800 ms**. No
-fim: *"Encontraste todos os pares!"* e o botão de jogar outra vez. Cada carta é um
-`<button>` com nome acessível (*"carta virada para baixo"* → *"maçã"*, depois
-*"maçã, par encontrado"*), por isso o jogo faz-se todo com o teclado.
+**Memória** (`#memoria`) é um tabuleiro de pares em **cinco níveis: 4, 6, 8, 9 e 10
+pares** (8 a 20 cartas), com os desenhos que a casa já usa nas outras atividades. As
+cartas começam viradas para baixo; ao tocar, a carta vira e a voz diz o nome do objeto.
+Duas iguais ficam à vista (com um visto desenhado), duas diferentes voltam a virar ao fim
+de **800 ms**. No fim do tabuleiro: *"Encontraste todos os pares!"*.
 
-**Formas** (`#formas`) mostra formas geométricas desenhadas em **SVG** (nunca emoji),
-sempre com a mesma cor por forma: no nível 1 são três (círculo, quadrado e triângulo), no
-nível 2 juntam-se o retângulo e a estrela, e no nível 3 há quatro opções, algumas
-**rodadas e em tamanhos diferentes**. A voz pergunta *"Onde está o triângulo?"*; o cartão
-certo ganha um visto e o errado uma cruz, ambos desenhados, além da frase de ajuda
-(*"Aí está o círculo. Procura o triângulo."*).
+**Em sozinho, o jogo sobe de dificuldade quando a criança ganha.** O tabuleiro é uma
+ronda só e, no fim, o jogo não mostra o ecrã final: abre logo o tabuleiro seguinte, já no
+nível que ela atingiu. Cada tabuleiro completo **sem erros** dá uma estrela (a barra de 3
+estrelas à cabeça mostra o caminho); à terceira estrela o nível sobe e o tabuleiro cresce
+(4 → 6 → 8 → 9 → 10 pares). Um tabuleiro completo **com erros** não conta para subir; dois
+tabuleiros seguidos com erros fazem o nível descer (no mínimo, o nível 1). O nível fica
+guardado por criança (`players[i].g.memoria`), como nos outros jogos.
+
+Em **companhia** o tabuleiro continua partilhado, ao nível mais baixo entre os jogadores
+(par encontrado = ponto e mantém a vez, falha passa ao seguinte) e o modo companhia não
+altera níveis nem progresso guardado.
+
+Cada carta é um `<button>` com nome acessível (*"carta virada para baixo"* → *"maçã"*,
+depois *"maçã, par encontrado"*), por isso o jogo faz-se todo com o teclado.
+
+**Formas** (`#formas`) mostra formas geométricas desenhadas em **SVG** (nunca emoji), em
+**cinco níveis**: no nível 1 são três (círculo, quadrado e triângulo, cada uma com a sua
+cor); no 2 juntam-se o retângulo e a estrela; no 3 as formas aparecem **rodadas e em
+tamanhos diferentes** e **todas da mesma cor** (a cor deixa de dar a resposta); no 4 entram
+o losango, o pentágono, o hexágono e o oval; no 5 há **cinco opções e parte das erradas
+são formas parecidas** com a certa (quadrado/retângulo/losango, círculo/oval…). A voz
+pergunta *"Onde está o triângulo?"*; o aviso *"Algumas formas podem estar rodadas ou em
+tamanhos diferentes."* aparece **uma vez, à entrada do nível** — fica fora da legenda e
+não se repete a cada pergunta. O cartão certo ganha um visto e o errado uma cruz, ambos
+desenhados, além da frase de ajuda (*"Aí está o círculo. Procura o triângulo."*). O
+quadrado e o losango evitam a zona dos 45° (onde ficariam iguais um ao outro).
 
 Nenhum dos dois depende só da cor: o estado das cartas é dito no nome acessível e
 anunciado na região `aria-live`, e as marcas de certo/errado são desenhos.

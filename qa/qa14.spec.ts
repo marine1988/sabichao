@@ -369,27 +369,63 @@ test.describe('QA completo JGP-55: 14 jogos × 4 modos × 4 ecrãs', () => {
             }
             rondas++
             if (g.id === 'memoria') {
-              // o tabuleiro só fecha ~0,7 s depois do último par
+              // o tabuleiro fecha ~0,7 s depois do último par (e fala "Encontraste todos os pares!").
+              // Em sozinho NÃO aparece o ecrã final: o tabuleiro seguinte começa logo; em
+              // companhia aparece o ranking (dueloFim).
               const restam = await page.evaluate(() => document.querySelectorAll('#opcoes .memCarta:not(.par)').length)
               if (restam === 0) {
-                await page.waitForFunction(
-                  () => {
-                    const jogo = document.getElementById('jogo')
-                    return !jogo || jogo.hidden
-                  },
-                  undefined,
-                  { timeout: 20_000 },
-                )
+                if (modo === 1) {
+                  await page.waitForFunction(
+                    () => {
+                      const cs = document.querySelectorAll<HTMLElement>('#opcoes .memCarta')
+                      const G = (0, eval)('G') as { locked: boolean; round: number } | null
+                      return !!G && !G.locked && cs.length > 0 && !cs[0].classList.contains('par')
+                    },
+                    undefined,
+                    { timeout: 20_000 },
+                  )
+                } else {
+                  await page.waitForFunction(
+                    () => {
+                      const jogo = document.getElementById('jogo')
+                      return !jogo || jogo.hidden
+                    },
+                    undefined,
+                    { timeout: 20_000 },
+                  )
+                }
               }
             } else {
               await esperarFimOuProxima(page, roundAntes)
             }
           }
-          expect(rondas, `${tag}: número de rondas`).toBe(g.id === 'memoria' ? 4 : modo === 1 ? 8 : 5 * modo)
+          // A memória em sozinho é uma série de tabuleiros (sem ecrã final): a QA joga-os até ao
+          // limite (12 tabuleiros a 4 pares = nível 3). Em companhia é 1 tabuleiro.
+          expect(rondas, `${tag}: número de rondas`).toBe(
+            g.id === 'memoria' ? (modo === 1 ? 12 : 4) : modo === 1 ? 8 : 5 * modo,
+          )
           totalRondas += rondas
 
           // ---- ecrã final ----
-          if (modo === 1) {
+          if (modo === 1 && g.id === 'memoria') {
+            // Memória em sozinho: sem ecrã final — no fim da série o jogo continua no
+            // tabuleiro seguinte. Confirma o ecrã de jogo (=hub) e volta ao início pela casa.
+            await expect(page.locator('#jogo')).toBeVisible()
+            await verificarEcra(page, 'jogo', `${tag} jogo`)
+            await dentro(page, '#opcoes > *', `${tag} opções`, 2)
+            const titulo = ((await page.locator('#legenda').textContent()) ?? '').trim()
+            expect(titulo.length, `${tag}: legenda do jogo`).toBeGreaterThan(3)
+            const estrelas = await page.locator('#estrelas span').count()
+            const fimShot = `${g.id}-m${modo}-fim.png`
+            await page.screenshot({ path: join(dir, fimShot) })
+            registos.push({ jogo: g.id, modo, rondas, tituloFim: titulo, r1, fim: fimShot, max: estrelas })
+            await page.locator('#casa').click()
+            await expect(page.locator('#menu')).toBeVisible()
+            await verificarEcra(page, 'menu', `${tag} menu`)
+            await dentro(page, '#jogos button.jogador', `${tag} menu jogos`, 14)
+            await page.locator('#menuVoltar').click({ noWaitAfter: true })
+            await expect(page.locator('#inicio')).toBeVisible()
+          } else if (modo === 1) {
             await expect(page.locator('#fim')).toBeVisible()
             await verificarEcra(page, 'fim', `${tag} fim`)
             await dentro(page, '#fim button', `${tag} fim botões`, 1)

@@ -74,7 +74,7 @@ const urlsDoParcial = (nome: string) =>
   new Set(Object.keys(PARCIAIS[nome]).map((h) => `assets/audio/pt/${h}.mp3`))
 
 const sha1 = (t: string) => createHash('sha1').update(t, 'utf8').digest('hex')
-const EMPTY = 6841 // frases únicas PT-PT do inventário
+const EMPTY = 6905 // frases únicas PT-PT do inventário
 
 const KEY_MUITO_BEM = sha1('Muito bem!')
 
@@ -443,7 +443,7 @@ test.describe('Biblioteca de áudio PT-PT', () => {
     expect(await falado(page), 'TTS do aparelho não deve ser chamado').toEqual([])
   })
 
-  test('em disco: 6 841 MP3 sem órfãos, amostra ≥20 mono 32 kbps, docs/audio.md com contagens', () => {
+  test('em disco: 6 905 MP3 sem órfãos, amostra ≥20 mono 32 kbps, docs/audio.md com contagens', () => {
     const dir = join(process.cwd(), 'assets', 'audio', 'pt')
     const emDisco = readdirSync(dir)
     const mp3 = emDisco.filter((f) => f.endsWith('.mp3'))
@@ -509,7 +509,7 @@ test.describe('Biblioteca de áudio PT-PT', () => {
     )
 
     const doc = readFileSync(join(process.cwd(), 'docs', 'audio.md'), 'utf8')
-    for (const marca of ['6 841', '110 433 888', '32 kbps', 'manifest.json', 'pt-PT-DuarteNeural']) {
+    for (const marca of ['6 905', '111 427 104', '32 kbps', 'manifest.json', 'pt-PT-DuarteNeural']) {
       expect(doc, `docs/audio.md contém «${marca}»`).toContain(marca)
     }
   })
@@ -729,7 +729,7 @@ test.describe('Biblioteca de áudio PT-PT', () => {
 
     await startGame(page, 'formas')
     const formas = urlsDoParcial('formas')
-    expect(formas.size, 'formas tem frases no manifest').toBe(35)
+    expect(formas.size, 'formas tem frases no manifest').toBe(99)
 
     // com o Audio em stub, os únicos pedidos de MP3 são os do prefetch (fetch sem Range)
     const mp3 = () =>
@@ -1045,7 +1045,7 @@ for (const f of readdirSync(EN_DIR).filter((x: string) => /^manifest\.[a-z]+\.js
     readFileSync(join(EN_DIR, f), 'utf8'),
   ) as Record<string, string>
 }
-const EMPTY_EN = 7432 // frases únicas EN do inventário
+const EMPTY_EN = 7496 // frases únicas EN do inventário
 const KEY_WELL_DONE = sha1('Well done!')
 const urlsDoParcialEN = (nome: string) =>
   new Set(Object.keys(PARCIAIS_EN[nome]).map((h) => `assets/audio/en/${h}.mp3`))
@@ -1079,12 +1079,12 @@ async function waitManifestEN(page: Page): Promise<void> {
 }
 
 test.describe('Biblioteca de áudio EN (JGP-47)', () => {
-  test('inventário EN: 7 432 frases únicas, manifest com sha1, 15 parciais que particionam o manifest', () => {
+  test('inventário EN: 7 496 frases únicas, manifest com sha1, 15 parciais que particionam o manifest', () => {
     expect(Object.keys(INVENTARIO_EN).length, '17 categorias').toBe(17)
     expect(
       Object.values(INVENTARIO_EN).reduce((a, l) => a + l.length, 0),
       'entradas com repetições entre categorias',
-    ).toBe(7479)
+    ).toBe(7543)
     expect(FRASES_EN.length, 'frases únicas EN').toBe(EMPTY_EN)
     // a BD tem de ter todas as letras/words: não pode perder jogos (14 categorias + fixas/voz)
     for (const cat of [
@@ -1182,7 +1182,7 @@ test.describe('Biblioteca de áudio EN (JGP-47)', () => {
     }
   })
 
-  test('em disco EN: 7 432 MP3 sem órfãos, amostra ≥20 mono 32 kbps 48 kHz, sem ficheiros inesperados', () => {
+  test('em disco EN: 7 496 MP3 sem órfãos, amostra ≥20 mono 32 kbps 48 kHz, sem ficheiros inesperados', () => {
     const emDisco = readdirSync(EN_DIR)
     const mp3 = emDisco.filter((f) => f.endsWith('.mp3'))
     expect(mp3.length, 'MP3 EN em disco = entradas do manifest').toBe(EMPTY_EN)

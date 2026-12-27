@@ -17,8 +17,8 @@ Contas e ranking (opcionais) usam a API de produção por HTTPS.
 | --- | --- |
 | **Flutter + WebView** (`flutter_inappwebview` 6.1.5) | Não se reescrevem os jogos: o site é a fonte de verdade. Um WebView sobre os assets do próprio APK garante o mesmo comportamento dos testes Playwright. |
 | **Servidor HTTP local** (`HttpServer` em `127.0.0.1`, porta aleatória) | O `file://` dá origem opaca (sem `localStorage` fiável, caminhos e `fetch` diferentes). Com `http://127.0.0.1:<porta>/` os caminhos relativos, o `localStorage` (`caca-letras-v1`) e o service worker funcionam como no site, e nada sai do aparelho. O servidor só escuta no loopback e serve exclusivamente os ficheiros embutidos em `assets/web/` (sem travessia de diretórios; testado). |
-| **Cópia dos assets em `android-app/assets/web/`** | O `pubspec` do Flutter só embute ficheiros dentro do pacote. `tool/sync_web_assets.py` copia `index.html`, `manifest.webmanifest`, `sw.js` e `assets/**` do site (incluindo os 6 841 MP3 PT e os 7 432 MP3 EN e os manifests por idioma/jogo) e tem modo `--check` (usado num teste) para apanhar cópias dessincronizadas. |
-| **Biblioteca de áudio embutida** | `pubspec.yaml` lista também `assets/web/assets/audio/pt/` e `assets/web/assets/audio/en/` — o Flutter não desce a subdiretórios automaticamente, por isso cada pasta de assets é declarada à parte. Os 6 841 MP3 PT (~110,4 MB, Edge TTS `pt-PT-DuarteNeural`) + 7 432 MP3 EN (~134,0 MB, Edge TTS `en-GB-SoniaNeural`) e os seus manifests entram no APK: o jogo fala com as vozes gravadas PT-PT e EN mesmo sem rede; fora do inventário (nomes de jogadores, Começa Por) cai no TTS nativo. |
+| **Cópia dos assets em `android-app/assets/web/`** | O `pubspec` do Flutter só embute ficheiros dentro do pacote. `tool/sync_web_assets.py` copia `index.html`, `manifest.webmanifest`, `sw.js` e `assets/**` do site (incluindo os 6 905 MP3 PT e os 7 496 MP3 EN e os manifests por idioma/jogo) e tem modo `--check` (usado num teste) para apanhar cópias dessincronizadas. |
+| **Biblioteca de áudio embutida** | `pubspec.yaml` lista também `assets/web/assets/audio/pt/` e `assets/web/assets/audio/en/` — o Flutter não desce a subdiretórios automaticamente, por isso cada pasta de assets é declarada à parte. Os 6 905 MP3 PT (~111,4 MB, Edge TTS `pt-PT-DuarteNeural`) + 7 496 MP3 EN (~135,1 MB, Edge TTS `en-GB-SoniaNeural`) e os seus manifests entram no APK: o jogo fala com as vozes gravadas PT-PT e EN mesmo sem rede; fora do inventário (nomes de jogadores, Começa Por) cai no TTS nativo. |
 | **API de produção no APK (`assets/api_shim.js`)** | Como o WebView serve o site de `http://127.0.0.1:<porta>/`, os pedidos relativos `/api/…` de contas/ranking bateriam no `HttpServer` local (que só serve assets). Um shim de `fetch` injetado em `AT_DOCUMENT_START` (antes do `app.js`, ao lado do shim de TTS) reescreve só os pedidos `/api/…` da própria origem para `https://sabichao-jogos.vercel.app/api/…` (o backend responde com CORS `*` e `no-store`). Tudo o resto continua local; sem rede os pedidos falham e a app mostra «Sem ligação…» sem bloquear o jogo. O site publicado não leva o shim (continua relativo). |
 | **Shim de TTS em JS** (`assets/tts_shim.js`) injetado com `AT_DOCUMENT_START` | O Android System WebView não tem `window.speechSynthesis`. O shim (antes do `app.js`) define `SpeechSynthesisUtterance` e `speechSynthesis` (`speak`, `cancel`, `getVoices`, `addEventListener('voiceschanged')`), encaminha `speak` por JSON para `callHandler('sabichaoTTS')` e recebe `window.__sabichaoTTS.onEnd(id, ok)` do Dart, que dispara `onend`/`onerror` para o `say()` de `app.js` resolver e as rondas avançarem. Sem bridge, termina com `onerror` de imediato (o jogo nunca fica à espera). |
 | **Voz nativa** (`flutter_tts` 4.2.5) | Fala com o motor TTS do Android; `pt-PT` por omissão e `en-GB` no pack inglês, com cadeia de fallback (`pt-PT → pt-BR → pt`; `en-GB → en-US → en`) verificado com `isLanguageAvailable`. A taxa 0,85 do Web Speech é convertida para a escala do plugin (`× 0,5` → 0,425, onde 0,5 é o normal). Cada `id` é confirmado exatamente uma vez (fim, erro, cancelamento ou substituição). |
@@ -147,8 +147,8 @@ ligação à internet; sem rede mostram «Sem ligação…» e os jogos continua
 ## APK entregue
 
 Versão **1.0.4** (versionCode 5, 2026-12-18): primeiro rebuild com as **duas bibliotecas de áudio
-atuais** — PT-PT OmniVoice (**6 841 MP3** + `manifest.json` + 15 parciais, 76 502 880 B) e EN Edge
-TTS `en-GB-SoniaNeural` (**7 432 MP3** + `manifest.json` + 15 parciais, 134 008 800 B) — e `sw.js`
+atuais** — PT-PT OmniVoice (**6 905 MP3** + `manifest.json` + 15 parciais, 111 427 104 B) e EN Edge
+TTS `en-GB-SoniaNeural` (**7 496 MP3** + `manifest.json` + 15 parciais, 135 063 840 B) — e `sw.js`
 com `CACHE` `sabichao-v27` (app.js com `loadManifest` por idioma, `trocaIdiomaAudio`, prefetch do
 jogo, `S.velocidade`/`S.mudo`). Frente à 1.0.3 (6 797 MP3 PT, nenhum EN, `sabichao-v22`), o APK
 passa de ~124 MB para ~261 MB (quase todo o crescimento é a biblioteca EN, guardada sem compressão
@@ -169,7 +169,7 @@ onboarding 1–4 crianças, textos revistos).
 | ABIs | `arm64-v8a`, `armeabi-v7a`, `x86_64` (APK universal) |
 | Assinatura | debug keystore do template (`CN=Android Debug`), APK Signature Scheme v2 — `apksigner verify` OK |
 | Permissões | `INTERNET` (+ `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` gerada pelo AndroidX) |
-| Conteúdo web | 14 317 ficheiros idênticos ao site (CRC32/MD5/SHA-256); áudio PT: 6 841 MP3 (76 502 880 B) + 16 JSON; áudio EN: 7 432 MP3 (134 008 800 B) + 16 JSON |
+| Conteúdo web | 14 452 ficheiros idênticos ao site (CRC32/MD5/SHA-256); áudio PT: 6 905 MP3 (111 427 104 B) + 16 JSON; áudio EN: 7 496 MP3 (135 063 840 B) + 16 JSON |
 
 Versões anteriores: 1.0.3 (124 426 065 B, sha256 `3663ba6b…966df332`, biblioteca PT-PT OmniVoice
 com 6 797 MP3, `sabichao-v22`), 1.0.2 (134 095 473 B, sha256 `be50bdb4…550b338`, biblioteca de
@@ -203,7 +203,7 @@ A chave nunca vai para o repositório.
 - **Não foi instalado num dispositivo nem emulador** nesta entrega (não há telemóvel ligado e
   o emulador não foi instalado por falta de disco). A verificação foi estática + Dart/Node
   (39 testes `flutter test`, 22 testes Node dos shims: 13 do TTS + 9 da API) + inspeção do APK
-  (`aapt2 dump badging`, `apksigner verify`, 14 317 ficheiros web, 6 841 MP3 PT e 7 432 MP3 EN
+  (`aapt2 dump badging`, `apksigner verify`, 14 452 ficheiros web, 6 905 MP3 PT e 7 496 MP3 EN
   comparados por CRC32/MD5/SHA-256 com o site) + emulação do WebView em Playwright
   (`tests/apk-api.spec.ts`, com o shim de API real injetado). Os testes Playwright da web
   continuam a ser a fonte de verdade dos jogos.
@@ -227,5 +227,5 @@ A chave nunca vai para o repositório.
 
 Comandos e resultados desta entrega em [`docs/audit/android-app-qa.md`](audit/android-app-qa.md)
 (análise, 39 testes Dart/Flutter, 22 testes Node dos shims, `aapt2 dump badging`, conteúdo do
-APK, tamanho/sha256, verificação de hashes dos 14 317 ficheiros web e dos 6 841 MP3 PT + 7 432 MP3
+APK, tamanho/sha256, verificação de hashes dos 14 452 ficheiros web e dos 6 905 MP3 PT + 7 496 MP3
 EN).

@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-25T05:20:40.241Z",
+  "timestamp": "2026-12-27T14:08:38.270Z",
   "url": "http://localhost:4173/#formas",
   "toolOptions": {
     "runOnly": {
@@ -964,7 +964,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 3. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 5. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -1084,7 +1084,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta formaCarta vista no\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
+          "html": "<button class=\"carta formaCarta vista no\" type=\"button\" aria-label=\"quadrado\" data-forma=\"quadrado\">",
           "target": [
             ".vista"
           ]
@@ -1164,9 +1164,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"quadrado\" data-forma=\"quadrado\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
           "target": [
-            "button[aria-label=\"quadrado\"]"
+            "button[aria-label=\"círculo\"]"
           ]
         },
         {
@@ -1244,7 +1244,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Aí está o círculo. Procura o triângulo.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Aí está o quadrado. Procura o triângulo.</div>",
           "target": [
             "#vivo"
           ]
@@ -1298,7 +1298,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 3. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 5. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -1352,7 +1352,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta vista no\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
+          "html": "<button class=\"carta formaCarta vista no\" type=\"button\" aria-label=\"quadrado\" data-forma=\"quadrado\">",
           "target": [
             ".vista"
           ]
@@ -1388,9 +1388,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"quadrado\" data-forma=\"quadrado\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
           "target": [
-            "button[aria-label=\"quadrado\"]"
+            "button[aria-label=\"círculo\"]"
           ]
         },
         {
@@ -1424,7 +1424,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Aí está o círculo. Procura o triângulo.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Aí está o quadrado. Procura o triângulo.</div>",
           "target": [
             "#vivo"
           ]
@@ -1460,7 +1460,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Aí está o círculo. Procura o triângulo.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Aí está o quadrado. Procura o triângulo.</div>",
           "target": [
             "#vivo"
           ]
@@ -3214,7 +3214,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<svg class=\"forma\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"translate(50 50) rotate(0) scale(1) translate(-50 -50)\"><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#FFD479\" stroke=\"#101D33\" stroke-width=\"3\" stroke-linejoin=\"round\"></circle></g></svg>",
+          "html": "<svg class=\"forma\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"translate(50 50) rotate(0) scale(1) translate(-50 -50)\"><rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" rx=\"6\" fill=\"#2EC4B6\" stroke=\"#101D33\" stroke-width=\"3\" stroke-linejoin=\"round\"></rect></g></svg>",
           "target": [
             ".vista > .forma[viewBox=\"0 0 100 100\"][focusable=\"false\"]"
           ]
@@ -3278,9 +3278,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<svg class=\"forma\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"translate(50 50) rotate(0) scale(1) translate(-50 -50)\"><rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" rx=\"6\" fill=\"#2EC4B6\" stroke=\"#101D33\" stroke-width=\"3\" stroke-linejoin=\"round\"></rect></g></svg>",
+          "html": "<svg class=\"forma\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"translate(50 50) rotate(0) scale(1) translate(-50 -50)\"><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#FFD479\" stroke=\"#101D33\" stroke-width=\"3\" stroke-linejoin=\"round\"></circle></g></svg>",
           "target": [
-            "button[aria-label=\"quadrado\"] > .forma[viewBox=\"0 0 100 100\"][focusable=\"false\"]"
+            "button[aria-label=\"círculo\"] > .forma[viewBox=\"0 0 100 100\"][focusable=\"false\"]"
           ]
         },
         {
@@ -3556,7 +3556,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 3. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 5. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -3610,7 +3610,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta formaCarta vista no\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
+          "html": "<button class=\"carta formaCarta vista no\" type=\"button\" aria-label=\"quadrado\" data-forma=\"quadrado\">",
           "target": [
             ".vista"
           ]
@@ -3646,9 +3646,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"quadrado\" data-forma=\"quadrado\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
           "target": [
-            "button[aria-label=\"quadrado\"]"
+            "button[aria-label=\"círculo\"]"
           ]
         },
         {
@@ -3682,7 +3682,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Aí está o círculo. Procura o triângulo.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Aí está o quadrado. Procura o triângulo.</div>",
           "target": [
             "#vivo"
           ]
@@ -3718,7 +3718,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Aí está o círculo. Procura o triângulo.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Aí está o quadrado. Procura o triângulo.</div>",
           "target": [
             "#vivo"
           ]
@@ -3768,7 +3768,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Aí está o círculo. Procura o triângulo.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Aí está o quadrado. Procura o triângulo.</div>",
           "target": [
             "#vivo"
           ]
@@ -3850,7 +3850,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 3. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 5. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -3946,7 +3946,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta vista no\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
+          "html": "<button class=\"carta formaCarta vista no\" type=\"button\" aria-label=\"quadrado\" data-forma=\"quadrado\">",
           "target": [
             ".vista"
           ]
@@ -4010,9 +4010,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"quadrado\" data-forma=\"quadrado\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
           "target": [
-            "button[aria-label=\"quadrado\"]"
+            "button[aria-label=\"círculo\"]"
           ]
         },
         {
@@ -4074,7 +4074,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Aí está o círculo. Procura o triângulo.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Aí está o quadrado. Procura o triângulo.</div>",
           "target": [
             "#vivo"
           ]
@@ -4128,7 +4128,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 3. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 5. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -4182,7 +4182,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta vista no\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
+          "html": "<button class=\"carta formaCarta vista no\" type=\"button\" aria-label=\"quadrado\" data-forma=\"quadrado\">",
           "target": [
             ".vista"
           ]
@@ -4218,9 +4218,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"quadrado\" data-forma=\"quadrado\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
           "target": [
-            "button[aria-label=\"quadrado\"]"
+            "button[aria-label=\"círculo\"]"
           ]
         },
         {
@@ -4254,7 +4254,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Aí está o círculo. Procura o triângulo.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Aí está o quadrado. Procura o triângulo.</div>",
           "target": [
             "#vivo"
           ]
@@ -4362,7 +4362,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 3. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 5. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -4416,7 +4416,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta vista no\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
+          "html": "<button class=\"carta formaCarta vista no\" type=\"button\" aria-label=\"quadrado\" data-forma=\"quadrado\">",
           "target": [
             ".vista"
           ]
@@ -4452,9 +4452,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"quadrado\" data-forma=\"quadrado\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
           "target": [
-            "button[aria-label=\"quadrado\"]"
+            "button[aria-label=\"círculo\"]"
           ]
         },
         {
@@ -5363,7 +5363,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 3. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 5. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -5417,7 +5417,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta vista no\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
+          "html": "<button class=\"carta formaCarta vista no\" type=\"button\" aria-label=\"quadrado\" data-forma=\"quadrado\">",
           "target": [
             ".vista"
           ]
@@ -5453,9 +5453,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"quadrado\" data-forma=\"quadrado\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
           "target": [
-            "button[aria-label=\"quadrado\"]"
+            "button[aria-label=\"círculo\"]"
           ]
         },
         {
@@ -5725,7 +5725,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Aí está o círculo. Procura o triângulo.</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Aí está o quadrado. Procura o triângulo.</p>",
           "target": [
             "#legenda"
           ],

@@ -4,14 +4,14 @@ import { abs, fakeResponse, loadSw, newStore, swSource } from './sw-harness'
 
 const SW_SRC = swSource()
 const SW_CACHE = /const CACHE = '([^']+)'/.exec(SW_SRC)?.[1] || ''
-const AUDIO_CACHE = /const AUDIO_CACHE = '([^']+)'/.exec(SW_SRC)?.[1] || 'sabichao-audio-v2'
+const AUDIO_CACHE = /const AUDIO_CACHE = '([^']+)'/.exec(SW_SRC)?.[1] || 'sabichao-audio-v3'
 /** Próxima versão da cache de casca, para simular um bump de CACHE. */
 const nextCache = (v: string): string => v.replace(/^sabichao-v(\d+)$/, (_, n) => `sabichao-v${Number(n) + 1}`)
 
-test.describe('Service worker — cache de áudio persistente (JGP-45, áudio v2 JGP-50)', () => {
-  test('bump de CACHE (duas versões) mantém sabichao-audio-v2 e apaga caches antigas', async () => {
-    expect(SW_CACHE, 'CACHE em sw.js').toBe('sabichao-v31')
-    expect(AUDIO_CACHE, 'cache de áudio dedicada (v2, voz Edge TTS)').toBe('sabichao-audio-v2')
+test.describe('Service worker — cache de áudio persistente (JGP-45, áudio v3 com as formas)', () => {
+  test('bump de CACHE (duas versões) mantém sabichao-audio-v3 e apaga caches antigas', async () => {
+    expect(SW_CACHE, 'CACHE em sw.js').toBe('sabichao-v33')
+    expect(AUDIO_CACHE, 'cache de áudio dedicada (v3, voz Edge TTS + formas novas)').toBe('sabichao-audio-v3')
 
     const store = newStore()
     const mp3 = (c: string) => abs(`/assets/audio/pt/${c.repeat(40)}.mp3`)
@@ -62,7 +62,7 @@ test.describe('Service worker — cache de áudio persistente (JGP-45, áudio v2
     }
   })
 
-  test('fetch /assets/audio: Range pede o ficheiro inteiro, guarda o 200 em sabichao-audio-v2 e serve cache-first', async () => {
+  test('fetch /assets/audio: Range pede o ficheiro inteiro, guarda o 200 em sabichao-audio-v3 e serve cache-first', async () => {
     const store = newStore()
     const sw = loadSw(SW_SRC, store)
     await sw.install()

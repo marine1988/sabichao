@@ -190,13 +190,13 @@ Corpo `{pontuacoes:{<jogo>: <nível>}}`. Jogos válidos (os 14 `GIDS`):
 
 | Jogo | Nível máximo | | Jogo | Nível máximo |
 | --- | ---: | --- | --- | ---: |
-| `letras` | 4 | | `formas` | 3 |
+| `letras` | 4 | | `formas` | 5 |
 | `juntar` | 5 | | `palmas` | 4 |
 | `contar` | 3 | | `comeca` | 3 |
 | `numeros` | 4 | | `rimar` | 3 |
 | `mais` | 4 | | `ler` | 4 |
 | `somar` | 3 | | `pontinhos` | 4 |
-| `memoria` | 3 | | `falta` | 5 |
+| `memoria` | 5 | | `falta` | 5 |
 
 Nível inteiro entre 1 e o máximo do jogo (`400 {erro:'jogo'}` /
 `400 {erro:'nivel'}`). O upsert guarda o **maior** valor:

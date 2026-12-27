@@ -28,19 +28,52 @@ function formaDesenho(id,cor){
   if(id==='quadrado')return '<rect x="12" y="12" width="76" height="76" rx="6" fill="'+cor+'" '+TRACO+'/>';
   if(id==='retangulo')return '<rect x="5" y="27" width="90" height="46" rx="6" fill="'+cor+'" '+TRACO+'/>';
   if(id==='triangulo')return '<path d="M50 10 93 86 7 86Z" fill="'+cor+'" '+TRACO+'/>';
+  if(id==='losango')return '<path d="M50 8 92 50 50 92 8 50Z" fill="'+cor+'" '+TRACO+'/>';
+  if(id==='pentagono')return '<path d="M50 7 91 37 75 85 25 85 9 37Z" fill="'+cor+'" '+TRACO+'/>';
+  if(id==='hexagono')return '<path d="M50 8 86 29 86 71 50 92 14 71 14 29Z" fill="'+cor+'" '+TRACO+'/>';
+  if(id==='oval')return '<ellipse cx="50" cy="50" rx="43" ry="27" fill="'+cor+'" '+TRACO+'/>';
   return '<path d="M50 6 62 36 94 40 70 61 77 93 50 75 23 93 30 61 6 40 38 36Z" fill="'+cor+'" '+TRACO+'/>';
 }
-/* rot e esc: formas rodadas e em tamanhos diferentes (nível 3). Escalas abaixo de 1 para a
-   rotação não encostar às bordas do viewBox. */
+/* rot e esc: formas rodadas e em tamanhos diferentes. Escalas abaixo de 1 para a rotação não
+   encostar às bordas do viewBox. */
 function formaSVG(id,cor,rot,esc){
   const t=(rot||esc)?' transform="translate(50 50) rotate('+(rot||0)+') scale('+(esc||1)+') translate(-50 -50)"':'';
   return '<svg class="forma" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g'+t+'>'+formaDesenho(id,cor)+'</g></svg>';
+}
+/* Níveis do jogo «Formas» (1 a 5). `formas` = quantas das P.FORM entram (nível 1: três; 2–3:
+   as cinco básicas; 4–5: todas, juntando o losango, o pentágono, o hexágono e o oval); `opcoes` = cartas
+   em jogo; `cor:1` = todas as formas da ronda saem na mesma cor (a cor deixa de dar a resposta);
+   `rot` = rotação máxima em graus; `esc` = tamanho mínimo e máximo; `parecidas` = os distratores
+   são escolhidos entre as formas que mais se confundem com a certa. */
+const FORMA_NIVEIS=[
+  {formas:3,opcoes:3,cor:0,rot:0,esc:[1,1]},
+  {formas:5,opcoes:3,cor:0,rot:0,esc:[1,1]},
+  {formas:5,opcoes:4,cor:1,rot:30,esc:[.64,.88]},
+  {formas:9,opcoes:4,cor:1,rot:34,esc:[.6,.88]},
+  {formas:9,opcoes:5,cor:1,rot:44,esc:[.56,.88],parecidas:1}
+];
+/* cores das formas quando a ronda é toda da mesma cor */
+const CORES_FORMA=['#FFD479','#2EC4B6','#FF8A6B','#8FD8FF','#C4A7FF','#7BE3A6','#FF9ECF','#FFB86B'];
+/* formas que facilmente se confundem com cada uma (distratores do último nível) */
+const FORMA_PARES={circulo:['oval'],oval:['circulo'],quadrado:['retangulo','losango'],
+  retangulo:['quadrado','losango'],losango:['quadrado','retangulo'],triangulo:['pentagono','estrela'],
+  pentagono:['hexagono','triangulo'],hexagono:['pentagono','oval'],estrela:['pentagono','triangulo']};
+/* rotação de uma carta: até ±max graus, em passos que incluem o 0. O quadrado e o losango a ~45°
+   ficam iguais um ao outro — essa zona é evitada. */
+function formaRot(id,max){
+  if(!max)return 0;
+  const r=pick([-max,-Math.round(max*.6),0,Math.round(max*.6),max]);
+  if((id==='quadrado'||id==='losango')&&Math.abs(Math.abs(r)-45)<14)return r>0?30:-30;
+  return r;
 }
 /* objetos do jogo da memória: emoji (do banco da casa) + nome que a voz diz */
 const MEMPT=[['🍎','maçã'],['⚽','bola'],['🐟','peixe'],['⭐','estrela'],['🚗','carro'],['🍌','banana'],['🦆','pato'],['🌸','flor'],
 ['🎈','balão'],['🍓','morango'],['🐱','gato'],['🌙','lua'],['🐻','urso'],['🚀','foguete'],['🍇','uva'],['☀️','sol']];
 const MEMEN=[['🍎','apple'],['⚽','ball'],['🐟','fish'],['⭐','star'],['🚗','car'],['🍌','banana'],['🦆','duck'],['🌸','flower'],
 ['🎈','balloon'],['🍓','strawberry'],['🐱','cat'],['🌙','moon'],['🐻','bear'],['🚀','rocket'],['🍇','grapes'],['☀️','sun']];
+/* Pares de cada nível do jogo da memória (1 a 5): 4, 6, 8, 9 e 10 pares — o tabuleiro
+   cresce quando a criança ganha níveis (ver score/nextRound). */
+const MEMPARS=[4,6,8,9,10];
 
 /* ===== Idiomas =====
    Cada idioma é uma variante completa do jogo: banco de palavras, letras e os seus nomes, números,
@@ -86,9 +119,11 @@ const objs={'d-maca':['maçã','maçãs',1],'d-bola':['bola','bolas',1],'d-peixe
 const fem=o=>objs[o][2];
 const gw=(n,f)=>f&&n===1?'uma':f&&n===2?'duas':NUM[n];
 const qt=(n,o)=>gw(n,fem(o))+' '+(n===1?objs[o][0]:objs[o][1]);
-/* Formas: id, nome, artigo (a voz diz "o círculo" / "a estrela"), cor da paleta */
+/* Formas: id, nome, artigo (a voz diz "o círculo" / "a estrela"), cor da paleta. As cinco
+   primeiras são as básicas (níveis 1–3); as outras quatro só entram a partir do nível 4. */
 const FORM=[['circulo','círculo','o','#FFD479'],['quadrado','quadrado','o','#2EC4B6'],['triangulo','triângulo','o','#FF8A6B'],
-  ['retangulo','retângulo','o','#8FD8FF'],['estrela','estrela','a','#C4A7FF']];
+  ['retangulo','retângulo','o','#8FD8FF'],['estrela','estrela','a','#C4A7FF'],
+  ['losango','losango','o','#7BE3A6'],['pentagono','pentágono','o','#FFB86B'],['hexagono','hexágono','o','#FF9ECF'],['oval','oval','o','#9BD1FF']];
 /* Bater Palmas: palavra, imagem, sílabas (português europeu; rr/ss separam-se ao meio) */
 const PAL=[{p:'pé',e:'👣',s:['pé']},{p:'sol',e:'☀️',s:['sol']},{p:'pão',e:'🍞',s:['pão']},{p:'mão',e:'✋',s:['mão']},{p:'cão',e:'🐶',s:['cão']},
   {p:'bola',e:'⚽',s:['bo','la']},{p:'gato',e:'🐱',s:['ga','to']},{p:'carro',e:'🚗',s:['car','ro']},{p:'casa',e:'🏠',s:['ca','sa']},
@@ -464,8 +499,8 @@ const jogos={
   numeros:{nome:'Encontrar Números',niveis:['Ouvir e encontrar, de 1 a 5','Ouvir e encontrar, de 1 a 10','Do número para a quantidade, até 10','Ouvir e encontrar, de 11 a 20']},
   mais:{nome:'Mais ou Menos',niveis:['Onde há mais, até 5','Onde há mais ou menos, até 10','Número maior ou menor, até 10','Número maior ou menor, até 20']},
   somar:{nome:'Somar',niveis:['Mais um, até 5','Somas até 5','Somas de 6 a 10']},
-  memoria:{nome:'Memória',niveis:['4 pares','6 pares','8 pares']},
-  formas:{nome:'Formas',niveis:['Círculo, quadrado e triângulo','Juntam-se o retângulo e a estrela','Formas rodadas, em tamanhos diferentes']},
+  memoria:{nome:'Memória',niveis:['4 pares','6 pares','8 pares','9 pares','10 pares']},
+  formas:{nome:'Formas',niveis:['Círculo, quadrado e triângulo','Juntam-se o retângulo e a estrela','Rodadas, tamanhos diferentes e uma só cor','Chegam o losango, o pentágono, o hexágono e o oval','Cinco opções e as formas mais parecidas']},
   palmas:{nome:'Bater Palmas',niveis:['Palavras de 1 e 2 sílabas','Palavras de 3 sílabas','Palavras de 4 sílabas','1 a 4 sílabas e «qual tem mais?»']},
   comeca:{nome:'Começa Por…',niveis:['Qual começa como…? 3 imagens, sem letra','A letra aparece e ouve-se o som','4 imagens, mais sons: j, ch, c, g']},
   rimar:{nome:'Rimar',niveis:['Rimas claras e palavras conhecidas','Distratores que começam pelo mesmo som','Rimas de duas sílabas']},
@@ -475,7 +510,7 @@ const jogos={
 };
 return{id:'pt',html:'pt-PT',fala:'pt-PT',vozes:[/^pt[-_]PT/i,/^pt/i],vkey:'sabichao-voz-v1',
   W:W,BANK:Object.keys(W),NAMES:NAMES,ALT:ALT,NUM:NUM,conf:{},letras0:['A','E','I','O','U','M','P','B'],
-  MEM:MEMPT,FORM:FORM,PAL:PAL,PALN:PALN,SOM:SOM,RIM:RIM,LER:LER,
+  MEM:MEMPT,MEMPARS:MEMPARS,FORM:FORM,PAL:PAL,PALN:PALN,SOM:SOM,RIM:RIM,LER:LER,
   obj1:o=>objs[o][0],qt:qt,juntar:juntar,m:m,ui:ui,jogos:jogos};
 }
 
@@ -522,9 +557,11 @@ const uk=()=>!/[-_](US|CA)$/i.test((voice&&voice.lang)||navigator.language||'en-
 const objs={'d-maca':['apple','apples'],'d-bola':['ball','balls'],'d-peixe':['fish','fish'],'d-estrela':['star','stars'],'d-carro':['car','cars'],
   'd-banana':['banana','bananas'],'d-pato':['duck','ducks'],'d-flor':['flower','flowers'],'d-balao':['balloon','balloons'],'d-morango':['strawberry','strawberries']};
 const ob=o=>o==='d-joaninha'?(uk()?['ladybird','ladybirds']:['ladybug','ladybugs']):objs[o];
-/* Shapes: id, name, article (English always "the"), colour from the palette */
+/* Shapes: id, name, article (English always "the"), colour from the palette. The first five
+   are the basic shapes (levels 1–3); the other four only come in from level 4. */
 const FORM=[['circulo','circle','the','#FFD479'],['quadrado','square','the','#2EC4B6'],['triangulo','triangle','the','#FF8A6B'],
-  ['retangulo','rectangle','the','#8FD8FF'],['estrela','star','the','#C4A7FF']];
+  ['retangulo','rectangle','the','#8FD8FF'],['estrela','star','the','#C4A7FF'],
+  ['losango','diamond','the','#7BE3A6'],['pentagono','pentagon','the','#FFB86B'],['hexagono','hexagon','the','#FF9ECF'],['oval','oval','the','#9BD1FF']];
 /* Clap the Syllables: word, picture, syllables (English syllable division) */
 const PAL=[{p:'sun',e:'☀️',s:['sun']},{p:'cat',e:'🐱',s:['cat']},{p:'dog',e:'🐶',s:['dog']},{p:'bread',e:'🍞',s:['bread']},{p:'fish',e:'🐟',s:['fish']},
   {p:'apple',e:'🍎',s:['ap','ple']},{p:'rabbit',e:'🐰',s:['rab','bit']},{p:'monkey',e:'🐵',s:['mon','key']},{p:'pencil',e:'✏️',s:['pen','cil']},
@@ -911,8 +948,8 @@ const jogos={
   numeros:{nome:'Find the Number',niveis:['Listen and find, 1 to 5','Listen and find, 1 to 10','From number to amount, up to 10','Listen and find, 11 to 20']},
   mais:{nome:'More or Less',niveis:['Which has more, up to 5','More or fewer, up to 10','Bigger or smaller number, up to 10','Bigger or smaller number, up to 20']},
   somar:{nome:'Adding',niveis:['One more, up to 5','Adding up to 5','Adding from 6 to 10']},
-  memoria:{nome:'Memory',niveis:['4 pairs','6 pairs','8 pairs']},
-  formas:{nome:'Shapes',niveis:['Circle, square and triangle','Rectangle and star join in','Turned shapes, different sizes']},
+  memoria:{nome:'Memory',niveis:['4 pairs','6 pairs','8 pairs','9 pairs','10 pairs']},
+  formas:{nome:'Shapes',niveis:['Circle, square and triangle','Rectangle and star join in','Turned, different sizes and one colour','Diamond, pentagon, hexagon and oval join in','Five options and the most alike shapes']},
   palmas:{nome:'Clap the Syllables',niveis:['Words with 1 and 2 syllables','Words with 3 syllables','Words with 4 syllables','1 to 4 syllables, and “which has more?”']},
   comeca:{nome:'Starts With…',niveis:['Which one starts like…? 3 pictures, no letter','The letter appears and you hear the sound','4 pictures, more sounds: j, ch, sh']},
   rimar:{nome:'Rhyme Time',niveis:['Clear rhymes and familiar words','Distractors that start with the same sound','Two-syllable rhymes']},
@@ -923,7 +960,7 @@ const jogos={
 /* C e K soam igual no início das palavras: nunca aparecem juntos como resposta certa e distração */
 return{id:'en',html:'en',fala:'en-GB',vozes:[/^en[-_]GB/i,/^en[-_]US/i,/^en/i],vkey:'sabichao-voz-en-v1',
   W:W,BANK:Object.keys(W),NAMES:NAMES,ALT:ALT,NUM:NUM,conf:{C:'K',K:'C'},letras0:['S','A','T','P','I','N','M','D'],
-  MEM:MEMEN,FORM:FORM,PAL:PAL,PALN:PALN,SOM:SOM,RIM:RIM,LER:LER,
+  MEM:MEMEN,MEMPARS:MEMPARS,FORM:FORM,PAL:PAL,PALN:PALN,SOM:SOM,RIM:RIM,LER:LER,
   obj1:o=>ob(o)[0],qt:qt,juntar:juntar,m:m,ui:ui,jogos:jogos};
 }
 const PACKS={pt:packPT(),en:packEN()};
@@ -1025,9 +1062,9 @@ function viraMem(b,item){
     if(G.mode==='companhia'){
       /* par encontrado: ponto para quem está a jogar e mantém a vez */
       G.pts[G.turn]++;drawPlacar();
-      if(mem.pares===mem.total){mem.bloq=true;setTimeout(()=>memFim(y.b),700)}
+      if(mem.pares===mem.total){mem.bloq=true;const tok=G.tok;setTimeout(()=>{if(G&&G.tok===tok)memFim(y.b)},700)}
       else{const n=nomeJ(CUR);G.prompt=P.m.vez(n,sexJ(CUR));say(G.prompt)}
-    }else if(mem.pares===mem.total){mem.bloq=true;setTimeout(()=>memFim(y.b),700)}
+    }else if(mem.pares===mem.total){mem.bloq=true;const tok=G.tok;setTimeout(()=>{if(G&&G.tok===tok)memFim(y.b)},700)}
   }else{
     G.tries++;mem.bloq=true;
     setTimeout(()=>{
@@ -1044,19 +1081,21 @@ function viraMem(b,item){
     },800);
   }
 }
-/* fim do tabuleiro: uma estrela, o anúncio "Encontraste todos os pares!" e o ecrã final */
+/* fim do tabuleiro: pontuação (estrela de subir) e o anúncio "Encontraste todos os
+   pares!"; em sozinho segue para o tabuleiro seguinte (com o nível que subiu), em
+   companhia para o ranking */
 function memFim(origem){
   if(!G||G.game!=='memoria'||!G.mem||G.locked)return;
-  if(G.mode==='companhia'){
-    G.locked=true;disarm();festa(2,origem);
-    return fimCompanhia();
-  }
-  const first=G.tries===0;
-  festa(first?2:0,origem);
-  G.locked=true;disarm();
-  G.stars.push(first);score(first);drawStars();
+  G.locked=true;
+  if(G.mode==='companhia'){festa(2,origem);return fimCompanhia()}
+  const first=G.tries===0,tok=G.tok,L0=G.lv;
+  disarm();score(first);drawNivel();G.stars.push(first);drawStars();
+  /* subiu de nível: a barra recomeça (os tabuleiros contam do zero no nível novo) */
+  G.subiu=G.lv>L0;
+  /* a festa cresce com o nível (1 a 4), como nos outros jogos */
+  festa(first?Math.round(1+3*(((gsAtual().fixed||gsAtual().level)-1)/(GAMES.memoria.nv-1))):0,origem);
   G.fimTitulo=P.m.memFim;G.fimFala=P.m.memFim;
-  endGame();
+  say(P.m.memFim).then(()=>{if(G&&G.tok===tok)endGame()});
 }
 
 /* Bater Palmas: palmas desenhadas (1 a 4) e o cartão da palavra com a divisão silábica */
@@ -1282,9 +1321,9 @@ juntar:{icon:'j-juntar',cor:['#241F45','#1C1838','#131028','#C4A7FF'],nv:5,
     const box=el('div','pilha'),em=el('span','emoji');em.textContent=d.emoji;box.append(em);$('cena').append(box);
     pecas(box,d);G.prompt=d.prompt;
   }},
-memoria:{icon:'j-memoria',cor:['#232B52','#1B2242','#101A2E','#C4A7FF'],nv:3,rondas:1,
+memoria:{icon:'j-memoria',cor:['#232B52','#1B2242','#101A2E','#C4A7FF'],nv:MEMPARS.length,rondas:1,
   round(gs,level){
-    const u=P.ui,npares=[4,6,8][level-1],itens=sample(P.MEM,npares);
+    const u=P.ui,npares=P.MEMPARS[level-1],itens=sample(P.MEM,npares);
     G.key='mem';G.mem={abertas:[],pares:0,total:npares,bloq:false};
     G.prompt=P.m.memPrompt;
     const ops=$('opcoes');ops.classList.add('memoria');
@@ -1297,25 +1336,36 @@ memoria:{icon:'j-memoria',cor:['#232B52','#1B2242','#101A2E','#C4A7FF'],nv:3,ron
       b.addEventListener('click',()=>viraMem(b,nome));
       ops.append(b)});
   }},
-formas:{icon:'j-formas',cor:['#2B2740','#221F35','#171528','#FFD479'],nv:3,
+formas:{icon:'j-formas',cor:['#2B2740','#221F35','#171528','#FFD479'],nv:FORMA_NIVEIS.length,
   round(gs,level){
-    const m=P.m,u=P.ui,F=P.FORM;
-    /* nível 1: as três formas básicas; nível 2: juntam-se o retângulo e a estrela;
-       nível 3: quatro opções, algumas rodadas e em tamanhos diferentes */
-    const ativas=level===1?F.slice(0,3):F;
-    const alvo=pick(ativas);
+    const m=P.m,F=P.FORM,n=FORMA_NIVEIS[level-1];
+    const ativas=F.slice(0,n.formas),alvo=pick(ativas);
     G.key=alvo[0];
-    const outras=sample(ativas.filter(x=>x[0]!==alvo[0]),level===3?3:2);
+    const resto=ativas.filter(x=>x[0]!==alvo[0]);
+    /* 0 = cada forma com a sua cor; um id de cor = todas as formas da ronda com essa cor */
+    const cor=n.cor?pick(CORES_FORMA):0;
+    let outras;
+    if(n.parecidas){
+      /* no último nível, parte das erradas são formas que se confundem com a certa */
+      const perto=resto.filter(x=>(FORMA_PARES[alvo[0]]||[]).indexOf(x[0])>=0);
+      outras=sample(perto,Math.min(perto.length,Math.round((n.opcoes-1)/2)));
+      outras=outras.concat(sample(resto.filter(x=>outras.indexOf(x)<0),n.opcoes-1-outras.length));
+    }else outras=sample(resto,n.opcoes-1);
     shuffle([alvo].concat(outras)).forEach(s=>{
-      const rot=level===3?pick([-32,-18,0,18,32]):0;
-      const esc=level===3?pick([.62,.75,.88]):1;
-      const b=card(formaSVG(s[0],s[3],rot,esc),s[0]===alvo[0],
+      const esc=n.esc[0]===1?1:+(n.esc[0]+Math.random()*(n.esc[1]-n.esc[0])).toFixed(2);
+      const b=card(formaSVG(s[0],cor||s[3],formaRot(s[0],n.rot),esc),s[0]===alvo[0],
         s[0]===alvo[0]?m.formasOk(alvo[2],alvo[1]):m.formasNo(s[2],s[1],alvo[2],alvo[1]),s[1]);
       b.dataset.forma=s[0];b.classList.add('formaCarta');
       $('opcoes').append(b)});
     /* que formas estão em jogo neste nível (útil para os testes e para depurar) */
     $('opcoes').dataset.formas=ativas.map(x=>x[0]).join(' ');
-    G.prompt=level===3?m.formasPrompt(alvo[2],alvo[1])+' '+m.formasRodado:m.formasPrompt(alvo[2],alvo[1]);
+    /* a pergunta é só «Onde está…?»; o aviso de que as formas podem estar rodadas aparece uma
+       vez, na primeira ronda de cada nível — não se repete a cada pergunta */
+    G.prompt=m.formasPrompt(alvo[2],alvo[1]);
+    if(n.rot&&!G.aviso[level]){
+      G.aviso[level]=1;
+      const nota=el('p','nota formaNota');nota.textContent=m.formasRodado;$('cena').append(nota);
+    }
   }},
 palmas:{icon:'j-palmas',cor:['#1E3050','#162640','#0B1628','#FFD479'],nv:4,
   round(gs,level){
@@ -2149,7 +2199,7 @@ const COMP_RONDAS=5;
 const gsAtual=()=>gsDe(pjAt(CUR),G.game);
 function startGame(game){PEND=game;tema(game);setHash(game);
   loadManifest(game);
-  G={game,mode:'solo',round:0,stars:[],last:null,tok:0,count:0,okCard:null};
+  G={game,mode:'solo',round:0,stars:[],last:null,tok:0,count:0,okCard:null,subiu:false,aviso:{}};
   $('jogoTitulo').textContent=meta(game).nome;
   $('estrelas').hidden=false;$('nivel').disabled=false;
   $('placarJogo').hidden=true;$('placarJogo').innerHTML='';
@@ -2189,7 +2239,7 @@ function startCompanhia(game,jog){
   S.lastGame=game;save();
   loadManifest(game);
   CUR=jog[0];tema(game);setHash(game);
-  G={game,mode:'companhia',jog,turn:0,cnt:jog.map(()=>0),pts:jog.map(()=>0),round:0,stars:[],last:null,tok:0,count:0,okCard:null};
+  G={game,mode:'companhia',jog,turn:0,cnt:jog.map(()=>0),pts:jog.map(()=>0),round:0,stars:[],last:null,tok:0,count:0,okCard:null,aviso:{}};
   $('jogoTitulo').textContent=meta(game).nome;
   $('estrelas').hidden=true;$('nivel').disabled=true;
   setQuem();drawNivel();drawPlacar();
@@ -2294,7 +2344,8 @@ function card(html,ok,msg,label){
 }
 function score(first){
   const gs=gsAtual(),mx=GAMES[G.game].nv,m=gs.m[G.key]||0;
-  gs.m[G.key]=first?Math.min(5,m+1):Math.max(0,m-1);
+  /* Memória: o domínio por objeto não faz sentido (cada tabuleiro é outro); só conta subir/descer */
+  if(G.game!=='memoria')gs.m[G.key]=first?Math.min(5,m+1):Math.max(0,m-1);
   if(!gs.fixed){
     if(first){gs.up++;gs.down=0;if(gs.up>=3&&gs.level<mx){gs.level++;gs.up=0}}
     else{gs.down++;gs.up=0;if(gs.down>=2&&gs.level>1){gs.level--;gs.down=0}}
@@ -2303,9 +2354,21 @@ function score(first){
 }
 function drawStars(){
   const box=$('estrelas');box.innerHTML='';
-  for(let i=0;i<rondasDe(G.game);i++){const s=el('span');s.textContent='★';if(i<G.stars.length)s.className=G.stars[i]?'cheia':'meia';box.append(s)}
+  /* a memória em sozinho é uma série: 3 estrelas = os tabuleiros limpos até subir de nível */
+  const total=(G&&G.game==='memoria'&&G.mode!=='companhia')?3:rondasDe(G.game);
+  for(let i=0;i<total;i++){const s=el('span');s.textContent='★';if(i<Math.min(3,G.stars.length))s.className=G.stars[i]?'cheia':'meia';box.append(s)}
 }
 function endGame(){
+  /* Memória (sozinho): uma série de tabuleiros — em vez do ecrã final abre logo o
+     seguinte, com o nível que subiu (4→6→8→9→10 pares). A barra de 3 estrelas mostra os
+     tabuleiros limpos do nível (recomeça a 0 quando se sobe). */
+  if(G&&G.mode!=='companhia'&&G.game==='memoria'){
+    const fim=G.fimTitulo||P.m.memFim,estrelas=G.subiu?[]:G.stars.slice();
+    startGame('memoria');
+    $('legenda').textContent=fim;
+    G.stars=estrelas;drawStars();
+    return;
+  }
   const n=G.stars.filter(Boolean).length;G.tok=++TOK;
   $('fimTitulo').textContent=G.fimTitulo||P.m.fimT(nomeJ(CUR));
   const pr=$('premio');pr.innerHTML='';
@@ -2457,17 +2520,20 @@ async memoria(level,step,cena){
   await step(u.memPar);
 },
 async formas(level,step,cena){
-  const m=P.m,F=level>=2?P.FORM:P.FORM.slice(0,3),alvo=F[0],outras=F.slice(1);
-  const ops=el('div','opcoes');
-  const mk=s=>{const c=el('div','carta formaCarta');c.innerHTML=formaSVG(s[0],s[3],0,1);return c};
-  const cAlvo=mk(alvo),cOutras=outras.map(mk);
-  shuffle([cAlvo].concat(cOutras)).forEach(c=>ops.append(c));
-  ops.dataset.n=String(ops.children.length);
-  ops.style.gridTemplateColumns='repeat('+ops.children.length+',minmax(0,1fr))';
+  const m=P.m,n=FORMA_NIVEIS[level-1],F=P.FORM.slice(0,n.formas),alvo=F[0];
+  const cor=n.cor?pick(CORES_FORMA):0;
+  const ops=el('div','opcoes');ops.dataset.n=String(n.opcoes);
+  const cartas=shuffle([alvo].concat(sample(F.slice(1),n.opcoes-1))).map(s=>{
+    const c=el('div','carta formaCarta');c.dataset.forma=s[0];
+    c.innerHTML=formaSVG(s[0],cor||s[3],formaRot(s[0],n.rot),n.esc[0]===1?1:n.esc[1]);
+    ops.append(c);return c});
   cena.append(ops);
   await step(m.formasPrompt(alvo[2],alvo[1]));
-  cOutras[0].classList.add('vista','no');
-  await step(m.formasNo(outras[0][2],outras[0][1],alvo[2],alvo[1]));
+  const cAlvo=cartas.filter(c=>c.dataset.forma===alvo[0])[0];
+  const cErrada=cartas.filter(c=>c.dataset.forma!==alvo[0])[0];
+  const errada=F.filter(x=>x[0]===cErrada.dataset.forma)[0];
+  cErrada.classList.add('vista','no');
+  await step(m.formasNo(errada[2],errada[1],alvo[2],alvo[1]));
   cAlvo.classList.add('vista','ok');
   await step(m.formasOk(alvo[2],alvo[1]));
 },

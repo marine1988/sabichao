@@ -197,6 +197,7 @@ a.jogador{text-decoration:none}
 .opcoes .carta{margin:0.8vmin;width:27vmin;height:27vmin}
 .opcoes[data-n="3"] .carta{width:22vmin;height:22vmin}
 .opcoes[data-n="4"] .carta{width:20.5vmin;height:20.5vmin}
+.opcoes[data-n="5"] .carta{width:19vmin;height:19vmin}
 .carta{
   position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;
   background:#FBF7EC;background:linear-gradient(180deg,#FBF7EC,#F0E8D6);color:#101D33;border:0;
@@ -241,6 +242,8 @@ a.jogador{text-decoration:none}
 /* Formas: SVG dentro da carta */
 .formaCarta .forma{width:76%;height:76%;display:block;color:#101D33}
 .carta.no .forma{opacity:.4}
+/* aviso das formas rodadas: uma vez, na primeira ronda do nível (não se repete) */
+.formaNota{max-width:34em;text-align:center;color:#EDF2FF;font-weight:600;font-size:calc(10px + 1vmin);line-height:1.3}
 
 /* Bater Palmas */
 .palmasPalavra,.rimasAlvo,.lerAlvo,.pontosCartao{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
