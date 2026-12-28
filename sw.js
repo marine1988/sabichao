@@ -12,7 +12,7 @@
      frases — os manifest.<jogo>.json são servidos cache-first, por isso a cache de áudio tem
      de mudar de nome para os clientes apanharem o manifest novo; v4: Rimar com 5 níveis e as
    frases «Qual rima com…?» sem as opções). */
-const CACHE = 'sabichao-v35';
+const CACHE = 'sabichao-v36';
 const AUDIO_CACHE = 'sabichao-audio-v5';
 const ASSETS = [
   './',

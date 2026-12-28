@@ -58,6 +58,12 @@
     var grande=media('(min-width: 1100px) and (min-height: 600px)');
     if(!grande)return false;
     if(UA_TV.test(ua))return true;
+    /* um aparelho com toque nunca é TV: alguns WebViews Android não declaram
+       ponteiro e caíam aqui, ficando com a grelha e as letras gigantes de TV */
+    try{
+      if((navigator.maxTouchPoints||0)>0)return false;
+      if(('ontouchstart' in window)&&(media('(any-pointer: coarse)')||media('(pointer: coarse)')))return false;
+    }catch(e){}
     /* ecrã grande sem nenhum ponteiro (set-top box/browser de TV sem rato nem toque) */
     return media('(pointer: none)')||media('(any-pointer: none)');
   }

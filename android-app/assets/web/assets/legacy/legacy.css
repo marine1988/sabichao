@@ -460,9 +460,9 @@ a.jogador{text-decoration:none}
 .corPad.bolas,.corPad.pontos,.corPad.xadrez{background:rgba(255,255,255,.5)}
 .corPad.riscas,.corPad.barras{background:rgba(6,11,22,.25)}
 .corSym{position:absolute;left:0;right:0;top:24%;text-align:center;font-size:calc(16px + 3.2vmin);color:#fff}
-.sombraAlvo{display:block;font-size:calc(64px + 8vmin);line-height:1}
+.sombraAlvo{display:block;font-size:calc(52px + 6.5vmin);line-height:1}
 .sombraOp{-webkit-filter:brightness(0) contrast(1.6);filter:brightness(0) contrast(1.6)}
-.opcoes .sombraCarta .sombraOp{font-size:calc(30px + 5vmin)}
+.opcoes .sombraCarta .sombraOp{font-size:calc(22px + 4vmin)}
 .seqFila{text-align:center;white-space:nowrap}
 .seqCasa{display:inline-block;width:9vmin;height:9vmin;line-height:9vmin;margin:0 .4vmin;border-radius:12px;background:#FBF7EC;text-align:center;
   font-size:calc(12px + 2.4vmin);vertical-align:middle}

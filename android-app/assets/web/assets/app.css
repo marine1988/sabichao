@@ -964,14 +964,18 @@ body.tv #rankEstado{font-size:20px}
   background:linear-gradient(180deg,var(--papel),var(--papel2));font-size:clamp(20px,6.4vmin,44px);line-height:1;
   box-shadow:0 5px 0 rgba(6,11,22,.4)}
 .seqQ{background:rgba(237,242,255,.14);color:var(--estrela);font-family:var(--display);font-weight:800;font-size:clamp(20px,5.6vmin,38px);box-shadow:inset 0 0 0 3px rgba(237,242,255,.3)}
-/* Sombras */
-.sombraAlvo{font-size:clamp(64px,17vmin,150px);line-height:1;display:block}
-.sombraAlvo.rot1{transform:rotate(18deg)}
-.sombraAlvo.rot2{transform:rotate(-30deg) scale(.92)}
-.sombraOp{filter:brightness(0) contrast(1.6);-webkit-filter:brightness(0) contrast(1.6);font-size:clamp(30px,9vmin,64px);font-size:min(56cqw,76px);line-height:1}
+/* Sombras — tamanhos contidos: o emoji tem de caber no cartão e na lupa mesmo em
+   aparelhos cujo tipo de letra de emoji é maior (Samsung, MIUI) ou com letra ampliada */
+.sombraAlvo{font-size:clamp(52px,14vmin,120px);line-height:1;display:block}
+.lente .sombraAlvo{font-size:clamp(48px,12.5vmin,100px)}
+.sombraAlvo.rot1{transform:rotate(14deg)}
+.sombraAlvo.rot2{transform:rotate(-24deg) scale(.9)}
+.sombraOp{filter:brightness(0) contrast(1.6);-webkit-filter:brightness(0) contrast(1.6);font-size:clamp(24px,7.5vmin,52px);font-size:min(42cqw,56px);line-height:1}
+.sombraCarta{padding:12px}
 /* ecrã de TV: cartões e sequências maiores */
 body.tv .difCarta .emoji{font-size:min(44cqw,96px)}
 body.tv .seqCasa{width:clamp(52px,11vmin,96px);height:clamp(52px,11vmin,96px);font-size:clamp(30px,7vmin,60px)}
 body.tv .corSym{font-size:min(40cqw,76px)}
-body.tv .sombraOp{font-size:min(56cqw,120px)}
-body.tv .sombraAlvo{font-size:clamp(90px,20vmin,200px)}
+body.tv .sombraOp{font-size:min(44cqw,96px)}
+body.tv .sombraCarta{padding:16px}
+body.tv .lente .sombraAlvo{font-size:clamp(66px,12vmin,140px)}

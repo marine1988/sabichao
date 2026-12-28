@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-27T13:47:46.963Z",
+  "timestamp": "2026-12-28T02:12:08.268Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -947,7 +947,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 5\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"leão\"><span class=\"emoji\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"gato\"><span class=\"emoji\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"leão\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elefante\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lefante</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"unicórnio\"><span class=\"emoji\">🦄</span><span class=\"palavra\"><b>u</b>nicórnio</span></button>",
           "target": [
-            "button[aria-label=\"elefante\"]"
+            "button[aria-label=\"unicórnio\"]"
           ]
         },
         {
@@ -1147,9 +1147,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"vaca\"><span class=\"emoji\">🐮</span><span class=\"palavra\"><b>v</b>aca</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
           "target": [
-            "button[aria-label=\"vaca\"]"
+            "button[aria-label=\"bicicleta\"]"
           ]
         },
         {
@@ -1227,7 +1227,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra E. E, como em esquilo. Qual destes começa por E?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra U. U, como em uva. Qual destes começa por U?</div>",
           "target": [
             "#vivo"
           ]
@@ -1281,7 +1281,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 5\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -1335,9 +1335,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"leão\"><span class=\"emoji\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"gato\"><span class=\"emoji\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"leão\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -1353,9 +1353,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elefante\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lefante</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"unicórnio\"><span class=\"emoji\">🦄</span><span class=\"palavra\"><b>u</b>nicórnio</span></button>",
           "target": [
-            "button[aria-label=\"elefante\"]"
+            "button[aria-label=\"unicórnio\"]"
           ]
         },
         {
@@ -1371,9 +1371,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"vaca\"><span class=\"emoji\">🐮</span><span class=\"palavra\"><b>v</b>aca</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
           "target": [
-            "button[aria-label=\"vaca\"]"
+            "button[aria-label=\"bicicleta\"]"
           ]
         },
         {
@@ -1407,7 +1407,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra E. E, como em esquilo. Qual destes começa por E?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra U. U, como em uva. Qual destes começa por U?</div>",
           "target": [
             "#vivo"
           ]
@@ -1443,7 +1443,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra E. E, como em esquilo. Qual destes começa por E?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra U. U, como em uva. Qual destes começa por U?</div>",
           "target": [
             "#vivo"
           ]
@@ -2176,6 +2176,134 @@
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-falta\"></use></svg>",
           "target": [
             "a[data-jogo=\"falta\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-diferente\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"diferente\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-cores\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"cores\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-sequencia\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"sequencia\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-sombra\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"sombra\"] > .av > .des"
           ]
         },
         {
@@ -3155,7 +3283,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 5\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -3209,9 +3337,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"leão\"><span class=\"emoji\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"gato\"><span class=\"emoji\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"leão\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -3227,9 +3355,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elefante\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lefante</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"unicórnio\"><span class=\"emoji\">🦄</span><span class=\"palavra\"><b>u</b>nicórnio</span></button>",
           "target": [
-            "button[aria-label=\"elefante\"]"
+            "button[aria-label=\"unicórnio\"]"
           ]
         },
         {
@@ -3245,9 +3373,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"vaca\"><span class=\"emoji\">🐮</span><span class=\"palavra\"><b>v</b>aca</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
           "target": [
-            "button[aria-label=\"vaca\"]"
+            "button[aria-label=\"bicicleta\"]"
           ]
         },
         {
@@ -3281,7 +3409,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra E. E, como em esquilo. Qual destes começa por E?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra U. U, como em uva. Qual destes começa por U?</div>",
           "target": [
             "#vivo"
           ]
@@ -3317,7 +3445,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra E. E, como em esquilo. Qual destes começa por E?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra U. U, como em uva. Qual destes começa por U?</div>",
           "target": [
             "#vivo"
           ]
@@ -3367,7 +3495,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra E. E, como em esquilo. Qual destes começa por E?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra U. U, como em uva. Qual destes começa por U?</div>",
           "target": [
             "#vivo"
           ]
@@ -3449,7 +3577,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 5\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -3545,9 +3673,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"leão\"><span class=\"emoji\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"gato\"><span class=\"emoji\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"leão\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -3577,9 +3705,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elefante\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lefante</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"unicórnio\"><span class=\"emoji\">🦄</span><span class=\"palavra\"><b>u</b>nicórnio</span></button>",
           "target": [
-            "button[aria-label=\"elefante\"]"
+            "button[aria-label=\"unicórnio\"]"
           ]
         },
         {
@@ -3609,9 +3737,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"vaca\"><span class=\"emoji\">🐮</span><span class=\"palavra\"><b>v</b>aca</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
           "target": [
-            "button[aria-label=\"vaca\"]"
+            "button[aria-label=\"bicicleta\"]"
           ]
         },
         {
@@ -3673,7 +3801,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra E. E, como em esquilo. Qual destes começa por E?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra U. U, como em uva. Qual destes começa por U?</div>",
           "target": [
             "#vivo"
           ]
@@ -3727,7 +3855,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 5\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -3781,9 +3909,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"leão\"><span class=\"emoji\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"gato\"><span class=\"emoji\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"leão\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -3799,9 +3927,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elefante\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lefante</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"unicórnio\"><span class=\"emoji\">🦄</span><span class=\"palavra\"><b>u</b>nicórnio</span></button>",
           "target": [
-            "button[aria-label=\"elefante\"]"
+            "button[aria-label=\"unicórnio\"]"
           ]
         },
         {
@@ -3817,9 +3945,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"vaca\"><span class=\"emoji\">🐮</span><span class=\"palavra\"><b>v</b>aca</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
           "target": [
-            "button[aria-label=\"vaca\"]"
+            "button[aria-label=\"bicicleta\"]"
           ]
         },
         {
@@ -3853,7 +3981,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra E. E, como em esquilo. Qual destes começa por E?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra U. U, como em uva. Qual destes começa por U?</div>",
           "target": [
             "#vivo"
           ]
@@ -3961,7 +4089,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 5\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -4022,9 +4150,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"leão\"><span class=\"emoji\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"gato\"><span class=\"emoji\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"leão\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -4047,9 +4175,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elefante\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lefante</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"unicórnio\"><span class=\"emoji\">🦄</span><span class=\"palavra\"><b>u</b>nicórnio</span></button>",
           "target": [
-            "button[aria-label=\"elefante\"]"
+            "button[aria-label=\"unicórnio\"]"
           ]
         },
         {
@@ -4072,9 +4200,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"vaca\"><span class=\"emoji\">🐮</span><span class=\"palavra\"><b>v</b>aca</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
           "target": [
-            "button[aria-label=\"vaca\"]"
+            "button[aria-label=\"bicicleta\"]"
           ]
         },
         {
@@ -5051,7 +5179,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 4\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" disabled=\"\" aria-label=\"Nível 2 de 5\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -5105,9 +5233,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"leão\"><span class=\"emoji\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"gato\"><span class=\"emoji\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"leão\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -5123,9 +5251,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"elefante\"><span class=\"emoji\">🐘</span><span class=\"palavra\"><b>e</b>lefante</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"unicórnio\"><span class=\"emoji\">🦄</span><span class=\"palavra\"><b>u</b>nicórnio</span></button>",
           "target": [
-            "button[aria-label=\"elefante\"]"
+            "button[aria-label=\"unicórnio\"]"
           ]
         },
         {
@@ -5141,9 +5269,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"vaca\"><span class=\"emoji\">🐮</span><span class=\"palavra\"><b>v</b>aca</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
           "target": [
-            "button[aria-label=\"vaca\"]"
+            "button[aria-label=\"bicicleta\"]"
           ]
         },
         {
@@ -5384,7 +5512,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">E<small>e</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">U<small>u</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -5397,7 +5525,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">E<small>e</small></span>",
+          "html": "<span class=\"letra\">U<small>u</small></span>",
           "target": [
             ".letra"
           ],
@@ -5416,7 +5544,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">E<small>e</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">U<small>u</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -5429,7 +5557,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<small>e</small>",
+          "html": "<small>u</small>",
           "target": [
             "small"
           ],
@@ -5461,7 +5589,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Letra E. E, como em esquilo. Qual destes começa por E?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Letra U. U, como em uva. Qual destes começa por U?</p>",
           "target": [
             "#legenda"
           ],
@@ -5498,9 +5626,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"leão\"><span class=\"emoji\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"gato\"><span class=\"emoji\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"leão\"]"
+            "button[aria-label=\"gato\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

@@ -212,6 +212,53 @@ test.describe('Sombras', () => {
     await expect(page.locator('#opcoes .sombraCarta.ok')).toHaveCount(1)
   })
 
+  test('tablet 9": as silhuetas cabem nas cartas e o alvo cabe na lupa (768×1024, 1024×600 e 1280×800)', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000)
+    await stubVoz(page)
+    await gotoHome(page)
+    await startGame(page, 'sombra')
+    await abrirNivel(page, 5)
+    for (const [w, h] of [
+      [768, 1024],
+      [1024, 600],
+      [1280, 800],
+    ] as const) {
+      await page.setViewportSize({ width: w, height: h })
+      await page.waitForTimeout(350)
+      const m = await page.evaluate(() => {
+        const R = (e: Element) => e.getBoundingClientRect()
+        const over = (a: DOMRect, b: DOMRect) =>
+          Math.max(b.left - a.left, a.right - b.right, b.top - a.top, a.bottom - b.bottom)
+        const cards = [...document.querySelectorAll('#opcoes .sombraCarta')]
+        let opMax = 0
+        let overCard = 0
+        for (const c of cards) {
+          const op = c.querySelector('.sombraOp') as HTMLElement
+          opMax = Math.max(opMax, R(op).width / R(c).width)
+          overCard = Math.max(overCard, over(R(op), R(c)))
+        }
+        const lupa = document.querySelector('#cena .lupa') as HTMLElement
+        const alvo = document.querySelector('#cena .sombraAlvo') as HTMLElement
+        return {
+          opMax,
+          overCard: Math.round(overCard),
+          alvoMax: R(alvo).width / R(lupa).width,
+          overAlvo: Math.round(over(R(alvo), R(lupa))),
+          cards: cards.length,
+          ecra: [document.documentElement.scrollWidth, document.documentElement.scrollHeight],
+        }
+      })
+      expect(m.cards, `${w}x${h}: cinco opções`).toBe(5)
+      expect(m.opMax, `${w}x${h}: silhueta até 60% da carta`).toBeLessThanOrEqual(0.6)
+      expect(m.overCard, `${w}x${h}: silhueta dentro da carta`).toBeLessThanOrEqual(1)
+      expect(m.alvoMax, `${w}x${h}: alvo até 58% da lupa`).toBeLessThanOrEqual(0.58)
+      expect(m.overAlvo, `${w}x${h}: alvo dentro da lupa`).toBeLessThanOrEqual(1)
+      expect(m.ecra[0], `${w}x${h}: sem scroll horizontal`).toBeLessThanOrEqual(w)
+    }
+  })
+
   test('níveis 2 a 5: 4 a 5 opções e a sombra rodada nos níveis altos', async ({ page }) => {
     test.setTimeout(120_000)
     await stubVoz(page)

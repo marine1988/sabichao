@@ -181,7 +181,7 @@ por engano. As contas online e o ranking usam a API de produção por HTTPS (um 
 no WebView reescreve `/api/…` para `https://sabichao-jogos.vercel.app`); sem rede mostram o erro
 habitual e o jogo continua. O código está em [`android-app/`](android-app/); decisões, build,
 instalação, assinatura e limitações em [`docs/android-app.md`](docs/android-app.md). O APK de
-sideload fica em `dist/sabichao-android-1.0.6.apk` (fora do git; ~340 MB com as bibliotecas de
+sideload fica em `dist/sabichao-android-1.0.7.apk` (fora do git; ~340 MB com as bibliotecas de
 áudio PT-PT e EN). Os testes Playwright da web continuam a ser a fonte de verdade dos jogos.
 
 Depois de alterar ficheiros do site, sincronizar a cópia embutida na app Android:

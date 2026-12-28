@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-27T13:48:16.332Z",
+  "timestamp": "2026-12-28T02:12:33.903Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -5655,6 +5655,134 @@
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-falta\"></use></svg>",
           "target": [
             "a[data-jogo=\"falta\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-diferente\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"diferente\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-cores\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"cores\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-sequencia\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"sequencia\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-sombra\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"sombra\"] > .av > .des"
           ]
         },
         {
@@ -13255,6 +13383,30 @@
                   ]
                 },
                 {
+                  "html": "<h4>Qual é diferente?</h4>",
+                  "target": [
+                    ".bloco:nth-child(15) > h4"
+                  ]
+                },
+                {
+                  "html": "<h4>Cores</h4>",
+                  "target": [
+                    ".bloco:nth-child(16) > h4"
+                  ]
+                },
+                {
+                  "html": "<h4>Qual vem a seguir?</h4>",
+                  "target": [
+                    ".bloco:nth-child(17) > h4"
+                  ]
+                },
+                {
+                  "html": "<h4>Sombras</h4>",
+                  "target": [
+                    ".bloco:nth-child(18) > h4"
+                  ]
+                },
+                {
                   "html": "<h3 data-t=\"letrasH\">Letras em jogo na Caça às Letras</h3>",
                   "target": [
                     "h3[data-t=\"letrasH\"]"
@@ -14177,7 +14329,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-letras-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-letras-0\">",
           "target": [
             "#dif-letras-0"
           ]
@@ -14197,7 +14349,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-letras-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-letras-1\">",
           "target": [
             "#dif-letras-1"
           ]
@@ -14257,7 +14409,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-contar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-contar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-contar-0"
           ]
@@ -14277,7 +14429,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-contar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-contar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-contar-1"
           ]
@@ -14297,7 +14449,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-numeros-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-numeros-0\">",
           "target": [
             "#dif-numeros-0"
           ]
@@ -14317,7 +14469,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-numeros-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-numeros-1\">",
           "target": [
             "#dif-numeros-1"
           ]
@@ -14337,7 +14489,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-mais-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-mais-0\">",
           "target": [
             "#dif-mais-0"
           ]
@@ -14357,7 +14509,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-mais-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-mais-1\">",
           "target": [
             "#dif-mais-1"
           ]
@@ -14377,7 +14529,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-somar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-somar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-somar-0"
           ]
@@ -14397,7 +14549,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-somar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-somar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-somar-1"
           ]
@@ -14497,7 +14649,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-palmas-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-palmas-0\">",
           "target": [
             "#dif-palmas-0"
           ]
@@ -14517,7 +14669,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-palmas-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-palmas-1\">",
           "target": [
             "#dif-palmas-1"
           ]
@@ -14537,7 +14689,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-comeca-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-comeca-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-comeca-0"
           ]
@@ -14557,7 +14709,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-comeca-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-comeca-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-comeca-1"
           ]
@@ -14577,7 +14729,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-rimar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-rimar-0\">",
           "target": [
             "#dif-rimar-0"
           ]
@@ -14597,7 +14749,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-rimar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-rimar-1\">",
           "target": [
             "#dif-rimar-1"
           ]
@@ -14617,7 +14769,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-ler-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-ler-0\">",
           "target": [
             "#dif-ler-0"
           ]
@@ -14637,7 +14789,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-ler-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-ler-1\">",
           "target": [
             "#dif-ler-1"
           ]
@@ -14720,6 +14872,166 @@
           "html": "<select id=\"dif-falta-1\">",
           "target": [
             "#dif-falta-1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-diferente-0\">",
+          "target": [
+            "#dif-diferente-0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-diferente-1\">",
+          "target": [
+            "#dif-diferente-1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-cores-0\">",
+          "target": [
+            "#dif-cores-0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-cores-1\">",
+          "target": [
+            "#dif-cores-1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-sequencia-0\">",
+          "target": [
+            "#dif-sequencia-0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-sequencia-1\">",
+          "target": [
+            "#dif-sequencia-1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-sombra-0\">",
+          "target": [
+            "#dif-sombra-0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-sombra-1\">",
+          "target": [
+            "#dif-sombra-1"
           ]
         },
         {
@@ -15092,7 +15404,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-letras-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-letras-0\">",
           "target": [
             "#dif-letras-0"
           ]
@@ -15110,7 +15422,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-letras-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-letras-1\">",
           "target": [
             "#dif-letras-1"
           ]
@@ -15164,7 +15476,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-contar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-contar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-contar-0"
           ]
@@ -15182,7 +15494,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-contar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-contar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-contar-1"
           ]
@@ -15200,7 +15512,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-numeros-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-numeros-0\">",
           "target": [
             "#dif-numeros-0"
           ]
@@ -15218,7 +15530,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-numeros-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-numeros-1\">",
           "target": [
             "#dif-numeros-1"
           ]
@@ -15236,7 +15548,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-mais-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-mais-0\">",
           "target": [
             "#dif-mais-0"
           ]
@@ -15254,7 +15566,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-mais-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-mais-1\">",
           "target": [
             "#dif-mais-1"
           ]
@@ -15272,7 +15584,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-somar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-somar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-somar-0"
           ]
@@ -15290,7 +15602,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-somar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-somar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-somar-1"
           ]
@@ -15380,7 +15692,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-palmas-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-palmas-0\">",
           "target": [
             "#dif-palmas-0"
           ]
@@ -15398,7 +15710,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-palmas-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-palmas-1\">",
           "target": [
             "#dif-palmas-1"
           ]
@@ -15416,7 +15728,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-comeca-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-comeca-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-comeca-0"
           ]
@@ -15434,7 +15746,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-comeca-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-comeca-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-comeca-1"
           ]
@@ -15452,7 +15764,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-rimar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-rimar-0\">",
           "target": [
             "#dif-rimar-0"
           ]
@@ -15470,7 +15782,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-rimar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-rimar-1\">",
           "target": [
             "#dif-rimar-1"
           ]
@@ -15488,7 +15800,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-ler-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-ler-0\">",
           "target": [
             "#dif-ler-0"
           ]
@@ -15506,7 +15818,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"dif-ler-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-ler-1\">",
           "target": [
             "#dif-ler-1"
           ]
@@ -15581,6 +15893,150 @@
           "html": "<select id=\"dif-falta-1\">",
           "target": [
             "#dif-falta-1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "dif-diferente-0",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-diferente-0\">",
+          "target": [
+            "#dif-diferente-0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "dif-diferente-1",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-diferente-1\">",
+          "target": [
+            "#dif-diferente-1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "dif-cores-0",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-cores-0\">",
+          "target": [
+            "#dif-cores-0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "dif-cores-1",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-cores-1\">",
+          "target": [
+            "#dif-cores-1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "dif-sequencia-0",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-sequencia-0\">",
+          "target": [
+            "#dif-sequencia-0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "dif-sequencia-1",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-sequencia-1\">",
+          "target": [
+            "#dif-sequencia-1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "dif-sombra-0",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-sombra-0\">",
+          "target": [
+            "#dif-sombra-0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "dif-sombra-1",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-sombra-1\">",
+          "target": [
+            "#dif-sombra-1"
           ]
         },
         {
@@ -15911,7 +16367,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-letras-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-letras-0\">",
           "target": [
             "#dif-letras-0"
           ]
@@ -15936,7 +16392,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-letras-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-letras-1\">",
           "target": [
             "#dif-letras-1"
           ]
@@ -16011,7 +16467,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-contar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-contar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-contar-0"
           ]
@@ -16036,7 +16492,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-contar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-contar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-contar-1"
           ]
@@ -16061,7 +16517,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-numeros-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-numeros-0\">",
           "target": [
             "#dif-numeros-0"
           ]
@@ -16086,7 +16542,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-numeros-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-numeros-1\">",
           "target": [
             "#dif-numeros-1"
           ]
@@ -16111,7 +16567,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-mais-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-mais-0\">",
           "target": [
             "#dif-mais-0"
           ]
@@ -16136,7 +16592,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-mais-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-mais-1\">",
           "target": [
             "#dif-mais-1"
           ]
@@ -16161,7 +16617,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-somar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-somar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-somar-0"
           ]
@@ -16186,7 +16642,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-somar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-somar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-somar-1"
           ]
@@ -16311,7 +16767,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-palmas-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-palmas-0\">",
           "target": [
             "#dif-palmas-0"
           ]
@@ -16336,7 +16792,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-palmas-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-palmas-1\">",
           "target": [
             "#dif-palmas-1"
           ]
@@ -16361,7 +16817,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-comeca-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-comeca-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-comeca-0"
           ]
@@ -16386,7 +16842,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-comeca-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-comeca-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-comeca-1"
           ]
@@ -16411,7 +16867,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-rimar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-rimar-0\">",
           "target": [
             "#dif-rimar-0"
           ]
@@ -16436,7 +16892,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-rimar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-rimar-1\">",
           "target": [
             "#dif-rimar-1"
           ]
@@ -16461,7 +16917,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-ler-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-ler-0\">",
           "target": [
             "#dif-ler-0"
           ]
@@ -16486,7 +16942,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-ler-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-ler-1\">",
           "target": [
             "#dif-ler-1"
           ]
@@ -16589,6 +17045,206 @@
           "html": "<select id=\"dif-falta-1\">",
           "target": [
             "#dif-falta-1"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-diferente-0\">",
+                  "target": [
+                    "label[for=\"dif-diferente-0\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-diferente-0\">",
+          "target": [
+            "#dif-diferente-0"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-diferente-1\">",
+                  "target": [
+                    "label[for=\"dif-diferente-1\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-diferente-1\">",
+          "target": [
+            "#dif-diferente-1"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-cores-0\">",
+                  "target": [
+                    "label[for=\"dif-cores-0\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-cores-0\">",
+          "target": [
+            "#dif-cores-0"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-cores-1\">",
+                  "target": [
+                    "label[for=\"dif-cores-1\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-cores-1\">",
+          "target": [
+            "#dif-cores-1"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-sequencia-0\">",
+                  "target": [
+                    "label[for=\"dif-sequencia-0\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-sequencia-0\">",
+          "target": [
+            "#dif-sequencia-0"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-sequencia-1\">",
+                  "target": [
+                    "label[for=\"dif-sequencia-1\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-sequencia-1\">",
+          "target": [
+            "#dif-sequencia-1"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-sombra-0\">",
+                  "target": [
+                    "label[for=\"dif-sombra-0\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-sombra-0\">",
+          "target": [
+            "#dif-sombra-0"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-sombra-1\">",
+                  "target": [
+                    "label[for=\"dif-sombra-1\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-sombra-1\">",
+          "target": [
+            "#dif-sombra-1"
           ]
         }
       ]
@@ -16789,7 +17445,7 @@
             }
           ],
           "impact": null,
-          "html": "<ol><li>2 imagens, com palavra de ajuda</li><li>3 imagens, com palavra de ajuda</li><li>4 imagens, sem ajuda</li><li>Também da imagem para a letra</li></ol>",
+          "html": "<ol><li>2 imagens, com palavra de ajuda</li><li>3 imagens, com palavra de ajuda</li><li>4 imagens, sem ajuda</li><li>Também da imagem para a letra</li><li>Cinco imagens, com letras que se confundem</li></ol>",
           "target": [
             ".bloco:nth-child(1) > ol"
           ]
@@ -16825,7 +17481,7 @@
             }
           ],
           "impact": null,
-          "html": "<ol><li>Contar até 5</li><li>Contar até 10</li><li>Contar de 6 a 20</li></ol>",
+          "html": "<ol><li>Contar até 5</li><li>Contar até 10</li><li>Contar de 6 a 20</li><li>Contar até 20, com quatro opções</li></ol>",
           "target": [
             ".bloco:nth-child(3) > ol"
           ]
@@ -16843,7 +17499,7 @@
             }
           ],
           "impact": null,
-          "html": "<ol><li>Ouvir e encontrar, de 1 a 5</li><li>Ouvir e encontrar, de 1 a 10</li><li>Do número para a quantidade, até 10</li><li>Ouvir e encontrar, de 11 a 20</li></ol>",
+          "html": "<ol><li>Ouvir e encontrar, de 1 a 5</li><li>Ouvir e encontrar, de 1 a 10</li><li>Do número para a quantidade, até 10</li><li>Ouvir e encontrar, de 11 a 20</li><li>Do número para a quantidade, até 20</li></ol>",
           "target": [
             ".bloco:nth-child(4) > ol"
           ]
@@ -16861,7 +17517,7 @@
             }
           ],
           "impact": null,
-          "html": "<ol><li>Onde há mais, até 5</li><li>Onde há mais ou menos, até 10</li><li>Número maior ou menor, até 10</li><li>Número maior ou menor, até 20</li></ol>",
+          "html": "<ol><li>Onde há mais, até 5</li><li>Onde há mais ou menos, até 10</li><li>Número maior ou menor, até 10</li><li>Número maior ou menor, até 20</li><li>Números até 20, um a um</li></ol>",
           "target": [
             ".bloco:nth-child(5) > ol"
           ]
@@ -16879,7 +17535,7 @@
             }
           ],
           "impact": null,
-          "html": "<ol><li>Mais um, até 5</li><li>Somas até 5</li><li>Somas de 6 a 10</li></ol>",
+          "html": "<ol><li>Mais um, até 5</li><li>Somas até 5</li><li>Somas de 6 a 10</li><li>Somas de 11 a 18</li></ol>",
           "target": [
             ".bloco:nth-child(6) > ol"
           ]
@@ -16933,7 +17589,7 @@
             }
           ],
           "impact": null,
-          "html": "<ol><li>Palavras de 1 e 2 sílabas</li><li>Palavras de 3 sílabas</li><li>Palavras de 4 sílabas</li><li>1 a 4 sílabas e «qual tem mais?»</li></ol>",
+          "html": "<ol><li>Palavras de 1 e 2 sílabas</li><li>Palavras de 3 sílabas</li><li>Palavras de 4 sílabas</li><li>1 a 4 sílabas e «qual tem mais?»</li><li>Qual tem menos sílabas?</li></ol>",
           "target": [
             ".bloco:nth-child(9) > ol"
           ]
@@ -16951,7 +17607,7 @@
             }
           ],
           "impact": null,
-          "html": "<ol><li>Qual começa como…? 3 imagens, sem letra</li><li>A letra aparece e ouve-se o som</li><li>4 imagens, mais sons: j, ch, c, g</li></ol>",
+          "html": "<ol><li>Qual começa como…? 3 imagens, sem letra</li><li>A letra aparece e ouve-se o som</li><li>4 imagens, mais sons: j, ch, c, g</li><li>5 imagens e todos os sons</li></ol>",
           "target": [
             ".bloco:nth-child(10) > ol"
           ]
@@ -16969,7 +17625,7 @@
             }
           ],
           "impact": null,
-          "html": "<ol><li>Rimas claras e palavras conhecidas</li><li>Distratores que começam pelo mesmo som</li><li>Rimas de duas sílabas</li></ol>",
+          "html": "<ol><li>Rimas claras e palavras conhecidas</li><li>Distratores que começam pelo mesmo som</li><li>Rimas de duas sílabas</li><li>Quatro opções e a voz só diz a palavra</li><li>Quatro opções, com os distratores do mesmo som</li></ol>",
           "target": [
             ".bloco:nth-child(11) > ol"
           ]
@@ -16987,7 +17643,7 @@
             }
           ],
           "impact": null,
-          "html": "<ol><li>2 palavras muito diferentes, com a palavra dita</li><li>3 palavras, sem ouvir a palavra</li><li>Pares mínimos: gato, pato, rato</li><li>Palavras com dígrafos e 5–6 letras</li></ol>",
+          "html": "<ol><li>2 palavras muito diferentes, com a palavra dita</li><li>3 palavras, sem ouvir a palavra</li><li>Pares mínimos: gato, pato, rato</li><li>Palavras com dígrafos e 5–6 letras</li><li>Palavras compridas: 4 opções e dígrafos</li></ol>",
           "target": [
             ".bloco:nth-child(12) > ol"
           ]
@@ -17026,6 +17682,78 @@
           "html": "<ol><li>1 a 5, a contar para a frente</li><li>1 a 10, a contar para a frente</li><li>1 a 20, a contar para a frente</li><li>Contagem para trás, de 10 a 1</li><li>Saltos de 2, 5 e 10, até 50</li></ol>",
           "target": [
             ".bloco:nth-child(14) > ol"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "only-listitems",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List element only has direct children that are allowed inside <li> elements"
+            }
+          ],
+          "impact": null,
+          "html": "<ol><li>4 cartões, um diferente</li><li>6 cartões, um diferente</li><li>6 cartões, diferenças pequenas</li><li>9 cartões, diferenças pequenas</li><li>12 cartões, diferenças pequenas</li></ol>",
+          "target": [
+            ".bloco:nth-child(15) > ol"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "only-listitems",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List element only has direct children that are allowed inside <li> elements"
+            }
+          ],
+          "impact": null,
+          "html": "<ol><li>3 cores</li><li>4 cores</li><li>6 cores</li><li>8 cores</li><li>8 cores, cinco opções</li></ol>",
+          "target": [
+            ".bloco:nth-child(16) > ol"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "only-listitems",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List element only has direct children that are allowed inside <li> elements"
+            }
+          ],
+          "impact": null,
+          "html": "<ol><li>A, B, A, B…</li><li>Padrão mais comprido</li><li>A, A, B, A, A, B…</li><li>Três símbolos: A, B, C…</li><li>A, A, B, B…</li></ol>",
+          "target": [
+            ".bloco:nth-child(17) > ol"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "only-listitems",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List element only has direct children that are allowed inside <li> elements"
+            }
+          ],
+          "impact": null,
+          "html": "<ol><li>3 opções</li><li>4 opções</li><li>4 opções e a sombra rodada</li><li>5 opções e a sombra rodada</li><li>5 opções e a sombra muito rodada</li></ol>",
+          "target": [
+            ".bloco:nth-child(18) > ol"
           ]
         }
       ]
@@ -17116,6 +17844,24 @@
           "html": "<li>Também da imagem para a letra</li>",
           "target": [
             ".bloco:nth-child(1) > ol > li:nth-child(4)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>Cinco imagens, com letras que se confundem</li>",
+          "target": [
+            ".bloco:nth-child(1) > ol > li:nth-child(5)"
           ]
         },
         {
@@ -17275,6 +18021,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<li>Contar até 20, com quatro opções</li>",
+          "target": [
+            ".bloco:nth-child(3) > ol > li:nth-child(4)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<li>Ouvir e encontrar, de 1 a 5</li>",
           "target": [
             ".bloco:nth-child(4) > ol > li:nth-child(1)"
@@ -17332,6 +18096,24 @@
           "html": "<li>Ouvir e encontrar, de 11 a 20</li>",
           "target": [
             ".bloco:nth-child(4) > ol > li:nth-child(4)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>Do número para a quantidade, até 20</li>",
+          "target": [
+            ".bloco:nth-child(4) > ol > li:nth-child(5)"
           ]
         },
         {
@@ -17419,6 +18201,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<li>Números até 20, um a um</li>",
+          "target": [
+            ".bloco:nth-child(5) > ol > li:nth-child(5)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<li>Mais um, até 5</li>",
           "target": [
             ".bloco:nth-child(6) > ol > li:nth-child(1)"
@@ -17458,6 +18258,24 @@
           "html": "<li>Somas de 6 a 10</li>",
           "target": [
             ".bloco:nth-child(6) > ol > li:nth-child(3)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>Somas de 11 a 18</li>",
+          "target": [
+            ".bloco:nth-child(6) > ol > li:nth-child(4)"
           ]
         },
         {
@@ -17725,6 +18543,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<li>Qual tem menos sílabas?</li>",
+          "target": [
+            ".bloco:nth-child(9) > ol > li:nth-child(5)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<li>Qual começa como…? 3 imagens, sem letra</li>",
           "target": [
             ".bloco:nth-child(10) > ol > li:nth-child(1)"
@@ -17779,6 +18615,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<li>5 imagens e todos os sons</li>",
+          "target": [
+            ".bloco:nth-child(10) > ol > li:nth-child(4)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<li>Rimas claras e palavras conhecidas</li>",
           "target": [
             ".bloco:nth-child(11) > ol > li:nth-child(1)"
@@ -17818,6 +18672,42 @@
           "html": "<li>Rimas de duas sílabas</li>",
           "target": [
             ".bloco:nth-child(11) > ol > li:nth-child(3)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>Quatro opções e a voz só diz a palavra</li>",
+          "target": [
+            ".bloco:nth-child(11) > ol > li:nth-child(4)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>Quatro opções, com os distratores do mesmo som</li>",
+          "target": [
+            ".bloco:nth-child(11) > ol > li:nth-child(5)"
           ]
         },
         {
@@ -17890,6 +18780,24 @@
           "html": "<li>Palavras com dígrafos e 5–6 letras</li>",
           "target": [
             ".bloco:nth-child(12) > ol > li:nth-child(4)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>Palavras compridas: 4 opções e dígrafos</li>",
+          "target": [
+            ".bloco:nth-child(12) > ol > li:nth-child(5)"
           ]
         },
         {
@@ -18052,6 +18960,366 @@
           "html": "<li>Saltos de 2, 5 e 10, até 50</li>",
           "target": [
             ".bloco:nth-child(14) > ol > li:nth-child(5)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>4 cartões, um diferente</li>",
+          "target": [
+            ".bloco:nth-child(15) > ol > li:nth-child(1)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>6 cartões, um diferente</li>",
+          "target": [
+            ".bloco:nth-child(15) > ol > li:nth-child(2)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>6 cartões, diferenças pequenas</li>",
+          "target": [
+            ".bloco:nth-child(15) > ol > li:nth-child(3)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>9 cartões, diferenças pequenas</li>",
+          "target": [
+            ".bloco:nth-child(15) > ol > li:nth-child(4)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>12 cartões, diferenças pequenas</li>",
+          "target": [
+            ".bloco:nth-child(15) > ol > li:nth-child(5)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>3 cores</li>",
+          "target": [
+            ".bloco:nth-child(16) > ol > li:nth-child(1)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>4 cores</li>",
+          "target": [
+            ".bloco:nth-child(16) > ol > li:nth-child(2)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>6 cores</li>",
+          "target": [
+            ".bloco:nth-child(16) > ol > li:nth-child(3)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>8 cores</li>",
+          "target": [
+            ".bloco:nth-child(16) > ol > li:nth-child(4)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>8 cores, cinco opções</li>",
+          "target": [
+            ".bloco:nth-child(16) > ol > li:nth-child(5)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>A, B, A, B…</li>",
+          "target": [
+            ".bloco:nth-child(17) > ol > li:nth-child(1)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>Padrão mais comprido</li>",
+          "target": [
+            ".bloco:nth-child(17) > ol > li:nth-child(2)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>A, A, B, A, A, B…</li>",
+          "target": [
+            ".bloco:nth-child(17) > ol > li:nth-child(3)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>Três símbolos: A, B, C…</li>",
+          "target": [
+            ".bloco:nth-child(17) > ol > li:nth-child(4)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>A, A, B, B…</li>",
+          "target": [
+            ".bloco:nth-child(17) > ol > li:nth-child(5)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>3 opções</li>",
+          "target": [
+            ".bloco:nth-child(18) > ol > li:nth-child(1)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>4 opções</li>",
+          "target": [
+            ".bloco:nth-child(18) > ol > li:nth-child(2)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>4 opções e a sombra rodada</li>",
+          "target": [
+            ".bloco:nth-child(18) > ol > li:nth-child(3)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>5 opções e a sombra rodada</li>",
+          "target": [
+            ".bloco:nth-child(18) > ol > li:nth-child(4)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>5 opções e a sombra muito rodada</li>",
+          "target": [
+            ".bloco:nth-child(18) > ol > li:nth-child(5)"
           ]
         }
       ]
@@ -18592,6 +19860,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-letras-0 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
           "target": [
             "#dif-letras-1 > option[value=\"0\"]"
@@ -18667,6 +19953,24 @@
           "html": "<option value=\"4\">Sempre no nível 4</option>",
           "target": [
             "#dif-letras-1 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-letras-1 > option[value=\"5\"]"
           ]
         },
         {
@@ -18970,6 +20274,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-contar-0 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
           "target": [
             "#dif-contar-1 > option[value=\"0\"]"
@@ -19027,6 +20349,24 @@
           "html": "<option value=\"3\">Sempre no nível 3</option>",
           "target": [
             "#dif-contar-1 > option[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-contar-1 > option[value=\"4\"]"
           ]
         },
         {
@@ -19132,6 +20472,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-numeros-0 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
           "target": [
             "#dif-numeros-1 > option[value=\"0\"]"
@@ -19207,6 +20565,24 @@
           "html": "<option value=\"4\">Sempre no nível 4</option>",
           "target": [
             "#dif-numeros-1 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-numeros-1 > option[value=\"5\"]"
           ]
         },
         {
@@ -19312,6 +20688,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-mais-0 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
           "target": [
             "#dif-mais-1 > option[value=\"0\"]"
@@ -19402,6 +20796,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-mais-1 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
           "target": [
             "#dif-somar-0 > option[value=\"0\"]"
@@ -19474,6 +20886,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-somar-0 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
           "target": [
             "#dif-somar-1 > option[value=\"0\"]"
@@ -19531,6 +20961,24 @@
           "html": "<option value=\"3\">Sempre no nível 3</option>",
           "target": [
             "#dif-somar-1 > option[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-somar-1 > option[value=\"4\"]"
           ]
         },
         {
@@ -20068,6 +21516,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-palmas-0 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
           "target": [
             "#dif-palmas-1 > option[value=\"0\"]"
@@ -20158,6 +21624,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-palmas-1 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
           "target": [
             "#dif-comeca-0 > option[value=\"0\"]"
@@ -20215,6 +21699,24 @@
           "html": "<option value=\"3\">Sempre no nível 3</option>",
           "target": [
             "#dif-comeca-0 > option[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-comeca-0 > option[value=\"4\"]"
           ]
         },
         {
@@ -20302,6 +21804,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-comeca-1 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
           "target": [
             "#dif-rimar-0 > option[value=\"0\"]"
@@ -20374,6 +21894,42 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-rimar-0 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-rimar-0 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
           "target": [
             "#dif-rimar-1 > option[value=\"0\"]"
@@ -20431,6 +21987,42 @@
           "html": "<option value=\"3\">Sempre no nível 3</option>",
           "target": [
             "#dif-rimar-1 > option[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-rimar-1 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-rimar-1 > option[value=\"5\"]"
           ]
         },
         {
@@ -20536,6 +22128,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-ler-0 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
           "target": [
             "#dif-ler-1 > option[value=\"0\"]"
@@ -20611,6 +22221,24 @@
           "html": "<option value=\"4\">Sempre no nível 4</option>",
           "target": [
             "#dif-ler-1 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-ler-1 > option[value=\"5\"]"
           ]
         },
         {
@@ -21007,6 +22635,870 @@
           "html": "<option value=\"5\">Sempre no nível 5</option>",
           "target": [
             "#dif-falta-1 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
+          "target": [
+            "#dif-diferente-0 > option[value=\"0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"1\">Sempre no nível 1</option>",
+          "target": [
+            "#dif-diferente-0 > option[value=\"1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"2\">Sempre no nível 2</option>",
+          "target": [
+            "#dif-diferente-0 > option[value=\"2\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"3\">Sempre no nível 3</option>",
+          "target": [
+            "#dif-diferente-0 > option[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-diferente-0 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-diferente-0 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
+          "target": [
+            "#dif-diferente-1 > option[value=\"0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"1\">Sempre no nível 1</option>",
+          "target": [
+            "#dif-diferente-1 > option[value=\"1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"2\">Sempre no nível 2</option>",
+          "target": [
+            "#dif-diferente-1 > option[value=\"2\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"3\">Sempre no nível 3</option>",
+          "target": [
+            "#dif-diferente-1 > option[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-diferente-1 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-diferente-1 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
+          "target": [
+            "#dif-cores-0 > option[value=\"0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"1\">Sempre no nível 1</option>",
+          "target": [
+            "#dif-cores-0 > option[value=\"1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"2\">Sempre no nível 2</option>",
+          "target": [
+            "#dif-cores-0 > option[value=\"2\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"3\">Sempre no nível 3</option>",
+          "target": [
+            "#dif-cores-0 > option[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-cores-0 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-cores-0 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
+          "target": [
+            "#dif-cores-1 > option[value=\"0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"1\">Sempre no nível 1</option>",
+          "target": [
+            "#dif-cores-1 > option[value=\"1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"2\">Sempre no nível 2</option>",
+          "target": [
+            "#dif-cores-1 > option[value=\"2\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"3\">Sempre no nível 3</option>",
+          "target": [
+            "#dif-cores-1 > option[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-cores-1 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-cores-1 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
+          "target": [
+            "#dif-sequencia-0 > option[value=\"0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"1\">Sempre no nível 1</option>",
+          "target": [
+            "#dif-sequencia-0 > option[value=\"1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"2\">Sempre no nível 2</option>",
+          "target": [
+            "#dif-sequencia-0 > option[value=\"2\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"3\">Sempre no nível 3</option>",
+          "target": [
+            "#dif-sequencia-0 > option[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-sequencia-0 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-sequencia-0 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
+          "target": [
+            "#dif-sequencia-1 > option[value=\"0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"1\">Sempre no nível 1</option>",
+          "target": [
+            "#dif-sequencia-1 > option[value=\"1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"2\">Sempre no nível 2</option>",
+          "target": [
+            "#dif-sequencia-1 > option[value=\"2\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"3\">Sempre no nível 3</option>",
+          "target": [
+            "#dif-sequencia-1 > option[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-sequencia-1 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-sequencia-1 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
+          "target": [
+            "#dif-sombra-0 > option[value=\"0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"1\">Sempre no nível 1</option>",
+          "target": [
+            "#dif-sombra-0 > option[value=\"1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"2\">Sempre no nível 2</option>",
+          "target": [
+            "#dif-sombra-0 > option[value=\"2\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"3\">Sempre no nível 3</option>",
+          "target": [
+            "#dif-sombra-0 > option[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-sombra-0 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-sombra-0 > option[value=\"5\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
+          "target": [
+            "#dif-sombra-1 > option[value=\"0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"1\">Sempre no nível 1</option>",
+          "target": [
+            "#dif-sombra-1 > option[value=\"1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"2\">Sempre no nível 2</option>",
+          "target": [
+            "#dif-sombra-1 > option[value=\"2\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"3\">Sempre no nível 3</option>",
+          "target": [
+            "#dif-sombra-1 > option[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-sombra-1 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"5\">Sempre no nível 5</option>",
+          "target": [
+            "#dif-sombra-1 > option[value=\"5\"]"
           ]
         },
         {
@@ -22050,7 +24542,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-letras-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-letras-0\">",
           "target": [
             "#dif-letras-0"
           ]
@@ -22099,7 +24591,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-letras-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-letras-1\">",
           "target": [
             "#dif-letras-1"
           ]
@@ -22246,7 +24738,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-contar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-contar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-contar-0"
           ]
@@ -22295,7 +24787,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-contar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-contar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-contar-1"
           ]
@@ -22344,7 +24836,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-numeros-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-numeros-0\">",
           "target": [
             "#dif-numeros-0"
           ]
@@ -22393,7 +24885,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-numeros-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-numeros-1\">",
           "target": [
             "#dif-numeros-1"
           ]
@@ -22442,7 +24934,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-mais-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-mais-0\">",
           "target": [
             "#dif-mais-0"
           ]
@@ -22491,7 +24983,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-mais-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-mais-1\">",
           "target": [
             "#dif-mais-1"
           ]
@@ -22540,7 +25032,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-somar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-somar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-somar-0"
           ]
@@ -22589,7 +25081,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-somar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-somar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-somar-1"
           ]
@@ -22834,7 +25326,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-palmas-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-palmas-0\">",
           "target": [
             "#dif-palmas-0"
           ]
@@ -22883,7 +25375,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-palmas-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-palmas-1\">",
           "target": [
             "#dif-palmas-1"
           ]
@@ -22932,7 +25424,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-comeca-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-comeca-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-comeca-0"
           ]
@@ -22981,7 +25473,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-comeca-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-comeca-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-comeca-1"
           ]
@@ -23030,7 +25522,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-rimar-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-rimar-0\">",
           "target": [
             "#dif-rimar-0"
           ]
@@ -23079,7 +25571,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-rimar-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option></select>",
+          "html": "<select id=\"dif-rimar-1\">",
           "target": [
             "#dif-rimar-1"
           ]
@@ -23128,7 +25620,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-ler-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-ler-0\">",
           "target": [
             "#dif-ler-0"
           ]
@@ -23177,7 +25669,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"dif-ler-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "html": "<select id=\"dif-ler-1\">",
           "target": [
             "#dif-ler-1"
           ]
@@ -23376,6 +25868,398 @@
           "html": "<select id=\"dif-falta-1\">",
           "target": [
             "#dif-falta-1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Jogador 1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-diferente-0\">",
+                  "target": [
+                    "label[for=\"dif-diferente-0\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-diferente-0\">",
+                  "target": [
+                    "label[for=\"dif-diferente-0\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-diferente-0\">",
+          "target": [
+            "#dif-diferente-0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Jogador 2"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-diferente-1\">",
+                  "target": [
+                    "label[for=\"dif-diferente-1\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-diferente-1\">",
+                  "target": [
+                    "label[for=\"dif-diferente-1\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-diferente-1\">",
+          "target": [
+            "#dif-diferente-1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Jogador 1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-cores-0\">",
+                  "target": [
+                    "label[for=\"dif-cores-0\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-cores-0\">",
+                  "target": [
+                    "label[for=\"dif-cores-0\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-cores-0\">",
+          "target": [
+            "#dif-cores-0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Jogador 2"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-cores-1\">",
+                  "target": [
+                    "label[for=\"dif-cores-1\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-cores-1\">",
+                  "target": [
+                    "label[for=\"dif-cores-1\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-cores-1\">",
+          "target": [
+            "#dif-cores-1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Jogador 1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-sequencia-0\">",
+                  "target": [
+                    "label[for=\"dif-sequencia-0\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-sequencia-0\">",
+                  "target": [
+                    "label[for=\"dif-sequencia-0\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-sequencia-0\">",
+          "target": [
+            "#dif-sequencia-0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Jogador 2"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-sequencia-1\">",
+                  "target": [
+                    "label[for=\"dif-sequencia-1\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-sequencia-1\">",
+                  "target": [
+                    "label[for=\"dif-sequencia-1\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-sequencia-1\">",
+          "target": [
+            "#dif-sequencia-1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Jogador 1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-sombra-0\">",
+                  "target": [
+                    "label[for=\"dif-sombra-0\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-sombra-0\">",
+                  "target": [
+                    "label[for=\"dif-sombra-0\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-sombra-0\">",
+          "target": [
+            "#dif-sombra-0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Jogador 2"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-sombra-1\">",
+                  "target": [
+                    "label[for=\"dif-sombra-1\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-sombra-1\">",
+                  "target": [
+                    "label[for=\"dif-sombra-1\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-sombra-1\">",
+          "target": [
+            "#dif-sombra-1"
           ]
         }
       ]

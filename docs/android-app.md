@@ -6,10 +6,10 @@ ficheiros embutidos no APK e **sem rede** para jogar. Só Android — iPhone fic
 Contas e ranking (opcionais) usam a API de produção por HTTPS.
 
 - **Package:** `pt.sabichao.app`
-- **Versão:** `1.0.6` (versionCode `7`)
+- **Versão:** `1.0.7` (versionCode `8`)
 - **Nome no launcher:** Sabichão
 - **Código:** [`android-app/`](../android-app)
-- **APK:** `dist/sabichao-android-1.0.6.apk` (340 303 167 bytes / ~340,3 MB, fora do git — ver [Instalar](#instalar) e [APK entregue](#apk-entregue))
+- **APK:** `dist/sabichao-android-1.0.7.apk` (340 303 419 bytes / ~340,3 MB, fora do git — ver [Instalar](#instalar) e [APK entregue](#apk-entregue))
 
 ## Decisões
 
@@ -88,7 +88,7 @@ flutter build apk --release
 # -> build/app/outputs/flutter-apk/app-release.apk
 
 # 5. copiar para dist/ (fora do git)
-mkdir -p ../dist && cp build/app/outputs/flutter-apk/app-release.apk ../dist/sabichao-android-1.0.6.apk
+mkdir -p ../dist && cp build/app/outputs/flutter-apk/app-release.apk ../dist/sabichao-android-1.0.7.apk
 ```
 
 A variável de ambiente usada localmente para o toolchain (não é preciso install global):
@@ -129,10 +129,10 @@ O APK **não é commitado** (está em `dist/`, ignorado pelo git). Com `adb` e o
 em depuração USB:
 
 ```bash
-adb install -r dist/sabichao-android-1.0.6.apk
+adb install -r dist/sabichao-android-1.0.7.apk
 ```
 
-Sem computador: copiar `dist/sabichao-android-1.0.6.apk` para o aparelho (cabo USB, Drive,
+Sem computador: copiar `dist/sabichao-android-1.0.7.apk` para o aparelho (cabo USB, Drive,
 Telegram para si próprio…) e abrir; o Android pede para permitir «instalar aplicações
 desconhecidas» para essa app (Definições → Segurança → Instalar origens desconhecidas).
 
@@ -146,7 +146,22 @@ ligação à internet; sem rede mostram «Sem ligação…» e os jogos continua
 
 ## APK entregue
 
-Versão **1.0.6** (versionCode 7, 2026-12-28): rebuild com o site de `sabichao-v35` /
+Versão **1.0.7** (versionCode 8, 2026-12-28): correção do jogo **Sombras** em tablet — silhuetas
+mais pequenas e com margem nas cartas (`min(42cqw,56px)`), alvo dentro da lupa
+(`clamp(48px,12.5vmin,100px)`), rotações menores (14°/-24°) e o modo TV deixa de poder ligar-se
+por engano num aparelho com toque (guarda `maxTouchPoints` em `tv.js`). `sw.js` →
+`sabichao-v36`; `CACHE` do áudio mantém-se `sabichao-audio-v5`. Inclui tudo o que a 1.0.6 tinha
+(18 jogos, 8 041 MP3 PT / 8 621 EN).
+
+| Campo | Valor |
+| --- | --- |
+| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.7.apk` |
+| Tamanho | 340 303 419 bytes (aprox. 340,3 MB) |
+| `sha256` | `42ba799e09c38550e4f358e79e3b7b758cfde5c1824848eb8c44c636538721df` |
+| Package / versão | `pt.sabichao.app` / `1.0.7` (versionCode `8`) |
+| Conteúdo web | 16 721 ficheiros idênticos ao site; `sw.js` com `CACHE` `sabichao-v36` e `AUDIO_CACHE` `sabichao-audio-v5` |
+
+Versão anterior **1.0.6** (versionCode 7, 2026-12-28): rebuild com o site de `sabichao-v35` /
 `sabichao-audio-v5` — 18 jogos (os 4 novos: Qual é diferente?, Cores com padrão+símbolo,
 Qual vem a seguir?, Sombras), níveis novos em 9 jogos (até 5 níveis), Rimar 5 níveis,
 Formas com aviso uma só vez, Memória 5 níveis. Biblioteca PT 8 041 MP3 (131 282 880 B) e EN
@@ -154,7 +169,7 @@ Formas com aviso uma só vez, Memória 5 níveis. Biblioteca PT 8 041 MP3 (131 2
 
 | Campo | Valor |
 | --- | --- |
-| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.6.apk` |
+| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.7.apk` |
 | Tamanho | 340 303 167 bytes (aprox. 340,3 MB) |
 | `sha256` | `43148e459853444227a599ad72e03727eb70b6fbd0b63e63b7df176ec7b5cd0b` |
 | Package / versão | `pt.sabichao.app` / `1.0.6` (versionCode `7`) |
