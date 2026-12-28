@@ -237,12 +237,14 @@ function buildInventory(lang, packs) {
   }
 
   // L_rimar: por cada conjunto, as 6 permutações das 3 opções (prompt e repetição) das
-  // distrações do nível (`no`; nos níveis 1 também `mesmo`) + o par que rima
+  // distrações do nível (`no`; nos níveis 1 também `mesmo`) + o par que rima. Nos níveis 4
+  // e 5 (rimas de duas sílabas) a voz só diz a palavra-alvo, sem ler as opções.
   {
     const arr = [];
     const perms = a => a.length <= 1 ? [a] : a.flatMap((x, i) => perms(a.slice(0, i).concat(a.slice(i + 1))).map(r => [x, ...r]));
     for (const set of p.RIM) {
       arr.push(m.rimaOk(set.p, set.ok[0], set.fim));
+      if (set.n === 3) arr.push(m.rimaPromptLivre(set.p), m.rimaNoLivre(set.p));
       const pares = set.n === 3 ? [set.no] : [set.no, set.mesmo];
       for (const pair of pares) {
         const nomes = [set.ok[0], pair[0][0], pair[1][0]];

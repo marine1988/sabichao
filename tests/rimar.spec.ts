@@ -56,10 +56,10 @@ async function acertarEProxima(page: Page, alvo: string): Promise<void> {
 }
 
 /** Abre o painel rápido do nível (toque longo nas bolinhas) e escolhe um dos três níveis. */
-async function abrirNivel(page: Page, nivel: 1 | 2 | 3): Promise<void> {
+async function abrirNivel(page: Page, nivel: 1 | 2 | 3 | 4 | 5): Promise<void> {
   await longPress(page, page.locator('#nivel'))
   await expect(page.locator('#nivelPainel')).toBeVisible()
-  await expect(page.locator('#nivelLista button')).toHaveCount(3)
+  await expect(page.locator('#nivelLista button')).toHaveCount(5)
   await page.locator('#nivelLista button').nth(nivel - 1).click()
   await expect(page.locator('#nivelPainel')).toBeHidden()
 }
@@ -87,7 +87,7 @@ test.describe('Rimar', () => {
     await startGame(page, 'rimar')
 
     await expect(page.locator('#jogoTitulo')).toHaveText('Rimar')
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 1 de 3/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 1 de 5/)
 
     await expect(page.locator('#opcoes .rimaOpt')).toHaveCount(3)
     await expect(page.locator('#opcoes')).toHaveAttribute('data-n', '3')
@@ -247,9 +247,10 @@ test.describe('Rimar', () => {
     }
   })
 
-  test('três níveis: nível 2 com distratores do mesmo som e nível 3 com rimas de duas sílabas', async ({
+  test('cinco níveis: nível 2 com distratores do mesmo som, nível 3 com rimas de duas sílabas e níveis 4 e 5 com quatro opções e a voz só a dizer a palavra', async ({
     page,
   }) => {
+    test.setTimeout(120_000)
     // gerador determinístico: os sorteios do jogo deixam de ser aleatórios entre execuções
     await page.addInitScript((seed) => {
       let a = seed >>> 0
@@ -262,13 +263,19 @@ test.describe('Rimar', () => {
     }, 8)
     await stubVoz(page)
     await gotoHome(page)
+    // 10 rondas por sessão: chega para os cinco níveis sem chegar ao ecrã final
+    await page.evaluate(() => {
+      const S = (0, eval)('S') as { rounds: number }
+      S.rounds = 10
+      ;(0, eval)('save()')
+    })
     await startGame(page, 'rimar')
 
     const banco = await lerBanco(page, 'pt')
     const doBanco = (p: string) => banco.find((b) => b.p === p)
 
     // nível 1: rimas claras (banco n:1), 3 opções
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 1 de 3/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 1 de 5/)
     const n1 = await lerRonda(page)
     await expect(page.locator('#opcoes .rimaOpt')).toHaveCount(3)
     expect(doBanco(n1.alvo), `alvo ${n1.alvo} do nível 1`).toBeTruthy()
@@ -277,8 +284,8 @@ test.describe('Rimar', () => {
     // nível 2: os distratores começam pelo mesmo som da palavra-alvo
     await acertarEProxima(page, n1.alvo)
     await abrirNivel(page, 2)
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 2 de 3/)
-    for (let i = 0; i < 3; i++) {
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 2 de 5/)
+    for (let i = 0; i < 1; i++) {
       const r = await lerRonda(page)
       expect(doBanco(r.alvo)?.n, `${r.alvo} nível 2 usa rimas claras`).toBe(1)
       await expect(page.locator('#opcoes .rimaOpt')).toHaveCount(3)
@@ -295,8 +302,8 @@ test.describe('Rimar', () => {
 
     // nível 3: rimas de duas sílabas (banco n:3), 3 opções
     await abrirNivel(page, 3)
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 3 de 3/)
-    for (let i = 0; i < 4; i++) {
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 3 de 5/)
+    for (let i = 0; i < 3; i++) {
       const r = await lerRonda(page)
       const entrada = doBanco(r.alvo)
       expect(entrada, `${r.alvo} existe no banco`).toBeTruthy()
@@ -308,7 +315,45 @@ test.describe('Rimar', () => {
       expect(silabas(r.fim), `final -${r.fim} tem duas sílabas`).toBeGreaterThanOrEqual(2)
       expect(silabas(r.alvo), `${r.alvo} tem pelo menos duas sílabas`).toBeGreaterThanOrEqual(2)
       expect(silabas(certa(r)), `${certa(r)} tem pelo menos duas sílabas`).toBeGreaterThanOrEqual(2)
-      if (i < 3) await acertarEProxima(page, r.alvo)
+      await acertarEProxima(page, r.alvo)
+    }
+
+    // nível 4: quatro opções, e a voz já não lê as opções (só diz a palavra-alvo)
+    await abrirNivel(page, 4)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 4 de 5/)
+    for (let i = 0; i < 2; i++) {
+      const r = await lerRonda(page)
+      const entrada = doBanco(r.alvo)
+      expect(entrada?.n, `${r.alvo} nível 4 usa o banco de duas sílabas`).toBe(3)
+      await expect(page.locator('#opcoes .rimaOpt')).toHaveCount(4)
+      await expect(page.locator('#opcoes')).toHaveAttribute('data-n', '4')
+      expect(new Set(nomes(r)).size, 'quatro palavras diferentes').toBe(4)
+      expect(erradas(r), 'três opções erradas').toHaveLength(3)
+      expect(r.opcoes.filter((o) => o.rima), 'uma só rima').toHaveLength(1)
+      const pergunta = `Qual rima com ${r.alvo}?`
+      await expect(page.locator('#legenda')).toHaveText(pergunta)
+      await expect(page.locator('#vivo')).toHaveText(pergunta)
+      expect((await falado(page)).join(' | ')).toContain(pergunta)
+      for (const n of nomes(r)) {
+        expect(pergunta, 'a pergunta do nível 4 não nomeia as opções').not.toContain(n)
+      }
+      await acertarEProxima(page, r.alvo)
+    }
+
+    // nível 5: quatro opções com dois distratores pelo mesmo som inicial
+    await abrirNivel(page, 5)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 5 de 5/)
+    for (let i = 0; i < 2; i++) {
+      const r = await lerRonda(page)
+      const entrada = doBanco(r.alvo)
+      expect(entrada?.n, `${r.alvo} nível 5 usa o banco de duas sílabas`).toBe(3)
+      await expect(page.locator('#opcoes .rimaOpt')).toHaveCount(4)
+      expect(new Set(nomes(r)).size, 'quatro palavras diferentes').toBe(4)
+      expect(erradas(r), 'três opções erradas').toHaveLength(3)
+      const mesmoSom = erradas(r).filter((o) => o.palavra[0] === r.alvo[0])
+      expect(mesmoSom.length, `nível 5: dois distratores começam como ${r.alvo}`).toBeGreaterThanOrEqual(2)
+      await expect(page.locator('#legenda')).toHaveText(`Qual rima com ${r.alvo}?`)
+      await acertarEProxima(page, r.alvo)
     }
 
     // o banco de rimas de duas sílabas tem, de facto, finais de duas sílabas
@@ -387,7 +432,7 @@ test.describe('Rimar', () => {
 
     await startGame(page, 'rimar')
     await expect(page.locator('#jogoTitulo')).toHaveText('Rhyme Time')
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Level 1 of 3/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Level 1 of 5/)
 
     const r = await lerRonda(page)
     expect(r.opcoes).toHaveLength(3)
@@ -426,7 +471,7 @@ test.describe('Rimar', () => {
     await longPress(page, page.locator('#nivel'))
     await expect(page.locator('#nivelPainel')).toBeVisible()
     await expect(page.locator('#nivelJogo')).toContainText('Rhyme Time')
-    await expect(page.locator('#nivelLista button')).toHaveCount(3)
+    await expect(page.locator('#nivelLista button')).toHaveCount(5)
     await expect(page.locator('#nivelLista button').first()).toContainText(
       'Clear rhymes and familiar words',
     )

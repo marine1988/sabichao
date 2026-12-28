@@ -1084,11 +1084,17 @@ function packPT() {
     rimaPrompt: function rimaPrompt(alvo, n) {
       return 'Qual rima com ' + alvo + '? ' + cap(n[0]) + ', ' + n[1] + ' ou ' + n[2] + '.';
     },
+    rimaPromptLivre: function rimaPromptLivre(alvo) {
+      return 'Qual rima com ' + alvo + '?';
+    },
     rimaOk: function rimaOk(a, b, fim) {
       return cap(a) + ' e ' + b + ' rimam: os dois acabam em -' + fim + '.';
     },
     rimaNo: function rimaNo(alvo, n) {
       return 'Ouve outra vez: ' + cap(n[0]) + ', ' + n[1] + ' ou ' + n[2] + '. Qual rima com ' + alvo + '?';
+    },
+    rimaNoLivre: function rimaNoLivre(alvo) {
+      return 'Ouve outra vez. Qual rima com ' + alvo + '?';
     },
     lerPrompt: 'Lê e escolhe a palavra que está na imagem.',
     lerPrompt1: function lerPrompt1(w) {
@@ -1391,7 +1397,7 @@ function packPT() {
     },
     rimar: {
       nome: 'Rimar',
-      niveis: ['Rimas claras e palavras conhecidas', 'Distratores que começam pelo mesmo som', 'Rimas de duas sílabas']
+      niveis: ['Rimas claras e palavras conhecidas', 'Distratores que começam pelo mesmo som', 'Rimas de duas sílabas', 'Quatro opções e a voz só diz a palavra', 'Quatro opções, com os distratores do mesmo som']
     },
     ler: {
       nome: 'Lê e Escolhe',
@@ -2494,11 +2500,17 @@ function packEN() {
     rimaPrompt: function rimaPrompt(alvo, n) {
       return 'Which one rhymes with ' + alvo + '? ' + cap(n[0]) + ', ' + n[1] + ' or ' + n[2] + '.';
     },
+    rimaPromptLivre: function rimaPromptLivre(alvo) {
+      return 'Which one rhymes with ' + alvo + '?';
+    },
     rimaOk: function rimaOk(a, b, fim) {
       return cap(a) + ' and ' + b + ' rhyme: they both end in -' + fim + '.';
     },
     rimaNo: function rimaNo(alvo, n) {
       return 'Listen again: ' + cap(n[0]) + ', ' + n[1] + ' or ' + n[2] + '. Which one rhymes with ' + alvo + '?';
+    },
+    rimaNoLivre: function rimaNoLivre(alvo) {
+      return 'Listen again. Which one rhymes with ' + alvo + '?';
     },
     lerPrompt: 'Read and choose the word in the picture.',
     lerPrompt1: function lerPrompt1(w) {
@@ -2801,7 +2813,7 @@ function packEN() {
     },
     rimar: {
       nome: 'Rhyme Time',
-      niveis: ['Clear rhymes and familiar words', 'Distractors that start with the same sound', 'Two-syllable rhymes']
+      niveis: ['Clear rhymes and familiar words', 'Distractors that start with the same sound', 'Two-syllable rhymes', 'Four options, only the word is spoken', 'Four options, distractors with the same first sound']
     },
     ler: {
       nome: 'Read and Choose',
@@ -3166,8 +3178,14 @@ var somParte = function somParte(p, l) {
 };
 var rimPool = function rimPool(level) {
   return P.RIM.filter(function (r) {
-    return r.n === (level === 3 ? 3 : 1);
+    return r.n === (level >= 3 ? 3 : 1);
   });
+};
+var rimaDistratores = function rimaDistratores(level, set) {
+  return level === 1 || level === 3 ? set.no : level === 2 ? set.mesmo : level === 4 ? [set.no[0], set.no[1], set.mesmo[0]] : [set.mesmo[0], set.mesmo[1], set.no[0]];
+};
+var rimarLivre = function rimarLivre(level) {
+  return level >= 4;
 };
 var rimaPalavra = function rimaPalavra(w, fim) {
   return w.slice(0, w.length - fim.length) + '<b>' + w.slice(w.length - fim.length) + '</b>';
@@ -3726,7 +3744,7 @@ var GAMES = {
   rimar: {
     icon: 'j-rimar',
     cor: ['#223159', '#1A2646', '#101A30', '#FF8A6B'],
-    nv: 3,
+    nv: 5,
     round: function round(gs, level) {
       var m = P.m,
         pool = rimPool(level),
@@ -3737,7 +3755,8 @@ var GAMES = {
       G.last = k;
       var set = pool[keys.indexOf(k)];
       G.key = k;
-      var no = level === 2 ? set.mesmo : set.no;
+      var no = rimaDistratores(level, set),
+        livre = rimarLivre(level);
       var itens = shuffle([{
         p: set.ok,
         ok: true
@@ -3756,7 +3775,7 @@ var GAMES = {
       box.innerHTML = rimaCartao(set.p, set.e, set.fim, 'palavra-p');
       $('cena').append(box);
       itens.forEach(function (o) {
-        var b = card(rimaCartao(o.p[0], o.p[1], set.fim, 'palavra'), o.ok, o.ok ? m.rimaOk(set.p, o.p[0], set.fim) : m.rimaNo(set.p, nomes), o.p[0]);
+        var b = card(rimaCartao(o.p[0], o.p[1], set.fim, 'palavra'), o.ok, o.ok ? m.rimaOk(set.p, o.p[0], set.fim) : livre ? m.rimaNoLivre(set.p) : m.rimaNo(set.p, nomes), o.p[0]);
         b.classList.add('rimaOpt');
         b.dataset.palavra = o.p[0];
         b.dataset.rima = o.ok ? '1' : '0';
@@ -3770,7 +3789,7 @@ var GAMES = {
           return b.disabled = true;
         });
       };
-      G.prompt = m.rimaPrompt(set.p, nomes);
+      G.prompt = livre ? m.rimaPromptLivre(set.p) : m.rimaPrompt(set.p, nomes);
     }
   },
   ler: {
@@ -6199,12 +6218,12 @@ var DEMOS = {
   },
   rimar: function rimar(level, step, cena) {
     return _asyncToGenerator(_regenerator().m(function _callee1() {
-      var m, set, no, itens, nomes, box, ops, cAlvo, errados;
+      var m, set, no, livre, itens, nomes, box, ops, cAlvo, errados;
       return _regenerator().w(function (_context1) {
         while (1) switch (_context1.n) {
           case 0:
             m = P.m, set = pick(rimPool(level));
-            no = level === 2 ? set.mesmo : set.no;
+            no = rimaDistratores(level, set), livre = rimarLivre(level);
             itens = shuffle([{
               p: set.ok,
               ok: true
@@ -6222,7 +6241,7 @@ var DEMOS = {
             box.dataset.final = set.fim;
             box.innerHTML = rimaCartao(set.p, set.e, set.fim, 'palavra-p');
             ops = el('div', 'opcoes');
-            ops.dataset.n = '3';
+            ops.dataset.n = String(itens.length);
             cAlvo = null;
             errados = [];
             itens.forEach(function (o) {
@@ -6235,11 +6254,11 @@ var DEMOS = {
             });
             cena.append(box, ops);
             _context1.n = 1;
-            return step(m.rimaPrompt(set.p, nomes));
+            return step(livre ? m.rimaPromptLivre(set.p) : m.rimaPrompt(set.p, nomes));
           case 1:
             errados[0].classList.add('vista', 'no');
             _context1.n = 2;
-            return step(m.rimaNo(set.p, nomes));
+            return step(livre ? m.rimaNoLivre(set.p) : m.rimaNo(set.p, nomes));
           case 2:
             cAlvo.classList.add('vista', 'ok');
             cena.append(rimaParEl(set));

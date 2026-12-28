@@ -33,7 +33,7 @@ só pede `manifest.<jogo>.json` quando um jogo abre — ver [Manifest por jogo](
 
 ## Inventário PT (`tools/audio/phrases_pt.json`)
 
-Fonte de verdade das frases a gerar: 17 categorias, **6 906 entradas**, **6 905 frases únicas**
+Fonte de verdade das frases a gerar: 17 categorias, **6 924 entradas**, **6 923 frases únicas**
 (1 frase repetida entre categorias), já depois de resolver `[texto|fala]` → fala e `{L}` → nome
 da letra.
 
@@ -42,7 +42,7 @@ da letra.
 | `A_fixas` | 18 | | `I_formas` | 99 |
 | `A_voz_pais` | 44 | | `J_palmas` | 515 |
 | `B_letras` | 965 | | `K_comeca` | 116 |
-| `C_juntar` | 325 | | `L_rimar` | 392 |
+| `C_juntar` | 325 | | `L_rimar` | 410 |
 | `D_contar` | 482 | | `M_ler` | 76 |
 | `E_numeros` | 1 108 | | `N_pontinhos` | 21 |
 | `F_somar` | 600 | | `O_falta` | 393 |
@@ -97,10 +97,10 @@ mono 32 kbps**).
 
 ### Estado atual da biblioteca
 
-- `assets/audio/pt/manifest.json`: **6 905 entradas** (exatamente as 6 905 frases únicas do
+- `assets/audio/pt/manifest.json`: **6 923 entradas** (exatamente as 6 923 frases únicas do
   inventário; chaves = `sha1(frase)`, sem colisões); **745 743 bytes** — é o manifest completo,
   usado por QA/compatibilidade, e **nunca é pedido pela app** (ver abaixo);
-- **6 905 ficheiros MP3** em `assets/audio/pt/`, **111 427 104 bytes** (~111,4 MB), mono 48 kHz
+- **6 923 ficheiros MP3** em `assets/audio/pt/`, **111 649 344 bytes** (~111,4 MB), mono 48 kHz
   32 kbps, voz **Edge TTS `pt-PT-DuarteNeural`** (JGP-50; a biblioteca OmniVoice/Dora tinha
   76 502 880 bytes e ~5,31 h; a Edge TTS tem ~7,74 h — a Duarte fala um pouco mais devagar);
 - duração estimada a 32 kbps: ~7,74 h.
@@ -121,7 +121,7 @@ mono 32 kbps**).
 ## Biblioteca EN (inglês) (JGP-47)
 
 Em inglês (`?lang=en`) a biblioteca é um espelho da PT-PT em `assets/audio/en/`: 17 categorias,
-**7 543 entradas**, **7 496 frases únicas** (47 frases repetidas entre categorias, já depois de
+**7 563 entradas**, **7 516 frases únicas** (47 frases repetidas entre categorias, já depois de
 deduplicar dentro de cada categoria), voz sintetizada fora do jogo — nada muda em
 runtime (o jogo continua a ler só ficheiros estáticos do próprio site, e o fallback TTS é o
 mesmo).
@@ -140,7 +140,7 @@ mesmo).
 | `I_formas` | 99 | 99 | iguais |
 | `J_palmas` | 515 | 515 | iguais |
 | `K_comeca` | 142 | 116 | 71 palavras EN (vs 58 PT) × 2 |
-| `L_rimar` | 630 | 392 | 30 conjuntos EN (vs 20), 6 permutações × `no`+`mesmo` |
+| `L_rimar` | 650 | 410 | 30 conjuntos EN (vs 20), 6 permutações × `no`+`mesmo` + 2 frases dos níveis 4–5 |
 | `M_ler` | 62 | 76 | mais repetições de `ok`/leitura lenta entre níveis EN |
 | `N_pontinhos` | 21 | 21 | iguais |
 | `O_falta` | 393 | 393 | iguais |
@@ -151,7 +151,7 @@ mesmo).
 `assets/app.js` num sandbox Node (`vm`) e enumera as mesmas chamadas a `m.*`/`ui.*` que os jogos
 e as demonstrações fazem (resolve `[mostra|fala]` → fala e `{L}` → nome da letra, e deduplica
 por categoria). Antes de escrever o EN, **confirma que reproduz exatamente o `phrases_pt.json`**
-(mesmas 17 categorias, 6 906 entradas, 6 905 frases únicas) — se não, sai 1. `--check` valida sem
+(mesmas 17 categorias, 6 924 entradas, 6 923 frases únicas) — se não, sai 1. `--check` valida sem
 escrever. Os textos EN usam o `ladybird`/`en-GB` do pack `id:'en'` (o mesmo que `P.fala='en-GB'`).
 
 ### Escolha da voz EN (2–3 opções, Whisper + amostras)
@@ -194,9 +194,9 @@ uv run --with edge-tts python tools/audio/gen_audio_edge.py \
 
 ### Estado atual da biblioteca EN
 
-- `assets/audio/en/manifest.json`: **7 496 entradas**, **809 571 bytes** (chaves = sha1 das
+- `assets/audio/en/manifest.json`: **7 516 entradas**, **811 731 bytes** (chaves = sha1 das
   frases únicas EN, sem colisões);
-- **7 496 MP3** em `assets/audio/en/`, **135 063 840 bytes** (~135,1 MB), mono 48 kHz 32 kbps,
+- **7 516 MP3** em `assets/audio/en/`, **135 348 576 bytes** (~135,1 MB), mono 48 kHz 32 kbps,
   durações da amostra 1,87–9,10 s (~9,4 h de áudio);
 - geração real: **7 432 gerados, 0 falhados, 777,1 s (~13,0 min)** a 9,7 frases/s (16 workers);
 - 15 parciais em `assets/audio/en/` (mesma partição do PT, `split_manifest.py` com
@@ -215,7 +215,7 @@ uv run --with edge-tts python tools/audio/gen_audio_edge.py \
   | `manifest.formas.json` | 99 | 10 695 |
   | `manifest.palmas.json` | 515 | 55 623 |
   | `manifest.comeca.json` | 142 | 15 339 |
-  | `manifest.rimar.json` | 630 | 68 043 |
+  | `manifest.rimar.json` | 650 | 70 203 |
   | `manifest.ler.json` | 62 | 6 699 |
   | `manifest.pontinhos.json` | 21 | 2 271 |
   | `manifest.falta.json` | 393 | 42 447 |
@@ -346,13 +346,13 @@ parciais EN estão na tabela da [Biblioteca EN](#biblioteca-en-inglês-jgp-47).
 | `manifest.formas.json` | `I_formas` | 99 | 10 695 |
 | `manifest.palmas.json` | `J_palmas` | 515 | 55 623 |
 | `manifest.comeca.json` | `K_comeca` | 116 | 12 531 |
-| `manifest.rimar.json` | `L_rimar` | 392 | 42 339 |
+| `manifest.rimar.json` | `L_rimar` | 410 | 44 283 |
 | `manifest.ler.json` | `M_ler` | 76 | 8 211 |
 | `manifest.pontinhos.json` | `N_pontinhos` | 21 | 2 271 |
 | `manifest.falta.json` | `O_falta` | 393 | 42 447 |
 
 - **Partição, não cópia**: cada chave `sha1` fica exatamente num parcial; a união dos 15 ==
-  `manifest.json` (6 905 chaves). Uma frase que apareça em mais de uma categoria vai para o
+  `manifest.json` (6 923 chaves). Uma frase que apareça em mais de uma categoria vai para o
   `comum` (não se repete nos jogos) para estar sempre disponível quando qualquer jogo abre.
 - **Decisão:** `manifest.json` completo **mantém-se** em `assets/audio/pt/` como artefacto de
   QA/compatibilidade (testes, scripts antigos, `gen_audio*.py` continuam a escrevê-lo). A app
@@ -473,7 +473,7 @@ parciais EN estão na tabela da [Biblioteca EN](#biblioteca-en-inglês-jgp-47).
   **`sabichao-audio`** da voz OmniVoice e as caches de casca antigas) são **apagadas**; deixa de
   haver migração de áudio antigo. Num bump normal de `CACHE` (ex.: v32→v33) a cache de áudio
   mantém-se (o áudio ouvido fica em cache entre versões da casca).
-- Os 6 905 MP3 PT e os 7 496 MP3 EN **não** entram no `ASSETS` de precache: o handler de `fetch` (cache-first)
+- Os 6 923 MP3 PT e os 7 516 MP3 EN **não** entram no `ASSETS` de precache: o handler de `fetch` (cache-first)
   procura primeiro na cache de áudio (`AUDIO_CACHE`) e depois na `CACHE` de casca (compatibilidade), e guarda
   as respostas 200 inteiras do site na cache de áudio (áudio) ou em `CACHE` (casca). O
   elemento `<audio>` pede com `Range`: se não estiver em cache, o SW vai à rede **sem `Range`**

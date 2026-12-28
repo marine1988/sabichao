@@ -5,14 +5,15 @@
    Duas caches separadas (JGP-45; áudio revisto no JGP-50; v3 com as formas novas):
    - CACHE (sabichao-vN): só a casca versionada (HTML/CSS/JS/fontes/ícones + manifest comum).
      Quando CACHE sobe, as versões antigas são apagadas.
-   - AUDIO_CACHE ('sabichao-audio-v3'): biblioteca de áudio (manifests e MP3), conteúdo
+   - AUDIO_CACHE ('sabichao-audio-v4'): biblioteca de áudio (manifests e MP3), conteúdo
      endereçado por sha1. É persistente entre bumps de CACHE (não é apagada quando a casca
      muda), mas TEM de ser reapontada quando o conteúdo dos MP3 muda (JGP-50: voz PT trocada
      de OmniVoice/Dora para Edge TTS pt-PT; v3: o jogo Formas passou a ter 8 formas e 99
      frases — os manifest.<jogo>.json são servidos cache-first, por isso a cache de áudio tem
-     de mudar de nome para os clientes apanharem o manifest novo). */
-const CACHE = 'sabichao-v33';
-const AUDIO_CACHE = 'sabichao-audio-v3';
+     de mudar de nome para os clientes apanharem o manifest novo; v4: Rimar com 5 níveis e as
+   frases «Qual rima com…?» sem as opções). */
+const CACHE = 'sabichao-v34';
+const AUDIO_CACHE = 'sabichao-audio-v4';
 const ASSETS = [
   './',
   './index.html',

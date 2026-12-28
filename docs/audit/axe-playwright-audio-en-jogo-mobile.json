@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-27T14:09:58.619Z",
+  "timestamp": "2026-12-28T00:36:58.431Z",
   "url": "http://localhost:4173/?lang=en#letras",
   "toolOptions": {
     "runOnly": {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"hat\"><span class=\"emoji\">🎩</span><span class=\"palavra\"><b>h</b>at</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
           "target": [
-            "button[aria-label=\"hat\"]"
+            "button[aria-label=\"snowman\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in trumpet. Which one starts with T?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in train. Which one starts with T?</div>",
           "target": [
             "#vivo"
           ]
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"hat\"><span class=\"emoji\">🎩</span><span class=\"palavra\"><b>h</b>at</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
           "target": [
-            "button[aria-label=\"hat\"]"
+            "button[aria-label=\"snowman\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in trumpet. Which one starts with T?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in train. Which one starts with T?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in trumpet. Which one starts with T?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in train. Which one starts with T?</div>",
           "target": [
             "#vivo"
           ]
@@ -3009,9 +3009,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"hat\"><span class=\"emoji\">🎩</span><span class=\"palavra\"><b>h</b>at</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
           "target": [
-            "button[aria-label=\"hat\"]"
+            "button[aria-label=\"snowman\"]"
           ]
         },
         {
@@ -3045,7 +3045,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in trumpet. Which one starts with T?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in train. Which one starts with T?</div>",
           "target": [
             "#vivo"
           ]
@@ -3081,7 +3081,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in trumpet. Which one starts with T?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in train. Which one starts with T?</div>",
           "target": [
             "#vivo"
           ]
@@ -3131,7 +3131,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in trumpet. Which one starts with T?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in train. Which one starts with T?</div>",
           "target": [
             "#vivo"
           ]
@@ -3341,9 +3341,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"hat\"><span class=\"emoji\">🎩</span><span class=\"palavra\"><b>h</b>at</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
           "target": [
-            "button[aria-label=\"hat\"]"
+            "button[aria-label=\"snowman\"]"
           ]
         },
         {
@@ -3405,7 +3405,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in trumpet. Which one starts with T?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in train. Which one starts with T?</div>",
           "target": [
             "#vivo"
           ]
@@ -3531,9 +3531,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"hat\"><span class=\"emoji\">🎩</span><span class=\"palavra\"><b>h</b>at</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
           "target": [
-            "button[aria-label=\"hat\"]"
+            "button[aria-label=\"snowman\"]"
           ]
         },
         {
@@ -3567,7 +3567,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in trumpet. Which one starts with T?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letter T. T, as in train. Which one starts with T?</div>",
           "target": [
             "#vivo"
           ]
@@ -3761,9 +3761,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"hat\"><span class=\"emoji\">🎩</span><span class=\"palavra\"><b>h</b>at</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
           "target": [
-            "button[aria-label=\"hat\"]"
+            "button[aria-label=\"snowman\"]"
           ]
         },
         {
@@ -4744,9 +4744,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"hat\"><span class=\"emoji\">🎩</span><span class=\"palavra\"><b>h</b>at</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"snowman\"><span class=\"emoji\">⛄</span><span class=\"palavra\"><b>s</b>nowman</span></button>",
           "target": [
-            "button[aria-label=\"hat\"]"
+            "button[aria-label=\"snowman\"]"
           ]
         },
         {
@@ -5080,7 +5080,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Letter T. T, as in trumpet. Which one starts with T?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Letter T. T, as in train. Which one starts with T?</p>",
           "target": [
             "#legenda"
           ],

@@ -193,7 +193,7 @@ Corpo `{pontuacoes:{<jogo>: <nível>}}`. Jogos válidos (os 14 `GIDS`):
 | `letras` | 4 | | `formas` | 5 |
 | `juntar` | 5 | | `palmas` | 4 |
 | `contar` | 3 | | `comeca` | 3 |
-| `numeros` | 4 | | `rimar` | 3 |
+| `numeros` | 4 | | `rimar` | 5 |
 | `mais` | 4 | | `ler` | 4 |
 | `somar` | 3 | | `pontinhos` | 4 |
 | `memoria` | 5 | | `falta` | 5 |

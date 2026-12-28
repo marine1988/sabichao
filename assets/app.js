@@ -357,8 +357,10 @@ const m={
   somNo:(fala,modelo)=>'Ouve outra vez: '+fala+', como em '+modelo+'.',
   /* Rimar */
   rimaPrompt:(alvo,n)=>'Qual rima com '+alvo+'? '+cap(n[0])+', '+n[1]+' ou '+n[2]+'.',
+  rimaPromptLivre:alvo=>'Qual rima com '+alvo+'?',
   rimaOk:(a,b,fim)=>cap(a)+' e '+b+' rimam: os dois acabam em -'+fim+'.',
   rimaNo:(alvo,n)=>'Ouve outra vez: '+cap(n[0])+', '+n[1]+' ou '+n[2]+'. Qual rima com '+alvo+'?',
+  rimaNoLivre:alvo=>'Ouve outra vez. Qual rima com '+alvo+'?',
   /* Lê e Escolhe */
   lerPrompt:'Lê e escolhe a palavra que está na imagem.',
   lerPrompt1:w=>'Lê e escolhe a palavra que está na imagem. '+cap(w)+'.',
@@ -503,7 +505,7 @@ const jogos={
   formas:{nome:'Formas',niveis:['Círculo, quadrado e triângulo','Juntam-se o retângulo e a estrela','Rodadas, tamanhos diferentes e uma só cor','Chegam o losango, o pentágono, o hexágono e o oval','Cinco opções e as formas mais parecidas']},
   palmas:{nome:'Bater Palmas',niveis:['Palavras de 1 e 2 sílabas','Palavras de 3 sílabas','Palavras de 4 sílabas','1 a 4 sílabas e «qual tem mais?»']},
   comeca:{nome:'Começa Por…',niveis:['Qual começa como…? 3 imagens, sem letra','A letra aparece e ouve-se o som','4 imagens, mais sons: j, ch, c, g']},
-  rimar:{nome:'Rimar',niveis:['Rimas claras e palavras conhecidas','Distratores que começam pelo mesmo som','Rimas de duas sílabas']},
+  rimar:{nome:'Rimar',niveis:['Rimas claras e palavras conhecidas','Distratores que começam pelo mesmo som','Rimas de duas sílabas','Quatro opções e a voz só diz a palavra','Quatro opções, com os distratores do mesmo som']},
   ler:{nome:'Lê e Escolhe',niveis:['2 palavras muito diferentes, com a palavra dita','3 palavras, sem ouvir a palavra','Pares mínimos: gato, pato, rato','Palavras com dígrafos e 5–6 letras']},
   pontinhos:{nome:'Pontinhos',niveis:['1 a 3 pontos','1 a 5 pontos, em dado','1 a 6 pontos, em dado','5 a 10 pontos, em ten-frame']},
   falta:{nome:'Qual Falta?',niveis:['1 a 5, a contar para a frente','1 a 10, a contar para a frente','1 a 20, a contar para a frente','Contagem para trás, de 10 a 1','Saltos de 2, 5 e 10, até 50']}
@@ -806,8 +808,10 @@ const m={
   somNo:(fala,modelo)=>'Listen again: '+fala+', as in '+modelo+'.',
   /* Rhyme Time */
   rimaPrompt:(alvo,n)=>'Which one rhymes with '+alvo+'? '+cap(n[0])+', '+n[1]+' or '+n[2]+'.',
+  rimaPromptLivre:alvo=>'Which one rhymes with '+alvo+'?',
   rimaOk:(a,b,fim)=>cap(a)+' and '+b+' rhyme: they both end in -'+fim+'.',
   rimaNo:(alvo,n)=>'Listen again: '+cap(n[0])+', '+n[1]+' or '+n[2]+'. Which one rhymes with '+alvo+'?',
+  rimaNoLivre:alvo=>'Listen again. Which one rhymes with '+alvo+'?',
   /* Read and Choose */
   lerPrompt:'Read and choose the word in the picture.',
   lerPrompt1:w=>'Read and choose the word in the picture. '+cap(w)+'.',
@@ -952,7 +956,7 @@ const jogos={
   formas:{nome:'Shapes',niveis:['Circle, square and triangle','Rectangle and star join in','Turned, different sizes and one colour','Diamond, pentagon, hexagon and oval join in','Five options and the most alike shapes']},
   palmas:{nome:'Clap the Syllables',niveis:['Words with 1 and 2 syllables','Words with 3 syllables','Words with 4 syllables','1 to 4 syllables, and “which has more?”']},
   comeca:{nome:'Starts With…',niveis:['Which one starts like…? 3 pictures, no letter','The letter appears and you hear the sound','4 pictures, more sounds: j, ch, sh']},
-  rimar:{nome:'Rhyme Time',niveis:['Clear rhymes and familiar words','Distractors that start with the same sound','Two-syllable rhymes']},
+  rimar:{nome:'Rhyme Time',niveis:['Clear rhymes and familiar words','Distractors that start with the same sound','Two-syllable rhymes','Four options, only the word is spoken','Four options, distractors with the same first sound']},
   ler:{nome:'Read and Choose',niveis:['2 very different words, with the word spoken','3 words, without hearing the word','Minimal pairs: cat, hat, bat','Words with digraphs and 5–6 letters']},
   pontinhos:{nome:'Dots',niveis:['1 to 3 dots','1 to 5 dots, dice pattern','1 to 6 dots, dice pattern','5 to 10 dots, in a ten-frame']},
   falta:{nome:"What's Missing?",niveis:['1 to 5, counting up','1 to 10, counting up','1 to 20, counting up','Counting back, from 10 to 1','Steps of 2, 5 and 10, up to 50']}
@@ -1108,7 +1112,12 @@ const somParte=(p,l)=>'<span class="emoji" aria-hidden="true">'+p[1]+'</span><sp
   p[0].slice(0,l.length)+'</b>'+p[0].slice(l.length)+'</span>';
 /* Rimar: banco por nível (1–2 rimas claras, 3 rimas de duas sílabas), palavra com o final
    destacado e o par que rima no fim da ronda. */
-const rimPool=level=>P.RIM.filter(r=>r.n===(level===3?3:1));
+const rimPool=level=>P.RIM.filter(r=>r.n===(level>=3?3:1));
+/* Rimar: distratores por nível (1–5) e, a partir do 4, a voz só diz a palavra-alvo
+   (as opções ficam só à vista: obriga a ler a imagem e o fim de cada palavra). */
+const rimaDistratores=(level,set)=>level===1||level===3?set.no:level===2?set.mesmo:
+  level===4?[set.no[0],set.no[1],set.mesmo[0]]:[set.mesmo[0],set.mesmo[1],set.no[0]];
+const rimarLivre=level=>level>=4;
 const rimaPalavra=(w,fim)=>w.slice(0,w.length-fim.length)+'<b>'+w.slice(w.length-fim.length)+'</b>';
 const rimaCartao=(w,e,fim,cls)=>'<span class="emoji" aria-hidden="true">'+e+'</span><span class="'+cls+'">'+rimaPalavra(w,fim)+'</span>';
 function rimaParEl(set){
@@ -1429,13 +1438,14 @@ comeca:{icon:'j-comeca',cor:['#1D2F4E','#15253E','#0B1628','#FFD479'],nv:3,
     const nomes=itens.map(o=>o.p[0]);
     G.prompt=level===1?m.somPrompt1(nomes,modelo[0]):m.somPrompt2(nomes,alvo.fala,modelo[0]);
   }},
-rimar:{icon:'j-rimar',cor:['#223159','#1A2646','#101A30','#FF8A6B'],nv:3,
+rimar:{icon:'j-rimar',cor:['#223159','#1A2646','#101A30','#FF8A6B'],nv:5,
   round(gs,level){
     const m=P.m,pool=rimPool(level),keys=pool.map(r=>r.p);
     const k=wpick(keys,gs.m,G.last);G.last=k;
     const set=pool[keys.indexOf(k)];G.key=k;
-    /* nível 2: os distratores começam pelo mesmo som da palavra-alvo (obriga a ouvir o fim) */
-    const no=level===2?set.mesmo:set.no;
+    /* níveis 1 e 2: rimas claras (`no` ou `mesmo`); 3: rimas de duas sílabas;
+       4 e 5: quatro opções e a voz só diz a palavra-alvo */
+    const no=rimaDistratores(level,set),livre=rimarLivre(level);
     const itens=shuffle([{p:set.ok,ok:true}].concat(no.map(p=>({p,ok:false}))));
     const nomes=itens.map(o=>o.p[0]);
     const box=el('div','rimasAlvo');
@@ -1444,14 +1454,14 @@ rimar:{icon:'j-rimar',cor:['#223159','#1A2646','#101A30','#FF8A6B'],nv:3,
     $('cena').append(box);
     itens.forEach(o=>{
       const b=card(rimaCartao(o.p[0],o.p[1],set.fim,'palavra'),o.ok,
-        o.ok?m.rimaOk(set.p,o.p[0],set.fim):m.rimaNo(set.p,nomes),o.p[0]);
+        o.ok?m.rimaOk(set.p,o.p[0],set.fim):(livre?m.rimaNoLivre(set.p):m.rimaNo(set.p,nomes)),o.p[0]);
       b.classList.add('rimaOpt');b.dataset.palavra=o.p[0];b.dataset.rima=o.ok?'1':'0';
       $('opcoes').append(b)});
     /* ao acertar, o par que rima aparece no palco com o final destacado nos dois */
     G.onOk=()=>{$('cena').append(rimaParEl(set))};
-    /* a opção errada fica desativada; a voz repete as opções */
+    /* a opção errada fica desativada (e a voz repete a pergunta) */
     G.onWrong=()=>{document.querySelectorAll('#opcoes .rimaOpt.no').forEach(b=>b.disabled=true)};
-    G.prompt=m.rimaPrompt(set.p,nomes);
+    G.prompt=livre?m.rimaPromptLivre(set.p):m.rimaPrompt(set.p,nomes);
   }},
 ler:{icon:'j-ler',cor:['#1F2E4E','#172540','#0C172A','#8FD8FF'],nv:4,
   round(gs,level){
@@ -2600,12 +2610,12 @@ async comeca(level,step,cena){
 },
 async rimar(level,step,cena){
   const m=P.m,set=pick(rimPool(level));
-  const no=level===2?set.mesmo:set.no;
+  const no=rimaDistratores(level,set),livre=rimarLivre(level);
   const itens=shuffle([{p:set.ok,ok:true}].concat(no.map(p=>({p,ok:false}))));
   const nomes=itens.map(o=>o.p[0]);
   const box=el('div','rimasAlvo');box.dataset.palavra=set.p;box.dataset.final=set.fim;
   box.innerHTML=rimaCartao(set.p,set.e,set.fim,'palavra-p');
-  const ops=el('div','opcoes');ops.dataset.n='3';
+  const ops=el('div','opcoes');ops.dataset.n=String(itens.length);
   let cAlvo=null;const errados=[];
   itens.forEach(o=>{
     const c=el('div','carta rimaOpt');c.dataset.palavra=o.p[0];c.dataset.rima=o.ok?'1':'0';
@@ -2613,9 +2623,9 @@ async rimar(level,step,cena){
     if(o.ok)cAlvo=c;else errados.push(c);
     ops.append(c)});
   cena.append(box,ops);
-  await step(m.rimaPrompt(set.p,nomes));
+  await step(livre?m.rimaPromptLivre(set.p):m.rimaPrompt(set.p,nomes));
   errados[0].classList.add('vista','no');
-  await step(m.rimaNo(set.p,nomes));
+  await step(livre?m.rimaNoLivre(set.p):m.rimaNo(set.p,nomes));
   cAlvo.classList.add('vista','ok');
   cena.append(rimaParEl(set));
   await step(m.rimaOk(set.p,set.ok[0],set.fim));

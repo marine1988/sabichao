@@ -181,7 +181,7 @@ por engano. As contas online e o ranking usam a API de produção por HTTPS (um 
 no WebView reescreve `/api/…` para `https://sabichao-jogos.vercel.app`); sem rede mostram o erro
 habitual e o jogo continua. O código está em [`android-app/`](android-app/); decisões, build,
 instalação, assinatura e limitações em [`docs/android-app.md`](docs/android-app.md). O APK de
-sideload fica em `dist/sabichao-android-1.0.4.apk` (fora do git; ~261 MB com as bibliotecas de
+sideload fica em `dist/sabichao-android-1.0.5.apk` (fora do git; ~298 MB com as bibliotecas de
 áudio PT-PT e EN). Os testes Playwright da web continuam a ser a fonte de verdade dos jogos.
 
 Depois de alterar ficheiros do site, sincronizar a cópia embutida na app Android:
@@ -506,17 +506,20 @@ enquanto a voz diz *«Gato e pato rimam: os dois acabam em -ato.»*. A errada fi
 desativada com uma cruz, a voz repete as opções (*«Ouve outra vez: pato, bola ou peixe.
 Qual rima com gato?»*) e a criança tenta outra vez.
 
-Os três níveis são: **1)** rimas claras e palavras conhecidas (`gato`/`pato`, `pão`/`mão`,
+Os cinco níveis são: **1)** rimas claras e palavras conhecidas (`gato`/`pato`, `pão`/`mão`,
 `sol`/`caracol`, `uva`/`chuva`); **2)** os distratores começam pelo **mesmo som** da
 palavra-alvo (`gato`/`galo`/`guitarra`), para obrigar a ouvir o fim e não o início;
 **3)** rimas de **duas sílabas** (`janela`/`panela`, `menino`/`sino`, `cavalo`/`galo`,
-`caneta`/`bicicleta`).
+`caneta`/`bicicleta`); **4)** **quatro opções** e a voz já não lê as opções — só pergunta
+*«Qual rima com gato?»* e a criança tem de procurar a rima sozinha nas quatro cartas;
+**5)** quatro opções como o 4, mas dois dos distratores começam pelo **mesmo som** da
+palavra-alvo (e a resposta errada diz só *«Ouve outra vez. Qual rima com gato?»*).
 
 O banco `RIM` vive em `PACKS.pt.RIM` (20 conjuntos) e `PACKS.en.RIM` (30 conjuntos, 20 de
 rimas claras e 10 de duas sílabas como `flower`/`shower`, `carrot`/`parrot`,
 `wizard`/`lizard`, `cupcake`/`pancake`, `teapot`/`robot`). Cada conjunto tem a palavra-alvo
 com imagem, o final escrito (`ato`, `ão`, `ela`, `at`, `ake`, `air`, …), a **única** opção
-que rima e os distratores (`no` para os níveis 1 e 3; `mesmo` para o nível 2). Em português
+que rima e os distratores (`no` para os níveis 1, 3 e 4; `mesmo` para os níveis 2 e 5). Em português
 europeu a rima é pelo som (nunca quase-rimas); no inglês britânico também
 (`bear`/`chair` rimam em `-air`). A lâmpada mostra uma demonstração adaptada ao nível, com
 uma resposta errada e a certa.
