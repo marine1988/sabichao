@@ -186,17 +186,19 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST \
 
 ### `POST /api/pontuacao` — enviar pontuações (auth)
 
-Corpo `{pontuacoes:{<jogo>: <nível>}}`. Jogos válidos (os 14 `GIDS`):
+Corpo `{pontuacoes:{<jogo>: <nível>}}`. Jogos válidos (os 18 `GIDS`):
 
 | Jogo | Nível máximo | | Jogo | Nível máximo |
 | --- | ---: | --- | --- | ---: |
-| `letras` | 4 | | `formas` | 5 |
-| `juntar` | 5 | | `palmas` | 4 |
-| `contar` | 3 | | `comeca` | 3 |
-| `numeros` | 4 | | `rimar` | 5 |
-| `mais` | 4 | | `ler` | 4 |
-| `somar` | 3 | | `pontinhos` | 4 |
+| `letras` | 5 | | `formas` | 5 |
+| `juntar` | 5 | | `palmas` | 5 |
+| `contar` | 4 | | `comeca` | 4 |
+| `numeros` | 5 | | `rimar` | 5 |
+| `mais` | 5 | | `ler` | 5 |
+| `somar` | 4 | | `pontinhos` | 4 |
 | `memoria` | 5 | | `falta` | 5 |
+| `diferente` | 5 | | `cores` | 5 |
+| `sequencia` | 5 | | `sombra` | 5 |
 
 Nível inteiro entre 1 e o máximo do jogo (`400 {erro:'jogo'}` /
 `400 {erro:'nivel'}`). O upsert guarda o **maior** valor:
@@ -219,7 +221,7 @@ Top 20. `jogo` em falta ou desconhecido → `400 {erro:'jogo'}`.
 - `jogo=<id>`: `{jogo, top:[{posicao, nome, avatar, nivel}]}` — só contas com
   pontuação nesse jogo.
 - `jogo=geral`: `{jogo:'geral', top:[{posicao, nome, avatar, total}]}` — `total` =
-  soma dos níveis dos 14 jogos (só contas com pelo menos um jogo); o campo é
+  soma dos níveis dos 18 jogos (só contas com pelo menos um jogo); o campo é
   `total` em vez de `nivel`.
 
 Ordem: valor **descendente**; empate por **quem chegou primeiro**
@@ -258,7 +260,7 @@ O service worker **não** guarda `/api/` em cache (passa direto à rede).
 
 ## Limites e decisões
 
-- Top 20 por jogo/geral; 14 jogos fixos (alinhados com `GIDS`/`GAMES[k].nv` em
+- Top 20 por jogo/geral; 18 jogos fixos (alinhados com `GIDS`/`GAMES[k].nv` em
   `assets/app.js` — se um jogo novo entrar lá, actualizar `NV` em
   `lib/ranking.js` e a tabela acima).
 - Nome único sem distinguir maiúsculas; espaços múltiplos colapsam num só.
@@ -276,7 +278,7 @@ O jogo fala com esta API a partir de `assets/app.js`:
   Todos os pedidos usam `Authorization: Bearer <token>`, JSON e `AbortController` com 8 s;
   falham em silêncio (nunca lançam nem bloqueiam o jogo).
 - Ranking: troféu `#rankBtn` no topo do `#inicio` abre `#ranking` (também por hash) com
-  «Geral» + os 14 jogos, top 20 (posição, avatar, nome, «Nível X de Y» ou «X pontos»),
+  «Geral» + os 18 jogos, top 20 (posição, avatar, nome, «Nível X de Y» ou «X pontos»),
   estado `role="status"` (a carregar), vazio, erro + tentar outra vez e Voltar.
 - Conta: `p.online = {token, nome, avatar}` em cada criança (validado em `fixP()`/`limpa()`);
   secção «Conta online» no `#pais` (criar/entrar/sair/apagar com confirmação) e diálogos

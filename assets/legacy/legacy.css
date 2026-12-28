@@ -71,7 +71,7 @@ body.tv .tvDica{display:block;margin:0;font-size:calc(10px + 1vmin);color:rgba(2
 .jogos{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;width:96%;max-width:1680px}
 .jogos>.jogador{width:22.4%;margin:0.7vmin 0.8%}
 @media (min-aspect-ratio:5/4){
-  .jogos>.jogador{width:13.1%;margin:0.7vmin 0.42%}
+  .jogos>.jogador{width:15.2%;margin:0.5vmin 0.4%}
 }
 .jogador{
   position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -450,3 +450,27 @@ a.jogador{text-decoration:none}
 .rankNome{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
 .rankVal{flex:none;font-weight:800;color:#0E6B60}
 #dueloHist{color:#101D33;min-height:1.2em}
+
+/* Jogos novos (caminho legado): sem variáveis, grid nem filtros sem prefixo */
+.opcoes.difOps{max-width:100%}
+.opcoes.difOps .carta{width:14vmin;height:14vmin}
+.difCarta .emoji{font-size:calc(16px + 3.2vmin)}
+.corBlob{position:relative;display:block;width:74%;height:74%;margin:0 auto;border-radius:14px;overflow:hidden}
+.corPad{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(255,255,255,.35)}
+.corPad.bolas,.corPad.pontos,.corPad.xadrez{background:rgba(255,255,255,.5)}
+.corPad.riscas,.corPad.barras{background:rgba(6,11,22,.25)}
+.corSym{position:absolute;left:0;right:0;top:24%;text-align:center;font-size:calc(16px + 3.2vmin);color:#fff}
+.sombraAlvo{display:block;font-size:calc(64px + 8vmin);line-height:1}
+.sombraOp{-webkit-filter:brightness(0) contrast(1.6);filter:brightness(0) contrast(1.6)}
+.opcoes .sombraCarta .sombraOp{font-size:calc(30px + 5vmin)}
+.seqFila{text-align:center;white-space:nowrap}
+.seqCasa{display:inline-block;width:9vmin;height:9vmin;line-height:9vmin;margin:0 .4vmin;border-radius:12px;background:#FBF7EC;text-align:center;
+  font-size:calc(12px + 2.4vmin);vertical-align:middle}
+.seqQ{background:#243A63;color:#FFD479}
+
+/* Dezoito cartões no início: no modo TV (paisagem) cabem em três filas de seis sem scroll */
+@media (min-aspect-ratio:5/4){
+  .jogos>.jogador{width:15.2%;margin:0.3vmin 0.35%}
+  .jogos .av,.jogos .av .des{width:calc(22px + 2.4vmin);height:calc(22px + 2.4vmin)}
+  .jogador{padding:0.8vmin 0.6vmin}
+}

@@ -66,7 +66,7 @@ test.describe('Caminho legado (Chromium 38 / webOS 3.5)', () => {
     expect(r.sheets.some((h) => h.endsWith('/assets/app.css'))).toBe(false)
     expect(r.scripts.some((s) => s.endsWith('/assets/legacy/app.js'))).toBe(true)
     expect(r.scripts.some((s) => s.endsWith('/assets/app.js'))).toBe(false)
-    await expect(page.locator('#entrada a')).toHaveCount(14)
+    await expect(page.locator('#entrada a')).toHaveCount(18)
 
     await page.goto('/?legado=0', { waitUntil: 'load' })
     await expect(page.locator('html')).not.toHaveClass(/legado/)
@@ -76,21 +76,26 @@ test.describe('Caminho legado (Chromium 38 / webOS 3.5)', () => {
     }))
     expect(m.moderno).toBe(true)
     expect(m.sheets.some((h) => h.endsWith('/assets/app.css'))).toBe(true)
-    await expect(page.locator('#entrada a')).toHaveCount(14)
+    await expect(page.locator('#entrada a')).toHaveCount(18)
   })
 
   for (const size of TAMANHOS) {
-    test(`início legado ${size.width}×${size.height}: 14 cartões em 2 linhas de 7, foco no 1.º, sem scroll`, async ({
+    test(`início legado ${size.width}×${size.height}: 18 cartões em 2 linhas de 7, foco no 1.º, sem scroll`, async ({
       page,
     }) => {
       await abrirLegado(page, { size })
       const cards = page.locator('#entrada a')
-      await expect(cards).toHaveCount(14)
+      await expect(cards).toHaveCount(18)
       await expect(cards.first()).toBeFocused()
       const tops = await cards.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top))
-      for (const t of tops.slice(0, 7)) expect(Math.abs(t - tops[0])).toBeLessThan(8)
-      for (const t of tops.slice(7)) expect(Math.abs(t - tops[7])).toBeLessThan(8)
-      expect(tops[7]).toBeGreaterThan(tops[0] + 50)
+      const linhas: number[][] = []
+      for (const t of tops) {
+        const l = linhas.find((r) => Math.abs(r[0] - t) < 8)
+        if (l) l.push(t)
+        else linhas.push([t])
+      }
+      expect(linhas.map((l) => l.length), 'linhas do início (legado)').toEqual([6, 6, 6])
+      expect(linhas[1][0]).toBeGreaterThan(linhas[0][0] + 50)
       await semScroll(page, `início legado ${size.width}x${size.height}`)
       const fs = await page.evaluate(() => ({
         card: parseFloat(getComputedStyle(document.querySelector('#entrada a')!).fontSize),
@@ -108,7 +113,7 @@ test.describe('Caminho legado (Chromium 38 / webOS 3.5)', () => {
     })
   }
 
-  test('todos os ecrãs e os 14 jogos cabem no ecrã no caminho legado (1920×909 e 1280×720)', async ({
+  test('todos os ecrãs e os 18 jogos cabem no ecrã no caminho legado (1920×909 e 1280×720)', async ({
     page,
   }) => {
     for (const size of TAMANHOS) {
@@ -229,7 +234,7 @@ test.describe('Caminho legado (Chromium 38 / webOS 3.5)', () => {
     await page.goto('/?legado=1&tv=1#formas', { waitUntil: 'load' })
     await expect(page.locator('#escolha')).toBeVisible()
     await expect(page.locator('#jogadores button.jogador').first()).toBeFocused()
-    await expect(page.locator('#entrada a')).toHaveCount(14)
+    await expect(page.locator('#entrada a')).toHaveCount(18)
     const repostos = await page.evaluate(() => ({
       append: typeof Element.prototype.append,
       closest: typeof Element.prototype.closest,

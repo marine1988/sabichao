@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { gotoHome, semearJogadores } from './helpers'
 
 /**
- * Layout mínimo (JGP-55): os 14 cartões do início, o ecrã «Quantos jogadores?» (4 opções),
+ * Layout mínimo (JGP-55): os 18 cartões do início, o ecrã «Quantos jogadores?» (4 opções),
  * a escolha de 1 jogador e «Quem joga?» com 4 jogadores cabem no viewport, sem scroll
  * escondido nem cortes, nos 3 projetos (telemóvel/tablet/desktop) e em telemóvel deitado.
  * A TV tem verificação própria em tests/tv.spec.ts.
@@ -44,9 +44,9 @@ async function semScroll(page: Page, tag: string): Promise<void> {
 }
 
 async function percurso(page: Page, tag: string): Promise<void> {
-  // início: 14 cartões todos dentro do viewport
-  await expect(page.locator('#entrada a')).toHaveCount(14)
-  await dentro(page, '#entrada a', `${tag} início`, 14)
+  // início: 18 cartões todos dentro do viewport
+  await expect(page.locator('#entrada a')).toHaveCount(18)
+  await dentro(page, '#entrada a', `${tag} início`, 18)
 
   // modo: 4 opções + voltar
   await page.locator('#entrada a[href="#letras"]').click()
@@ -80,7 +80,7 @@ async function percurso(page: Page, tag: string): Promise<void> {
 }
 
 test.describe('Layout JGP-55: início, modo (1–4) e companhia sem cortes', () => {
-  test('14 cartões e ecrãs de modo/escolha/companhia dentro do viewport', async ({ page }) => {
+  test('18 cartões e ecrãs de modo/escolha/companhia dentro do viewport', async ({ page }) => {
     await gotoHome(page)
     await semearJogadores(page, { n: 4, nomes: NOMES, sexos: ['m', 'f', 'f', 'm'], faixa: '3-4' })
     await percurso(page, test.info().project.name)
@@ -107,6 +107,6 @@ test.describe('Layout JGP-55: início, modo (1–4) e companhia sem cortes', () 
     await gotoHome(page)
     await semearJogadores(page, { n: 4, nomes: NOMES, sexos: ['m', 'f', 'f', 'm'], faixa: '3-4' })
     await percurso(page, 'landscape')
-    // o início em landscape tem o painel dos pais abaixo (scroll); os 14 cartões já foram verificados dentro do ecrã
+    // o início em landscape tem o painel dos pais abaixo (scroll); os 18 cartões já foram verificados dentro do ecrã
   })
 })

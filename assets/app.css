@@ -122,15 +122,17 @@ h1 span{color:var(--estrela)}
   .jogos .jogador .av .des{border-radius:10px}
 }
 @media (min-width:521px) and (max-width:900px){
-  .jogos{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,760px)}
+  .jogos{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
   #inicio{gap:10px}
   .heroi-mascote{width:clamp(52px,10vmin,76px)}
   .jogos .jogador{padding:12px 8px 10px}
   .jogos .jogador .av,.jogos .jogador .av .des{width:clamp(48px,10vmin,64px);height:clamp(48px,10vmin,64px)}
 }
 @media (min-width:901px){
-  .jogos{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;width:min(100%,1120px)}
-  #inicio{gap:16px}
+  .jogos{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;width:min(100%,1160px)}
+  #inicio{gap:12px}
+  .jogos .jogador{padding:10px 8px 9px;gap:4px}
+  .jogos .jogador .av,.jogos .jogador .av .des{width:clamp(44px,8vmin,56px);height:clamp(44px,8vmin,56px)}
 }
 /* Cartões "autocolante": canto oposto cortado, barra da cor do jogo em cima e inclinação alternada */
 .jogador{
@@ -786,19 +788,19 @@ body.em-onb #cenario .c-lua{display:none}
 body.tv{font-size:22px}
 body.tv .ecra{gap:clamp(14px,2.2vh,28px);padding:clamp(16px,3vh,40px) clamp(24px,4.4vw,80px)}
 body.tv #inicio,body.tv #menu,body.tv #fim,body.tv #escolha,body.tv #modo,body.tv #companhia{gap:clamp(14px,2.2vh,28px)}
-body.tv h1{font-size:clamp(54px,8.4vmin,128px)}
+body.tv h1{font-size:clamp(46px,7vmin,110px)}
 body.tv #menu h1,body.tv #fim h1,body.tv #escolha h1,body.tv #modo h1,body.tv #companhia h1,body.tv #ranking h1,body.tv #onboarding h1{font-size:clamp(32px,5.2vmin,76px)}
 body.tv .heroi{gap:8px}
-body.tv .heroi-mascote{width:clamp(84px,14vmin,160px)}
+body.tv .heroi-mascote{width:clamp(64px,10vmin,120px)}
 body.tv .mascote.miudo{width:clamp(48px,7vmin,76px)}
 body.tv .mascote.festeiro{width:clamp(72px,12vmin,120px)}
 body.tv .sub{font-size:clamp(20px,2.6vmin,32px);color:rgba(237,242,255,.86)}
 body.tv .contaJog{font-size:clamp(17px,2vmin,24px)}
 /* início: catorze cartões em duas linhas de sete; a lista para pais sai do ecrã */
-body.tv .jogos{grid-template-columns:repeat(7,minmax(0,1fr));width:min(100%,1680px);gap:clamp(10px,1.6vh,24px)}
+body.tv .jogos{grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,1600px);gap:clamp(8px,1.2vh,18px)}
 body.tv .jogador{font-size:clamp(19px,1.7vw,30px);padding:clamp(12px,2vh,24px) 10px;border-radius:16px 44px 16px 44px}
-body.tv .jogos .jogador{min-height:clamp(104px,17vh,190px);gap:4px}
-body.tv .jogos .av,body.tv .jogos .av .des{width:clamp(54px,6.4vmin,104px);height:clamp(54px,6.4vmin,104px)}
+body.tv .jogos .jogador{min-height:clamp(80px,12.6vh,150px);gap:3px}
+body.tv .jogos .av,body.tv .jogos .av .des{width:clamp(44px,5.2vmin,88px);height:clamp(44px,5.2vmin,88px)}
 body.tv .jogos .jogador::before{height:8px}
 body.tv .barraInicio .roda{width:64px;height:64px}
 body.tv .roda .des{width:34px;height:34px}
@@ -936,3 +938,40 @@ body.tv #rankEstado{font-size:20px}
   body.tv .opcoes.memoria{width:min(100%,min(48vw,58vh,560px))}
 }
 
+
+/* ===== Jogos novos: Qual é diferente?, Cores, Qual vem a seguir?, Sombras ===== */
+/* Qual é diferente?: grelha de cartões, 2 a 4 colunas */
+.opcoes.difOps{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));width:min(100%,520px);gap:clamp(6px,1.4vmin,12px)}
+.opcoes.difOps .carta{padding:4px;border-radius:20px 6px 20px 6px}
+.difCarta .emoji{font-size:clamp(22px,8vmin,52px);font-size:min(44cqw,64px);line-height:1}
+/* Cores: cada cor traz um padrão e um símbolo (para quem não distingue bem os tons) */
+.corBlob{position:relative;display:grid;place-items:center;width:72%;aspect-ratio:1;border-radius:22px;overflow:hidden;
+  background:var(--cor,#888);box-shadow:inset 0 0 0 3px rgba(6,11,22,.22)}
+.corPad{position:absolute;inset:0;opacity:.92}
+.corPad.bolas{background-image:radial-gradient(circle at 32% 32%,#fff 10%,rgba(255,255,255,0) 11%),radial-gradient(circle at 72% 70%,#fff 10%,rgba(255,255,255,0) 11%);background-size:36% 36%}
+.corPad.pontos{background-image:radial-gradient(#fff 17%,rgba(255,255,255,0) 18%);background-size:28% 28%}
+.corPad.riscas{background:repeating-linear-gradient(0deg,rgba(255,255,255,.8) 0 10%,rgba(255,255,255,0) 10% 26%)}
+.corPad.barras{background:repeating-linear-gradient(90deg,rgba(6,11,22,.35) 0 10%,rgba(6,11,22,0) 10% 26%)}
+.corPad.tri{background:linear-gradient(135deg,rgba(255,255,255,.8) 25%,rgba(255,255,255,0) 25%);background-size:30% 30%}
+.corPad.ondas{background:repeating-radial-gradient(circle at 50% 120%,rgba(255,255,255,.75) 0 7%,rgba(255,255,255,0) 7% 18%)}
+.corPad.xadrez{background-image:linear-gradient(45deg,rgba(255,255,255,.75) 25%,rgba(255,255,255,0) 25%,rgba(255,255,255,0) 75%,rgba(255,255,255,.75) 75%),linear-gradient(45deg,rgba(255,255,255,.75) 25%,rgba(255,255,255,0) 25%,rgba(255,255,255,0) 75%,rgba(255,255,255,.75) 75%);background-size:36% 36%;background-position:0 0,18% 18%}
+.corPad.circulos{background-image:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.8) 0 12%,rgba(255,255,255,0) 12% 30%)}
+.corSym{position:relative;font-family:var(--display);font-weight:800;font-size:clamp(22px,7vmin,44px);font-size:min(40cqw,56px);color:#fff;text-shadow:0 2px 0 rgba(6,11,22,.45);line-height:1}
+.corCarta .corBlob{width:78%}
+/* Qual vem a seguir? */
+.seqFila{display:flex;gap:clamp(4px,1.2vmin,10px);align-items:center;justify-content:center;flex-wrap:nowrap}
+.seqCasa{display:grid;place-items:center;width:clamp(34px,9.5vmin,66px);height:clamp(34px,9.5vmin,66px);border-radius:16px;
+  background:linear-gradient(180deg,var(--papel),var(--papel2));font-size:clamp(20px,6.4vmin,44px);line-height:1;
+  box-shadow:0 5px 0 rgba(6,11,22,.4)}
+.seqQ{background:rgba(237,242,255,.14);color:var(--estrela);font-family:var(--display);font-weight:800;font-size:clamp(20px,5.6vmin,38px);box-shadow:inset 0 0 0 3px rgba(237,242,255,.3)}
+/* Sombras */
+.sombraAlvo{font-size:clamp(64px,17vmin,150px);line-height:1;display:block}
+.sombraAlvo.rot1{transform:rotate(18deg)}
+.sombraAlvo.rot2{transform:rotate(-30deg) scale(.92)}
+.sombraOp{filter:brightness(0) contrast(1.6);-webkit-filter:brightness(0) contrast(1.6);font-size:clamp(30px,9vmin,64px);font-size:min(56cqw,76px);line-height:1}
+/* ecrã de TV: cartões e sequências maiores */
+body.tv .difCarta .emoji{font-size:min(44cqw,96px)}
+body.tv .seqCasa{width:clamp(52px,11vmin,96px);height:clamp(52px,11vmin,96px);font-size:clamp(30px,7vmin,60px)}
+body.tv .corSym{font-size:min(40cqw,76px)}
+body.tv .sombraOp{font-size:min(56cqw,120px)}
+body.tv .sombraAlvo{font-size:clamp(90px,20vmin,200px)}

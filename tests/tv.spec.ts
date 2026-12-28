@@ -210,23 +210,26 @@ test.describe('Deteção do modo TV', () => {
 
 test.describe('Ecrã inicial em ecrã grande', () => {
   for (const size of TAMANHOS) {
-    test(`${size.width}×${size.height}: 14 cartões em duas linhas de sete, sem scroll, foco visível no primeiro`, async ({
+    test(`${size.width}×${size.height}: 18 cartões em duas linhas de sete, sem scroll, foco visível no primeiro`, async ({
       page,
     }) => {
       await abrirTV(page, { size })
       const cards = page.locator('#entrada a')
-      await expect(cards).toHaveCount(14)
+      await expect(cards).toHaveCount(18)
       await expect(cards.first()).toBeFocused()
 
-      // duas linhas de sete: os 7 primeiros alinhados no topo, os 7 últimos abaixo
+      // três linhas de sete, sete e quatro (18 jogos)
       const tops = await cards.evaluateAll((els) =>
         els.map((e) => e.getBoundingClientRect().top),
       )
-      const r0 = tops.slice(0, 7)
-      const r1 = tops.slice(7)
-      for (const t of r0) expect(Math.abs(t - r0[0]), '1.ª linha alinhada').toBeLessThan(6)
-      for (const t of r1) expect(Math.abs(t - r1[0]), '2.ª linha alinhada').toBeLessThan(6)
-      expect(r1[0], 'segunda linha por baixo da primeira').toBeGreaterThan(r0[0] + 60)
+      const linhas: number[][] = []
+      for (const t of tops) {
+        const l = linhas.find((r) => Math.abs(r[0] - t) < 6)
+        if (l) l.push(t)
+        else linhas.push([t])
+      }
+      expect(linhas.map((l) => l.length), 'linhas do início').toEqual([6, 6, 6])
+      expect(linhas[1][0], 'segunda linha por baixo da primeira').toBeGreaterThan(linhas[0][0] + 60)
 
       await cabeNoEcra(page, `início ${size.width}x${size.height}`)
 
@@ -249,7 +252,7 @@ test.describe('Ecrã inicial em ecrã grande', () => {
     })
   }
 
-  test('todos os ecrãs e os 14 jogos cabem no ecrã, sem scroll, a 1920×1080 e 1280×720', async ({
+  test('todos os ecrãs e os 18 jogos cabem no ecrã, sem scroll, a 1920×1080 e 1280×720', async ({
     page,
   }) => {
     for (const size of TAMANHOS) {
@@ -291,9 +294,9 @@ test.describe('Setas, OK e Voltar', () => {
     await page.keyboard.press('ArrowRight')
     await expect(cards.nth(1)).toBeFocused()
     await page.keyboard.press('ArrowDown')
-    await expect(cards.nth(8)).toBeFocused() // 7 colunas: desce para a mesma coluna
+    await expect(cards.nth(7)).toBeFocused() // 6 colunas: desce para a mesma coluna
     await page.keyboard.press('ArrowLeft')
-    await expect(cards.nth(7)).toBeFocused()
+    await expect(cards.nth(6)).toBeFocused()
     await page.keyboard.press('ArrowUp')
     await expect(cards.nth(0)).toBeFocused()
     // na ponta esquerda não sai do ecrã nem faz scroll
@@ -443,8 +446,8 @@ test.describe('Setas, OK e Voltar', () => {
 
     const inicio = await alcancaveis(page)
     expect(inicio.falta, 'início').toEqual([])
-    expect(inicio.total, 'início: 14 jogos + troféu + roda').toBe(16)
-    expect(inicio.vistos).toBe(16)
+    expect(inicio.total, 'início: 18 jogos + troféu + roda').toBe(20)
+    expect(inicio.vistos).toBe(20)
 
     await focar(page, '#entrada a')
     await page.keyboard.press('Enter')

@@ -41,10 +41,10 @@ const FALA_EN: Record<string, string> = {
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 /** Abre o painel rápido do nível (toque longo nas bolinhas) e escolhe um dos três níveis. */
-async function abrirNivel(page: Page, nivel: 1 | 2 | 3): Promise<void> {
+async function abrirNivel(page: Page, nivel: 1 | 2 | 3 | 4): Promise<void> {
   await longPress(page, page.locator('#nivel'))
   await expect(page.locator('#nivelPainel')).toBeVisible()
-  await expect(page.locator('#nivelLista button')).toHaveCount(3)
+  await expect(page.locator('#nivelLista button')).toHaveCount(4)
   await page.locator('#nivelLista button').nth(nivel - 1).click()
   await expect(page.locator('#nivelPainel')).toBeHidden()
 }
@@ -84,7 +84,7 @@ test.describe('Começa Por…', () => {
     await startGame(page, 'comeca')
 
     await expect(page.locator('#jogoTitulo')).toHaveText('Começa Por…')
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 1 de 3/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 1 de 4/)
 
     const { som, modelo, nomes, cartas } = await lerRonda(page)
     expect(som.length).toBeGreaterThan(0)
@@ -212,7 +212,7 @@ test.describe('Começa Por…', () => {
     await expect(page.locator('#opcoes .somCarta .palavra').first()).toBeHidden()
   })
 
-  test('três níveis: nível 2 mostra a letra e nível 3 tem 4 opções com ch/j', async ({
+  test('quatro níveis: nível 2 mostra a letra, nível 3 tem 4 opções com ch/j e nível 4 tem 5', async ({
     page,
   }) => {
     // gerador determinístico: os sorteios do jogo deixam de ser aleatórios entre execuções
@@ -235,7 +235,7 @@ test.describe('Começa Por…', () => {
 
     // nível 2: a lupa mostra a letra/som-alvo e a pergunta fala no som da letra
     await abrirNivel(page, 2)
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 2 de 3/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 2 de 4/)
     const l2 = await lerRonda(page)
     await expect(page.locator('#cena .lupa .letra')).toHaveText(l2.som)
     await expect(page.locator('#opcoes .somCarta')).toHaveCount(3)
@@ -248,9 +248,9 @@ test.describe('Começa Por…', () => {
 
     // nível 3: 4 opções por ronda e o banco inclui j e ch
     await abrirNivel(page, 3)
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 3 de 3/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 3 de 4/)
     const vistos: string[] = []
-    for (let r = 0; r < 6; r++) {
+    for (let r = 0; r < 3; r++) {
       const { som, cartas, nomes } = await lerRonda(page)
       expect(cartas, `ronda ${r + 1} do nível 3 tem 4 opções`).toBe(4)
       await expect(page.locator('#opcoes')).toHaveAttribute('data-n', '4')
@@ -259,10 +259,17 @@ test.describe('Começa Por…', () => {
       expect(nomes.length).toBe(4)
       expect(new Set(nomes).size).toBe(4)
       vistos.push(som)
-      if (r < 5) await acertarEProxima(page, som)
+      if (r < 2) await acertarEProxima(page, som)
     }
     expect(vistos, 'o nível 3 inclui o som do j').toContain('j')
     expect(vistos, 'o nível 3 inclui o som do ch').toContain('ch')
+
+    // nível 4: cinco opções (todos os sons: j, ch, sh…)
+    await abrirNivel(page, 4)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 4 de 4/)
+    const n4 = await lerRonda(page)
+    expect(n4.cartas, 'nível 4 tem 5 opções').toBe(5)
+    await expect(page.locator('#opcoes')).toHaveAttribute('data-n', '5')
   })
 
   test('o modelo de som nunca está entre as opções', async ({ page }) => {
@@ -340,7 +347,7 @@ test.describe('Começa Por…', () => {
 
     await startGame(page, 'comeca')
     await expect(page.locator('#jogoTitulo')).toHaveText('Starts With…')
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Level 1 of 3/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Level 1 of 4/)
 
     const { som, modelo, nomes, cartas } = await lerRonda(page)
     expect(cartas).toBe(3)
@@ -378,7 +385,7 @@ test.describe('Começa Por…', () => {
     await longPress(page, page.locator('#nivel'))
     await expect(page.locator('#nivelPainel')).toBeVisible()
     await expect(page.locator('#nivelJogo')).toContainText('Starts With…')
-    await expect(page.locator('#nivelLista button')).toHaveCount(3)
+    await expect(page.locator('#nivelLista button')).toHaveCount(4)
     await expect(page.locator('#nivelLista button').first()).toContainText(
       'Which one starts like…? 3 pictures, no letter',
     )

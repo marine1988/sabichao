@@ -93,13 +93,17 @@ const RAIZ: Record<string, string> = {
   ler: '#cena .lerAlvo',
   pontinhos: '#cena .pontosCartao',
   falta: '#cena .faltaFila',
+  diferente: '#opcoes .difCarta',
+  cores: '#opcoes .corCarta',
+  sequencia: '#cena .seqFila',
+  sombra: '#cena .sombraAlvo',
 }
 
 test.describe('Fluxo jogo → modo e modo companhia', () => {
-  test('ecrã inicial: 14 cartões sem etiqueta de idade e sem cartão de Duelo', async ({ page }) => {
+  test('ecrã inicial: 18 cartões sem etiqueta de idade e sem cartão de Duelo', async ({ page }) => {
     await gotoHome(page)
 
-    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(14)
+    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(18)
     for (const g of GAMES) {
       const cartao = page.locator(`#entrada a[href="#${g.id}"]`)
       await expect(cartao).toContainText(g.pt)
@@ -909,7 +913,7 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     )
   })
 
-  test('ecrã de modo: os 14 jogos têm exatamente quatro botões (1–4 jogadores), sem «Contas»/«Sums»/«Duelo» (PT e EN)', async ({
+  test('ecrã de modo: os 18 jogos têm exatamente quatro botões (1–4 jogadores), sem «Contas»/«Sums»/«Duelo» (PT e EN)', async ({
     page,
   }) => {
     await duasCriancas(page)
@@ -1318,7 +1322,7 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     await expect(page.locator('#estrelas')).toBeVisible()
     await expect(page.locator('#nivel')).toBeEnabled()
     await expect(page.locator('#nivel i.on')).toHaveCount(1)
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /Nível 1 de 4/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /Nível 1 de 5/)
     expect(await page.evaluate(() => (0, eval)('G.mode'))).toBe('solo')
     expect(await page.evaluate(() => (0, eval)('G.lv'))).toBe(1)
 

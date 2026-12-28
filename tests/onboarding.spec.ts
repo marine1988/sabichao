@@ -43,7 +43,7 @@ test.describe('Entrada (apresentação breve, nomes só ao abrir o jogo)', () =>
 
     await expect(page.locator('#inicio')).toBeVisible()
     await expect(page.locator('#onboarding')).toBeHidden()
-    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(14)
+    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(18)
     await expect(page.locator('#entrada a[data-duelo]')).toHaveCount(0)
 
     // 1 jogador por omissão, sem nome — só ao abrir um jogo é que se pede

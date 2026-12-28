@@ -4,14 +4,14 @@ import { abs, fakeResponse, loadSw, newStore, swSource } from './sw-harness'
 
 const SW_SRC = swSource()
 const SW_CACHE = /const CACHE = '([^']+)'/.exec(SW_SRC)?.[1] || ''
-const AUDIO_CACHE = /const AUDIO_CACHE = '([^']+)'/.exec(SW_SRC)?.[1] || 'sabichao-audio-v4'
+const AUDIO_CACHE = /const AUDIO_CACHE = '([^']+)'/.exec(SW_SRC)?.[1] || 'sabichao-audio-v5'
 /** Próxima versão da cache de casca, para simular um bump de CACHE. */
 const nextCache = (v: string): string => v.replace(/^sabichao-v(\d+)$/, (_, n) => `sabichao-v${Number(n) + 1}`)
 
 test.describe('Service worker — cache de áudio persistente (JGP-45, áudio v3 com as formas)', () => {
   test('bump de CACHE (duas versões) mantém sabichao-audio-v3 e apaga caches antigas', async () => {
-    expect(SW_CACHE, 'CACHE em sw.js').toBe('sabichao-v34')
-    expect(AUDIO_CACHE, 'cache de áudio dedicada (v3, voz Edge TTS + formas novas)').toBe('sabichao-audio-v4')
+    expect(SW_CACHE, 'CACHE em sw.js').toBe('sabichao-v35')
+    expect(AUDIO_CACHE, 'cache de áudio dedicada (v3, voz Edge TTS + formas novas)').toBe('sabichao-audio-v5')
 
     const store = newStore()
     const mp3 = (c: string) => abs(`/assets/audio/pt/${c.repeat(40)}.mp3`)

@@ -13,9 +13,9 @@ test.describe('Fumo: página inicial', () => {
     await expect(page.locator('#inicio .sub')).toContainText(APP_TAGLINE)
   })
 
-  test('mostra os 14 cartões de jogo, sem etiqueta de idade e sem cartão de Duelo', async ({ page }) => {
+  test('mostra os 18 cartões de jogo, sem etiqueta de idade e sem cartão de Duelo', async ({ page }) => {
     await gotoHome(page)
-    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(14)
+    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(18)
     for (const g of GAMES) {
       const cartao = page.locator(`#entrada a[href="#${g.id}"]`)
       await expect(cartao).toContainText(g.pt)
@@ -67,7 +67,7 @@ test.describe('Fumo: página inicial', () => {
     expect(manifest.toLowerCase()).not.toContain('pequen')
     // o manifest é lido antes do JavaScript correr: se ficar com a contagem antiga
     // de jogos, quem instalar a app vê uma descrição errada na loja/browser
-    const num = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze', 'catorze'][
+    const num = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze', 'catorze', 'quinze', 'dezasseis', 'dezassete', 'dezoito'][
       GAMES.length
     ]
     expect(manifest, 'manifest tem de anunciar os jogos que existem').toContain(`${num} minijogos`)

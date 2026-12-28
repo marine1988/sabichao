@@ -54,6 +54,10 @@ const GAME_CATS: Record<string, string[]> = {
   ler: ['M_ler'],
   pontinhos: ['N_pontinhos'],
   falta: ['O_falta'],
+  diferente: ['P_diferente'],
+  cores: ['Q_cores'],
+  sequencia: ['R_sequencia'],
+  sombra: ['S_sombra'],
 }
 const PARCIAIS: Record<string, Record<string, string>> = {}
 for (const f of readdirSync(AUDIO_DIR).filter((x: string) => /^manifest\.[a-z]+\.json$/.test(x))) {
@@ -74,7 +78,7 @@ const urlsDoParcial = (nome: string) =>
   new Set(Object.keys(PARCIAIS[nome]).map((h) => `assets/audio/pt/${h}.mp3`))
 
 const sha1 = (t: string) => createHash('sha1').update(t, 'utf8').digest('hex')
-const EMPTY = 6923 // frases únicas PT-PT do inventário
+const EMPTY = 8041 // frases únicas PT-PT do inventário
 
 const KEY_MUITO_BEM = sha1('Muito bem!')
 
@@ -247,7 +251,7 @@ test.describe('Biblioteca de áudio PT-PT', () => {
       cwd: process.cwd(),
       encoding: 'utf8',
     })
-    expect(saida).toContain('OK: 15 manifest parciais')
+    expect(saida).toContain('OK: 19 manifest parciais')
   })
 
   test('arranque só descarrega o manifest comum (não o manifest.json completo nem jogos)', async ({
@@ -443,7 +447,7 @@ test.describe('Biblioteca de áudio PT-PT', () => {
     expect(await falado(page), 'TTS do aparelho não deve ser chamado').toEqual([])
   })
 
-  test('em disco: 6 923 MP3 sem órfãos, amostra ≥20 mono 32 kbps, docs/audio.md com contagens', () => {
+  test('em disco: 8 041 MP3 sem órfãos, amostra ≥20 mono 32 kbps, docs/audio.md com contagens', () => {
     const dir = join(process.cwd(), 'assets', 'audio', 'pt')
     const emDisco = readdirSync(dir)
     const mp3 = emDisco.filter((f) => f.endsWith('.mp3'))
@@ -509,7 +513,7 @@ test.describe('Biblioteca de áudio PT-PT', () => {
     )
 
     const doc = readFileSync(join(process.cwd(), 'docs', 'audio.md'), 'utf8')
-    for (const marca of ['6 923', '111 649 344', '32 kbps', 'manifest.json', 'pt-PT-DuarteNeural']) {
+    for (const marca of ['8 041', '131 282 880', '32 kbps', 'manifest.json', 'pt-PT-DuarteNeural']) {
       expect(doc, `docs/audio.md contém «${marca}»`).toContain(marca)
     }
   })
@@ -1045,7 +1049,7 @@ for (const f of readdirSync(EN_DIR).filter((x: string) => /^manifest\.[a-z]+\.js
     readFileSync(join(EN_DIR, f), 'utf8'),
   ) as Record<string, string>
 }
-const EMPTY_EN = 7516 // frases únicas EN do inventário
+const EMPTY_EN = 8621 // frases únicas EN do inventário
 const KEY_WELL_DONE = sha1('Well done!')
 const urlsDoParcialEN = (nome: string) =>
   new Set(Object.keys(PARCIAIS_EN[nome]).map((h) => `assets/audio/en/${h}.mp3`))
@@ -1079,12 +1083,12 @@ async function waitManifestEN(page: Page): Promise<void> {
 }
 
 test.describe('Biblioteca de áudio EN (JGP-47)', () => {
-  test('inventário EN: 7 516 frases únicas, manifest com sha1, 15 parciais que particionam o manifest', () => {
-    expect(Object.keys(INVENTARIO_EN).length, '17 categorias').toBe(17)
+  test('inventário EN: 8 621 frases únicas, manifest com sha1, 15 parciais que particionam o manifest', () => {
+    expect(Object.keys(INVENTARIO_EN).length, '21 categorias').toBe(21)
     expect(
       Object.values(INVENTARIO_EN).reduce((a, l) => a + l.length, 0),
       'entradas com repetições entre categorias',
-    ).toBe(7563)
+    ).toBe(8669)
     expect(FRASES_EN.length, 'frases únicas EN').toBe(EMPTY_EN)
     // a BD tem de ter todas as letras/words: não pode perder jogos (14 categorias + fixas/voz)
     for (const cat of [
@@ -1104,6 +1108,10 @@ test.describe('Biblioteca de áudio EN (JGP-47)', () => {
       'M_ler',
       'N_pontinhos',
       'O_falta',
+      'P_diferente',
+      'Q_cores',
+      'R_sequencia',
+      'S_sombra',
       'Z_numeros',
     ]) {
       expect(INVENTARIO_EN[cat]?.length ?? 0, `categoria EN ${cat}`).toBeGreaterThan(0)
@@ -1173,7 +1181,7 @@ test.describe('Biblioteca de áudio EN (JGP-47)', () => {
       ],
       { cwd: process.cwd(), encoding: 'utf8' },
     )
-    expect(saida).toContain('OK: 15 manifest parciais')
+    expect(saida).toContain('OK: 19 manifest parciais')
 
     // letraFrase EN: letras (NAMES) e formas (ALT) presentes no inventário e no manifest
     for (const frase of ['A. Letter A.', 'Z. Letter Z.', 'ay. Letter ay.', 'zed. Letter zed.']) {
@@ -1182,7 +1190,7 @@ test.describe('Biblioteca de áudio EN (JGP-47)', () => {
     }
   })
 
-  test('em disco EN: 7 516 MP3 sem órfãos, amostra ≥20 mono 32 kbps 48 kHz, sem ficheiros inesperados', () => {
+  test('em disco EN: 8 621 MP3 sem órfãos, amostra ≥20 mono 32 kbps 48 kHz, sem ficheiros inesperados', () => {
     const emDisco = readdirSync(EN_DIR)
     const mp3 = emDisco.filter((f) => f.endsWith('.mp3'))
     expect(mp3.length, 'MP3 EN em disco = entradas do manifest').toBe(EMPTY_EN)

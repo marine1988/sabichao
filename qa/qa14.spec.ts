@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { GAMES, ONB_KEY, semearJogadores, stubVoz, type GameId } from '../tests/helpers'
 
 /**
- * QA completo (JGP-55): os 14 jogos, um a um, nos 4 modos (1/2/3/4 jogadores) e nos 4 ecrãs
+ * QA completo (JGP-55): os 18 jogos, um a um, nos 4 modos (1/2/3/4 jogadores) e nos 4 ecrãs
  * (telemóvel 390x844, tablet 768x1024, desktop 1440x900 e televisão 1920x1080 ?tv=1).
  *
  * Em cada ronda verifica que:
@@ -221,6 +221,18 @@ async function responder(page: Page, id: GameId, acertar = true): Promise<void> 
       case 'falta':
         i = ops.findIndex((b) => b.dataset.certo === '1')
         break
+      case 'diferente':
+        i = ops.findIndex((b) => b.dataset.dif === '1')
+        break
+      case 'cores':
+        i = ops.findIndex((b) => (b.dataset.cor ?? '') === key)
+        break
+      case 'sequencia':
+        i = ops.findIndex((b) => b.dataset.seqResp === '1')
+        break
+      case 'sombra':
+        i = ops.findIndex((b) => b.dataset.sombra === '1')
+        break
     }
     return { idx: i, n: ops.length, key }
   }, id)
@@ -242,9 +254,9 @@ async function esperarFimOuProxima(page: Page, r0: number): Promise<void> {
   )
 }
 
-test.describe('QA completo JGP-55: 14 jogos × 4 modos × 4 ecrãs', () => {
+test.describe('QA completo JGP-55: 18 jogos × 4 modos × 4 ecrãs', () => {
   for (const visto of VISTOS.filter((v) => !SO_VISTOS || SO_VISTOS.some((s) => v.nome.startsWith(s)))) {
-    test(`${visto.nome}: 14 jogos, modos 1/2/3/4, sem scroll nem cortes`, async ({ browser }) => {
+    test(`${visto.nome}: 18 jogos, modos 1/2/3/4, sem scroll nem cortes`, async ({ browser }) => {
       const dir = join(RAIZ, visto.nome)
       mkdirSync(dir, { recursive: true })
       const ctx = await browser.newContext({
@@ -264,8 +276,8 @@ test.describe('QA completo JGP-55: 14 jogos × 4 modos × 4 ecrãs', () => {
       await expect(page.locator('#inicio')).toBeVisible()
       await semearJogadores(page, { n: 4, nomes: NOMES4, sexos: ['m', 'f', 'f', 'm'], faixa: '3-4' })
 
-      // ecrã inicial: os 14 cartões dentro do viewport (o painel dos pais fica abaixo, alcançável por scroll)
-      await expect(page.locator('#entrada a')).toHaveCount(14)
+      // ecrã inicial: os 18 cartões dentro do viewport (o painel dos pais fica abaixo, alcançável por scroll)
+      await expect(page.locator('#entrada a')).toHaveCount(18)
       await dentro(page, '#entrada a', `${visto.nome} início cartões`, 14)
       await page.screenshot({ path: join(dir, 'inicio.png') })
 

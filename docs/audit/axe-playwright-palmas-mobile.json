@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-27T14:08:38.889Z",
+  "timestamp": "2026-12-28T01:39:55.237Z",
   "url": "http://localhost:4173/#palmas",
   "toolOptions": {
     "runOnly": {
@@ -947,7 +947,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 4. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 5. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -1267,7 +1267,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem casa?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem sol?</div>",
           "target": [
             "#vivo"
           ]
@@ -1321,7 +1321,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 4. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 5. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -1465,7 +1465,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem casa?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem sol?</div>",
           "target": [
             "#vivo"
           ]
@@ -1501,7 +1501,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem casa?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem sol?</div>",
           "target": [
             "#vivo"
           ]
@@ -2263,6 +2263,134 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-diferente\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"diferente\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-cores\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"cores\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-sequencia\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"sequencia\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-sombra\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"sombra\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#ranking > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
@@ -2807,7 +2935,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🏠</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">☀️</span>",
           "target": [
             ".emoji"
           ]
@@ -3405,7 +3533,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 4. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 5. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -3549,7 +3677,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem casa?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem sol?</div>",
           "target": [
             "#vivo"
           ]
@@ -3585,7 +3713,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem casa?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem sol?</div>",
           "target": [
             "#vivo"
           ]
@@ -3635,7 +3763,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem casa?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem sol?</div>",
           "target": [
             "#vivo"
           ]
@@ -3717,7 +3845,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 4. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 5. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -3973,7 +4101,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem casa?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem sol?</div>",
           "target": [
             "#vivo"
           ]
@@ -4027,7 +4155,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 4. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 5. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -4171,7 +4299,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem casa?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem sol?</div>",
           "target": [
             "#vivo"
           ]
@@ -4343,7 +4471,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 4. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 5. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -5362,7 +5490,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 4. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i></button>",
+          "html": "<button class=\"nivelbtn\" id=\"nivel\" type=\"button\" aria-label=\"Nível 1 de 5. Pais: manter premido para mudar.\"><i class=\"on\"></i><i></i><i></i><i></i><i></i></button>",
           "target": [
             "#nivel"
           ]
@@ -5729,7 +5857,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"palmasPalavra\" data-palavra=\"casa\" data-silabas=\"2\"><span class=\"emoji\" aria-hidden=\"true\">🏠</span><span class=\"palavra-p\">casa</span><span class=\"silabas\">ca · sa</span></div>",
+                  "html": "<div class=\"palmasPalavra\" data-palavra=\"sol\" data-silabas=\"1\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra-p\">sol</span><span class=\"silabas\">sol</span></div>",
                   "target": [
                     ".palmasPalavra"
                   ]
@@ -5742,7 +5870,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"palavra-p\">casa</span>",
+          "html": "<span class=\"palavra-p\">sol</span>",
           "target": [
             ".palavra-p"
           ],
@@ -5774,7 +5902,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Quantas palmas tem casa?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Quantas palmas tem sol?</p>",
           "target": [
             "#legenda"
           ],

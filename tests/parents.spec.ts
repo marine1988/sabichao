@@ -557,9 +557,9 @@ test.describe('Painel dos pais', () => {
     await openParents(page)
 
     // ---- dificuldade: um nível fixo diferente por criança e por jogo ----
-    await expect(page.locator('#dif .bloco')).toHaveCount(14)
+    await expect(page.locator('#dif .bloco')).toHaveCount(18)
     await expect(page.locator('#dif-letras-0')).toHaveValue('0')
-    await expect(page.locator('#dif-letras-0 option')).toHaveCount(5) // automático + 4 níveis
+    await expect(page.locator('#dif-letras-0 option')).toHaveCount(6) // automático + 5 níveis
     await page.locator('#dif-letras-0').selectOption('2')
     await page.locator('#dif-letras-1').selectOption('4')
     await page.locator('#dif-somar-1').selectOption('3')

@@ -1,13 +1,13 @@
 /* Sabichão — app legado (ES5, Chromium 38/webOS 3.5). GERADO por tools/legacy/build.mjs a partir de assets/app.js — não editar à mão. */
 function _createForOfIteratorHelper(r, t) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!e) { if (Array.isArray(r) || (e = _unsupportedIterableToArray(r)) || t && r && "number" == typeof r.length) { e && (r = e); var _n2 = 0, F = function F() {}; return { s: F, n: function n() { return _n2 >= r.length ? { done: !0 } : { done: !1, value: r[_n2++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, i = !1; return { s: function s() { e = e.call(r); }, n: function n() { var r = e.next(); return a = r.done, r; }, e: function e(r) { i = !0, o = r; }, f: function f() { try { if (!a) { var r = e.return; if (null != r && (r = r.call(e), Object(r) !== r)) throw TypeError("iterator result is not an object"); } } finally { if (i) throw o; } } }; }
-function _slicedToArray(r, e) { return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r; if (null != t) { var e, n, i, a, o = [], u = !0, f = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; u = !1; } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0); } catch (r) { f = !0, n = r; } finally { try { if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return; } finally { if (f) throw n; } } return o; } }
 function _regenerator() { var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _callSpread(a, e, l) { return a.apply(e, l); }
+function _slicedToArray(r, e) { return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r; if (null != t) { var e, n, i, a, o = [], u = !0, f = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; u = !1; } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0); } catch (r) { f = !0, n = r; } finally { try { if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return; } finally { if (f) throw n; } } return o; } }
 function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
@@ -53,7 +53,7 @@ var des = function des(id) {
   return '<svg class="des" aria-hidden="true"><use href="#' + id + '"/></svg>';
 };
 var OBJ = ['d-maca', 'd-bola', 'd-peixe', 'd-estrela', 'd-carro', 'd-joaninha', 'd-banana', 'd-pato', 'd-flor', 'd-balao', 'd-morango'];
-var GIDS = ['letras', 'juntar', 'contar', 'numeros', 'mais', 'somar', 'memoria', 'formas', 'palmas', 'comeca', 'rimar', 'ler', 'pontinhos', 'falta'];
+var GIDS = ['letras', 'juntar', 'contar', 'numeros', 'mais', 'somar', 'memoria', 'formas', 'palmas', 'comeca', 'rimar', 'ler', 'pontinhos', 'falta', 'diferente', 'cores', 'sequencia', 'sombra'];
 var TRACO = 'stroke="#101D33" stroke-width="3" stroke-linejoin="round"';
 function formaDesenho(id, cor) {
   if (id === 'circulo') return '<circle cx="50" cy="50" r="38" fill="' + cor + '" ' + TRACO + '/>';
@@ -123,6 +123,73 @@ function formaRot(id, max) {
 var MEMPT = [['🍎', 'maçã'], ['⚽', 'bola'], ['🐟', 'peixe'], ['⭐', 'estrela'], ['🚗', 'carro'], ['🍌', 'banana'], ['🦆', 'pato'], ['🌸', 'flor'], ['🎈', 'balão'], ['🍓', 'morango'], ['🐱', 'gato'], ['🌙', 'lua'], ['🐻', 'urso'], ['🚀', 'foguete'], ['🍇', 'uva'], ['☀️', 'sol']];
 var MEMEN = [['🍎', 'apple'], ['⚽', 'ball'], ['🐟', 'fish'], ['⭐', 'star'], ['🚗', 'car'], ['🍌', 'banana'], ['🦆', 'duck'], ['🌸', 'flower'], ['🎈', 'balloon'], ['🍓', 'strawberry'], ['🐱', 'cat'], ['🌙', 'moon'], ['🐻', 'bear'], ['🚀', 'rocket'], ['🍇', 'grapes'], ['☀️', 'sun']];
 var MEMPARS = [4, 6, 8, 9, 10];
+var DIF_FACIL = [['🍎', '🚗'], ['🐶', '🌳'], ['⭐', '🐟'], ['🎈', '🍌'], ['☀️', '🐸'], ['🚀', '🍓'], ['🐘', '⚽'], ['🌸', '🚌'], ['🐱', '🍕'], ['🌙', '🦆'], ['🏠', '🐢'], ['🍇', '✏️']];
+var DIF_PAREJOS = [['🍎', '🍓'], ['🐶', '🐺'], ['⭐', '🌟'], ['🍊', '🍋'], ['🚗', '🚙'], ['🌸', '🌼'], ['🐟', '🐠'], ['🐸', '🐢'], ['🐻', '🐨'], ['🌙', '🌛'], ['👟', '👞'], ['🚌', '🚐'], ['🍰', '🧁'], ['🐝', '🦋'], ['🐬', '🐳'], ['😺', '🐱'], ['🐰', '🐹'], ['🥕', '🌽']];
+var DIF_NIVEIS = [{
+  n: 4,
+  facil: 1
+}, {
+  n: 6,
+  facil: 1
+}, {
+  n: 6,
+  facil: 0
+}, {
+  n: 9,
+  facil: 0
+}, {
+  n: 12,
+  facil: 0
+}];
+var CORES_JOGO = [['azul', 'azul', 'blue', '#2F7FD1', 'bolas', '●'], ['amarelo', 'amarelo', 'yellow', '#EFC02B', 'riscas', '★'], ['verde', 'verde', 'green', '#27A98B', 'tri', '▲'], ['vermelho', 'vermelho', 'red', '#E4574C', 'pontos', '♥'], ['laranja', 'laranja', 'orange', '#F08A3C', 'ondas', '◆'], ['roxo', 'roxo', 'purple', '#8B72E8', 'xadrez', '■'], ['rosa', 'rosa', 'pink', '#EE86B8', 'barras', '✿'], ['castanho', 'castanho', 'brown', '#A9764E', 'circulos', '☰']];
+var CORES_NIVEIS = [{
+  cores: 3,
+  op: 3
+}, {
+  cores: 4,
+  op: 4
+}, {
+  cores: 6,
+  op: 4
+}, {
+  cores: 8,
+  op: 4
+}, {
+  cores: 8,
+  op: 5
+}];
+var SEQ_NIVEIS = [{
+  p: [0, 1],
+  n: 4
+}, {
+  p: [0, 1],
+  n: 5
+}, {
+  p: [0, 0, 1],
+  n: 5
+}, {
+  p: [0, 1, 2],
+  n: 5
+}, {
+  p: [0, 0, 1, 1],
+  n: 6
+}];
+var SOMBRA_NIVEIS = [{
+  op: 3,
+  rot: 0
+}, {
+  op: 4,
+  rot: 0
+}, {
+  op: 4,
+  rot: 1
+}, {
+  op: 5,
+  rot: 1
+}, {
+  op: 5,
+  rot: 2
+}];
 var LANG = 'pt',
   P = null,
   PRON = {},
@@ -821,6 +888,66 @@ function packPT() {
     ok: 'caixa',
     s: ['cai', 'xa'],
     ops: ['caixa', 'peixe', 'chave', 'carro']
+  }, {
+    n: 5,
+    e: '🦋',
+    ok: 'borboleta',
+    s: ['bor', 'bo', 'le', 'ta'],
+    ops: ['borboleta', 'bicicleta', 'boneca', 'balanço']
+  }, {
+    n: 5,
+    e: '🚲',
+    ok: 'bicicleta',
+    s: ['bi', 'ci', 'cle', 'ta'],
+    ops: ['bicicleta', 'borboleta', 'biscoito', 'bússola']
+  }, {
+    n: 5,
+    e: '🐘',
+    ok: 'elefante',
+    s: ['e', 'le', 'fan', 'te'],
+    ops: ['elefante', 'elegante', 'abacate', 'estante']
+  }, {
+    n: 5,
+    e: '🐢',
+    ok: 'tartaruga',
+    s: ['tar', 'ta', 'ru', 'ga'],
+    ops: ['tartaruga', 'tesoura', 'tangerina', 'tábua']
+  }, {
+    n: 5,
+    e: '🦕',
+    ok: 'dinossauro',
+    s: ['di', 'nos', 'sau', 'ro'],
+    ops: ['dinossauro', 'dinheiro', 'dominó', 'dourado']
+  }, {
+    n: 5,
+    e: '🐊',
+    ok: 'jacaré',
+    s: ['ja', 'ca', 'ré'],
+    ops: ['jacaré', 'jardim', 'janela', 'jogo']
+  }, {
+    n: 5,
+    e: '🎸',
+    ok: 'guitarra',
+    s: ['gui', 'tar', 'ra'],
+    ops: ['guitarra', 'garrafa', 'gaveta', 'gota']
+  }, {
+    n: 5,
+    e: '🏰',
+    ok: 'castelo',
+    s: ['cas', 'te', 'lo'],
+    ops: ['castelo', 'castanho', 'cadeira', 'camelo']
+  }, {
+    n: 5,
+    e: '🦈',
+    ok: 'tubarão',
+    s: ['tu', 'ba', 'rão'],
+    ops: ['tubarão', 'trovão', 'botão', 'camarão']
+  }, {
+    n: 5,
+    e: '🥁',
+    ok: 'tambor',
+    s: ['tam', 'bor'],
+    ops: ['tambor', 'tamborim', 'tábua', 'tinta']
   }];
   var SIL = [['PA', 'pá', 'pato', '🦆'], ['BO', 'bó', 'bola', '⚽'], ['GA', 'gá', 'gato', '🐱'], ['LU', 'lu', 'lua', '🌙'], ['VA', 'vá', 'vaca', '🐮'], ['FO', 'fô', 'fogo', '🔥'], ['DA', 'dá', 'dado', '🎲'], ['MO', 'mó', 'mota', '🏍️'], ['PE', 'pê', 'pera', '🍐'], ['CA', 'cá', 'casa', '🏠'], ['LI', 'li', 'livro', '📖'], ['RO', 'ró', 'rosa', '🌹'], ['TI', 'ti', 'tigre', '🐯'], ['VE', 'vé', 'vela', '🕯️'], ['SI', 'si', 'sino', '🔔'], ['FA', 'fá', 'fada', '🧚'], ['NU', 'nu', 'nuvem', '☁️'], ['MI', 'mi', 'milho', '🌽'], ['PI', 'pi', 'pizza', '🍕'], ['LO', 'lô', 'lobo', '🐺']];
   var P2 = [['pato', '🦆', [['PA', 'pá'], ['TO', 'to']]], ['bola', '⚽', [['BO', 'bó'], ['LA', 'la']]], ['gato', '🐱', [['GA', 'gá'], ['TO', 'to']]], ['vaca', '🐮', [['VA', 'vá'], ['CA', 'ca']]], ['fogo', '🔥', [['FO', 'fô'], ['GO', 'go']]], ['dado', '🎲', [['DA', 'dá'], ['DO', 'do']]], ['mota', '🏍️', [['MO', 'mó'], ['TA', 'ta']]], ['pera', '🍐', [['PE', 'pê'], ['RA', 'ra']]], ['casa', '🏠', [['CA', 'cá'], ['SA', 'za']]], ['rosa', '🌹', [['RO', 'ró'], ['SA', 'za']]], ['vela', '🕯️', [['VE', 'vé'], ['LA', 'la']]], ['sino', '🔔', [['SI', 'si'], ['NO', 'no']]], ['fada', '🧚', [['FA', 'fá'], ['DA', 'da']]], ['lobo', '🐺', [['LO', 'lô'], ['BO', 'bo']]], ['bolo', '🎂', [['BO', 'bô'], ['LO', 'lo']]], ['galo', '🐓', [['GA', 'gá'], ['LO', 'lo']]], ['lua', '🌙', [['LU', 'lu'], ['A', 'a']]]];
@@ -1069,6 +1196,12 @@ function packPT() {
     palmasCmpNo: function palmasCmpNo(w, n) {
       return cap(w.p) + ' tem ' + PALN[n] + (n === 1 ? ' palma' : ' palmas') + '. Procura a que tem mais.';
     },
+    palmasCmpMenos: function palmasCmpMenos(a, b) {
+      return 'Qual tem menos sílabas: ' + a + ' ou ' + b + '?';
+    },
+    palmasCmpMenosNo: function palmasCmpMenosNo(w, n) {
+      return cap(w.p) + ' tem ' + PALN[n] + (n === 1 ? ' palma' : ' palmas') + '. Procura a que tem menos.';
+    },
     somPrompt1: function somPrompt1(nomes, modelo) {
       return 'Ouve bem: ' + nomes.join(', ') + '. Qual começa como ' + modelo + '?';
     },
@@ -1125,6 +1258,24 @@ function packPT() {
     faltaNo: function faltaNo(f, a, b) {
       return 'Ouve outra vez: ' + f + ' O número que falta está entre o ' + NUM[a] + ' e o ' + NUM[b] + '.';
     },
+    difPrompt: 'Qual é diferente? Olha bem para todos.',
+    difOk: 'Muito bem! Esse é diferente.',
+    difNo: 'Esse é igual aos outros. Procura o diferente.',
+    coresPrompt: function coresPrompt(n) {
+      return 'Onde está o ' + n + '?';
+    },
+    coresOk: function coresOk(n) {
+      return 'Muito bem! É o ' + n + '.';
+    },
+    coresNo: function coresNo(x, n) {
+      return 'Aí está o ' + x + '. Procura o ' + n + '.';
+    },
+    seqPrompt: 'Qual vem a seguir?',
+    seqOk: 'Muito bem! É esse.',
+    seqNo: 'Não é esse. Olha bem para a sequência.',
+    sombraPrompt: 'Qual é a sombra certa?',
+    sombraOk: 'Muito bem! É essa.',
+    sombraNo: 'Essa não é a sombra. Olha bem.',
     vez: function vez(n, s) {
       return 'Vez ' + (s === 'f' ? 'da ' : 'do ') + n;
     },
@@ -1159,6 +1310,9 @@ function packPT() {
     comoJogar: 'Ver como se joga',
     repetirAria: 'Ouvir outra vez a pergunta',
     repetir: 'Ouvir outra vez',
+    difCarta: function difCarta(n) {
+      return 'cartão ' + n;
+    },
     outra: 'Jogar outra vez',
     outroJogo: 'Escolher outro jogo',
     trocar: 'Trocar de jogador',
@@ -1357,7 +1511,7 @@ function packPT() {
   var jogos = {
     letras: {
       nome: 'Caça às Letras',
-      niveis: ['2 imagens, com palavra de ajuda', '3 imagens, com palavra de ajuda', '4 imagens, sem ajuda', 'Também da imagem para a letra']
+      niveis: ['2 imagens, com palavra de ajuda', '3 imagens, com palavra de ajuda', '4 imagens, sem ajuda', 'Também da imagem para a letra', 'Cinco imagens, com letras que se confundem']
     },
     juntar: {
       nome: 'Juntar Letras',
@@ -1365,19 +1519,19 @@ function packPT() {
     },
     contar: {
       nome: 'Contar',
-      niveis: ['Contar até 5', 'Contar até 10', 'Contar de 6 a 20']
+      niveis: ['Contar até 5', 'Contar até 10', 'Contar de 6 a 20', 'Contar até 20, com quatro opções']
     },
     numeros: {
       nome: 'Encontrar Números',
-      niveis: ['Ouvir e encontrar, de 1 a 5', 'Ouvir e encontrar, de 1 a 10', 'Do número para a quantidade, até 10', 'Ouvir e encontrar, de 11 a 20']
+      niveis: ['Ouvir e encontrar, de 1 a 5', 'Ouvir e encontrar, de 1 a 10', 'Do número para a quantidade, até 10', 'Ouvir e encontrar, de 11 a 20', 'Do número para a quantidade, até 20']
     },
     mais: {
       nome: 'Mais ou Menos',
-      niveis: ['Onde há mais, até 5', 'Onde há mais ou menos, até 10', 'Número maior ou menor, até 10', 'Número maior ou menor, até 20']
+      niveis: ['Onde há mais, até 5', 'Onde há mais ou menos, até 10', 'Número maior ou menor, até 10', 'Número maior ou menor, até 20', 'Números até 20, um a um']
     },
     somar: {
       nome: 'Somar',
-      niveis: ['Mais um, até 5', 'Somas até 5', 'Somas de 6 a 10']
+      niveis: ['Mais um, até 5', 'Somas até 5', 'Somas de 6 a 10', 'Somas de 11 a 18']
     },
     memoria: {
       nome: 'Memória',
@@ -1389,11 +1543,11 @@ function packPT() {
     },
     palmas: {
       nome: 'Bater Palmas',
-      niveis: ['Palavras de 1 e 2 sílabas', 'Palavras de 3 sílabas', 'Palavras de 4 sílabas', '1 a 4 sílabas e «qual tem mais?»']
+      niveis: ['Palavras de 1 e 2 sílabas', 'Palavras de 3 sílabas', 'Palavras de 4 sílabas', '1 a 4 sílabas e «qual tem mais?»', 'Qual tem menos sílabas?']
     },
     comeca: {
       nome: 'Começa Por…',
-      niveis: ['Qual começa como…? 3 imagens, sem letra', 'A letra aparece e ouve-se o som', '4 imagens, mais sons: j, ch, c, g']
+      niveis: ['Qual começa como…? 3 imagens, sem letra', 'A letra aparece e ouve-se o som', '4 imagens, mais sons: j, ch, c, g', '5 imagens e todos os sons']
     },
     rimar: {
       nome: 'Rimar',
@@ -1401,7 +1555,7 @@ function packPT() {
     },
     ler: {
       nome: 'Lê e Escolhe',
-      niveis: ['2 palavras muito diferentes, com a palavra dita', '3 palavras, sem ouvir a palavra', 'Pares mínimos: gato, pato, rato', 'Palavras com dígrafos e 5–6 letras']
+      niveis: ['2 palavras muito diferentes, com a palavra dita', '3 palavras, sem ouvir a palavra', 'Pares mínimos: gato, pato, rato', 'Palavras com dígrafos e 5–6 letras', 'Palavras compridas: 4 opções e dígrafos']
     },
     pontinhos: {
       nome: 'Pontinhos',
@@ -1410,6 +1564,22 @@ function packPT() {
     falta: {
       nome: 'Qual Falta?',
       niveis: ['1 a 5, a contar para a frente', '1 a 10, a contar para a frente', '1 a 20, a contar para a frente', 'Contagem para trás, de 10 a 1', 'Saltos de 2, 5 e 10, até 50']
+    },
+    diferente: {
+      nome: 'Qual é diferente?',
+      niveis: ['4 cartões, um diferente', '6 cartões, um diferente', '6 cartões, diferenças pequenas', '9 cartões, diferenças pequenas', '12 cartões, diferenças pequenas']
+    },
+    cores: {
+      nome: 'Cores',
+      niveis: ['3 cores', '4 cores', '6 cores', '8 cores', '8 cores, cinco opções']
+    },
+    sequencia: {
+      nome: 'Qual vem a seguir?',
+      niveis: ['A, B, A, B…', 'Padrão mais comprido', 'A, A, B, A, A, B…', 'Três símbolos: A, B, C…', 'A, A, B, B…']
+    },
+    sombra: {
+      nome: 'Sombras',
+      niveis: ['3 opções', '4 opções', '4 opções e a sombra rodada', '5 opções e a sombra rodada', '5 opções e a sombra muito rodada']
     }
   };
   return {
@@ -1430,6 +1600,10 @@ function packPT() {
     FORM: FORM,
     PAL: PAL,
     PALN: PALN,
+    CMP5: [[0, 5], [5, 11], [11, 17], [8, 17], [2, 13], [13, 19], [4, 9], [9, 16], [16, 22], [3, 12], [12, 18], [10, 21]],
+    CORES: CORES_JOGO.map(function (c) {
+      return [c[0], c[1], c[3], c[4], c[5]];
+    }),
     SOM: SOM,
     RIM: RIM,
     LER: LER,
@@ -2206,6 +2380,54 @@ function packEN() {
     ok: 'ghost',
     s: ['ghost'],
     ops: ['ghost', 'glass', 'glove', 'grass']
+  }, {
+    n: 5,
+    e: '🐘',
+    ok: 'elephant',
+    s: ['el', 'e', 'phant'],
+    ops: ['elephant', 'eleven', 'element', 'envelope']
+  }, {
+    n: 5,
+    e: '🦋',
+    ok: 'butterfly',
+    s: ['but', 'ter', 'fly'],
+    ops: ['butterfly', 'butter', 'battery', 'bottle']
+  }, {
+    n: 5,
+    e: '🍉',
+    ok: 'watermelon',
+    s: ['wa', 'ter', 'mel', 'on'],
+    ops: ['watermelon', 'waterfall', 'weather', 'water']
+  }, {
+    n: 5,
+    e: '🐊',
+    ok: 'alligator',
+    s: ['al', 'li', 'ga', 'tor'],
+    ops: ['alligator', 'alphabet', 'animal', 'apricot']
+  }, {
+    n: 5,
+    e: '🥑',
+    ok: 'avocado',
+    s: ['a', 'vo', 'ca', 'do'],
+    ops: ['avocado', 'apricot', 'animal', 'alphabet']
+  }, {
+    n: 5,
+    e: '📺',
+    ok: 'television',
+    s: ['tel', 'e', 'vi', 'sion'],
+    ops: ['television', 'telephone', 'telescope', 'telegram']
+  }, {
+    n: 5,
+    e: '🚁',
+    ok: 'helicopter',
+    s: ['he', 'li', 'cop', 'ter'],
+    ops: ['helicopter', 'hospital', 'hamburger', 'haystack']
+  }, {
+    n: 5,
+    e: '🐊',
+    ok: 'crocodile',
+    s: ['croc', 'o', 'dile'],
+    ops: ['crocodile', 'cupboard', 'cucumber', 'calendar']
   }];
   var qt = function qt(n, o) {
     return NUM[n] + ' ' + (n === 1 ? ob(o)[0] : ob(o)[1]);
@@ -2485,6 +2707,12 @@ function packEN() {
     palmasCmpNo: function palmasCmpNo(w, n) {
       return cap(w.p) + ' has ' + PALN[n] + (n === 1 ? ' clap' : ' claps') + '. Look for the one with more.';
     },
+    palmasCmpMenos: function palmasCmpMenos(a, b) {
+      return 'Which has fewer syllables: ' + a + ' or ' + b + '?';
+    },
+    palmasCmpMenosNo: function palmasCmpMenosNo(w, n) {
+      return cap(w.p) + ' has ' + PALN[n] + (n === 1 ? ' clap' : ' claps') + '. Look for the one with fewer.';
+    },
     somPrompt1: function somPrompt1(nomes, modelo) {
       return 'Listen: ' + nomes.join(', ') + '. Which one starts like ' + modelo + '?';
     },
@@ -2541,6 +2769,24 @@ function packEN() {
     faltaNo: function faltaNo(f, a, b) {
       return 'Listen again: ' + f + ' The missing number is between ' + NUM[a] + ' and ' + NUM[b] + '.';
     },
+    difPrompt: 'Which one is different? Look at them all.',
+    difOk: 'Well done! That one is different.',
+    difNo: 'That one is the same as the others. Look for the different one.',
+    coresPrompt: function coresPrompt(n) {
+      return 'Where is the ' + n + ' one?';
+    },
+    coresOk: function coresOk(n) {
+      return 'Well done! It is the ' + n + ' one.';
+    },
+    coresNo: function coresNo(x, n) {
+      return 'That is the ' + x + ' one. Look for the ' + n + ' one.';
+    },
+    seqPrompt: 'Which one comes next?',
+    seqOk: 'Well done! That is the one.',
+    seqNo: 'Not that one. Look at the sequence again.',
+    sombraPrompt: 'Which one is the right shadow?',
+    sombraOk: 'Well done! That is the one.',
+    sombraNo: 'That is not the shadow. Look carefully.',
     vez: function vez(n) {
       return 'Your turn, ' + n;
     },
@@ -2575,6 +2821,9 @@ function packEN() {
     comoJogar: 'See how to play',
     repetirAria: 'Hear it again, the question',
     repetir: 'Hear it again',
+    difCarta: function difCarta(n) {
+      return 'card ' + n;
+    },
     outra: 'Play again',
     outroJogo: 'Choose another game',
     trocar: 'Change player',
@@ -2773,7 +3022,7 @@ function packEN() {
   var jogos = {
     letras: {
       nome: 'Letter Hunt',
-      niveis: ['2 pictures, with a helper word', '3 pictures, with a helper word', '4 pictures, no help', 'Also from picture to letter']
+      niveis: ['2 pictures, with a helper word', '3 pictures, with a helper word', '4 pictures, no help', 'Also from picture to letter', 'Five pictures, with look-alike letters']
     },
     juntar: {
       nome: 'Build Words',
@@ -2781,19 +3030,19 @@ function packEN() {
     },
     contar: {
       nome: 'Counting',
-      niveis: ['Count up to 5', 'Count up to 10', 'Count from 6 to 20']
+      niveis: ['Count up to 5', 'Count up to 10', 'Count from 6 to 20', 'Count up to 20, with four options']
     },
     numeros: {
       nome: 'Find the Number',
-      niveis: ['Listen and find, 1 to 5', 'Listen and find, 1 to 10', 'From number to amount, up to 10', 'Listen and find, 11 to 20']
+      niveis: ['Listen and find, 1 to 5', 'Listen and find, 1 to 10', 'From number to amount, up to 10', 'Listen and find, 11 to 20', 'From number to amount, up to 20']
     },
     mais: {
       nome: 'More or Less',
-      niveis: ['Which has more, up to 5', 'More or fewer, up to 10', 'Bigger or smaller number, up to 10', 'Bigger or smaller number, up to 20']
+      niveis: ['Which has more, up to 5', 'More or fewer, up to 10', 'Bigger or smaller number, up to 10', 'Bigger or smaller number, up to 20', 'Numbers up to 20, one by one']
     },
     somar: {
       nome: 'Adding',
-      niveis: ['One more, up to 5', 'Adding up to 5', 'Adding from 6 to 10']
+      niveis: ['One more, up to 5', 'Adding up to 5', 'Adding from 6 to 10', 'Adding from 11 to 18']
     },
     memoria: {
       nome: 'Memory',
@@ -2805,11 +3054,11 @@ function packEN() {
     },
     palmas: {
       nome: 'Clap the Syllables',
-      niveis: ['Words with 1 and 2 syllables', 'Words with 3 syllables', 'Words with 4 syllables', '1 to 4 syllables, and “which has more?”']
+      niveis: ['Words with 1 and 2 syllables', 'Words with 3 syllables', 'Words with 4 syllables', '1 to 4 syllables, and “which has more?”', 'Which one has fewer syllables?']
     },
     comeca: {
       nome: 'Starts With…',
-      niveis: ['Which one starts like…? 3 pictures, no letter', 'The letter appears and you hear the sound', '4 pictures, more sounds: j, ch, sh']
+      niveis: ['Which one starts like…? 3 pictures, no letter', 'The letter appears and you hear the sound', '4 pictures, more sounds: j, ch, sh', '5 pictures and every sound']
     },
     rimar: {
       nome: 'Rhyme Time',
@@ -2817,7 +3066,7 @@ function packEN() {
     },
     ler: {
       nome: 'Read and Choose',
-      niveis: ['2 very different words, with the word spoken', '3 words, without hearing the word', 'Minimal pairs: cat, hat, bat', 'Words with digraphs and 5–6 letters']
+      niveis: ['2 very different words, with the word spoken', '3 words, without hearing the word', 'Minimal pairs: cat, hat, bat', 'Words with digraphs and 5–6 letters', 'Long words: 4 options and digraphs']
     },
     pontinhos: {
       nome: 'Dots',
@@ -2826,6 +3075,22 @@ function packEN() {
     falta: {
       nome: "What's Missing?",
       niveis: ['1 to 5, counting up', '1 to 10, counting up', '1 to 20, counting up', 'Counting back, from 10 to 1', 'Steps of 2, 5 and 10, up to 50']
+    },
+    diferente: {
+      nome: 'Which is different?',
+      niveis: ['4 cards, one is different', '6 cards, one is different', '6 cards, small differences', '9 cards, small differences', '12 cards, small differences']
+    },
+    cores: {
+      nome: 'Colours',
+      niveis: ['3 colours', '4 colours', '6 colours', '8 colours', '8 colours, five options']
+    },
+    sequencia: {
+      nome: 'What comes next?',
+      niveis: ['A, B, A, B…', 'A longer pattern', 'A, A, B, A, A, B…', 'Three symbols: A, B, C…', 'A, A, B, B…']
+    },
+    sombra: {
+      nome: 'Shadows',
+      niveis: ['3 options', '4 options', '4 options and a turned shadow', '5 options and a turned shadow', '5 options and a tilted shadow']
     }
   };
   return {
@@ -2849,6 +3114,10 @@ function packEN() {
     FORM: FORM,
     PAL: PAL,
     PALN: PALN,
+    CMP5: [[0, 5], [5, 11], [11, 17], [8, 17], [2, 13], [13, 19], [4, 9], [9, 16], [16, 22], [3, 12], [12, 18], [10, 21]],
+    CORES: CORES_JOGO.map(function (c) {
+      return [c[0], c[2], c[3], c[4], c[5]];
+    }),
     SOM: SOM,
     RIM: RIM,
     LER: LER,
@@ -3360,7 +3629,7 @@ var GAMES = {
   letras: {
     icon: 'j-letras',
     cor: ['#1B2A4A', '#15233C', '#0C1526', '#FFD479'],
-    nv: 4,
+    nv: 5,
     round: function round(gs, level) {
       var m = P.m,
         W = P.W,
@@ -3373,7 +3642,7 @@ var GAMES = {
       G.key = L;
       var alvo = pick(W[L]),
         ops = $('opcoes');
-      if (level >= 4 && G.round % 2 === 0) {
+      if (level === 4 && G.round % 2 === 0) {
         lupa('<span class="emoji">' + alvo[1] + '</span>');
         var pool = ls.filter(fora);
         if (pool.length < 2) pool = P.BANK.filter(fora);
@@ -3383,8 +3652,10 @@ var GAMES = {
         G.prompt = m.lrPrompt(alvo[0]);
       } else {
         lupa(letterHTML(L));
-        var n = [2, 3, 4, 4][level - 1];
-        var ds = sample(P.BANK.filter(fora), n - 1).map(function (x) {
+        var n = [2, 3, 4, 4, 5][level - 1];
+        var ds = sample(P.BANK.filter(level === 5 ? function (x) {
+          return x !== L;
+        } : fora), n - 1).map(function (x) {
           return {
             L: x,
             w: pick(W[x])
@@ -3407,16 +3678,16 @@ var GAMES = {
   contar: {
     icon: 'j-contar',
     cor: ['#1C2E52', '#152340', '#0C1526', '#FF9E64'],
-    nv: 3,
+    nv: 4,
     round: function round(gs, level) {
       var m = P.m,
-        lim = [[1, 5], [1, 10], [6, 20]][level - 1];
+        lim = [[1, 5], [1, 10], [6, 20], [1, 20]][level - 1];
       var n = wpick(range(lim[0], lim[1]), gs.m, G.last);
       G.last = n;
       G.key = n;
       var o = pick(OBJ);
       $('cena').append(grupo(n, o, 5, n));
-      numCards(n, perto(n, 1, lim[1], 2), m.cOk(n, o), m.cNo);
+      numCards(n, perto(n, 1, lim[1], level === 4 ? 3 : 2), m.cOk(n, o), m.cNo);
       G.onWrong = resetCount;
       G.prompt = m.cPrompt(o);
     }
@@ -3424,17 +3695,17 @@ var GAMES = {
   numeros: {
     icon: 'j-numeros',
     cor: ['#16334A', '#11283A', '#0A1725', '#2EC4B6'],
-    nv: 4,
+    nv: 5,
     round: function round(gs, level) {
       var m = P.m,
-        lim = [[1, 5], [1, 10], [1, 10], [11, 20]][level - 1];
+        lim = [[1, 5], [1, 10], [1, 10], [11, 20], [11, 20]][level - 1];
       var n = wpick(range(lim[0], lim[1]), gs.m, G.last);
       G.last = n;
       G.key = n;
-      if (level === 3) {
+      if (level === 3 || level === 5) {
         var o = pick(OBJ);
         lupa(numHTML(n));
-        shuffle([n].concat(perto(n, 1, 10, 2))).forEach(function (k) {
+        shuffle([n].concat(perto(n, lim[0], lim[1], 2))).forEach(function (k) {
           return $('opcoes').append(card(miniHTML(k, o), k === n, k === n ? m.nqOk(n, o) : m.nqNo(k, n, o), P.qt(k, o)));
         });
         G.prompt = m.nqPrompt(n, o);
@@ -3453,14 +3724,16 @@ var GAMES = {
   somar: {
     icon: 'j-somar',
     cor: ['#2A2340', '#211B33', '#171226', '#FF8A6B'],
-    nv: 3,
+    nv: 4,
     round: function round(gs, level) {
       var m = P.m,
-        lim = level === 3 ? [6, 10] : [2, 5];
+        lim = level === 4 ? [11, 18] : level === 3 ? [6, 10] : [2, 5];
       var sum = wpick(range(lim[0], lim[1]), gs.m, G.last);
       G.last = sum;
       G.key = sum;
-      var a = level === 1 ? sum - 1 : 1 + Math.floor(Math.random() * (sum - 1)),
+      var lo = Math.max(1, sum - 9),
+        hi = Math.min(9, sum - 1);
+      var a = level === 1 ? sum - 1 : lo + Math.floor(Math.random() * (hi - lo + 1)),
         b = sum - a;
       var o = pick(OBJ);
       var box = el('div', 'soma'),
@@ -3470,7 +3743,7 @@ var GAMES = {
       conta.textContent = a + ' + ' + b + ' = ' + sum;
       box.append(grupo(a, o, Math.min(a, 5), sum), mais, grupo(b, o, Math.min(b, 5), sum), conta);
       $('cena').append(box);
-      numCards(sum, perto(sum, 1, 10, 2), m.bem + ' ' + m.sFim(a, b, sum), function (x) {
+      numCards(sum, perto(sum, lim[0], lim[1], 2), m.bem + ' ' + m.sFim(a, b, sum), function (x) {
         return m.sNo(x, o);
       });
       G.onOk = function () {
@@ -3483,15 +3756,26 @@ var GAMES = {
   mais: {
     icon: 'j-mais',
     cor: ['#2B2640', '#221D33', '#171226', '#8FD8FF'],
-    nv: 4,
+    nv: 5,
     round: function round(gs, level) {
       var m = P.m,
-        hi = [5, 10, 10, 20][level - 1];
-      var n = wpick(range(level === 1 ? 3 : 1, hi), gs.m, G.last);
+        hi = [5, 10, 10, 20, 20][level - 1];
+      var n = wpick(range(level === 1 ? 3 : level === 5 ? 2 : 1, hi), gs.m, G.last);
       G.last = n;
       G.key = n;
-      var mais = level === 1 || n === hi || n !== 1 && Math.random() < .5;
-      var k = mais ? 1 + Math.floor(Math.random() * (level === 1 ? n - 2 : n - 1)) : n + 1 + Math.floor(Math.random() * (hi - n));
+      var mais = level === 1 || n === hi || n !== 1 && Math.random() < .5,
+        k;
+      if (level === 5) {
+        mais = Math.random() < .5;
+        k = mais ? n - 1 : n + 1;
+        if (k < 1) {
+          k = n + 1;
+          mais = false;
+        } else if (k > 20) {
+          k = n - 1;
+          mais = true;
+        }
+      } else k = mais ? 1 + Math.floor(Math.random() * (level === 1 ? n - 2 : n - 1)) : n + 1 + Math.floor(Math.random() * (hi - n));
       if (level >= 3) {
         lupa('<span class="letra">?</span>');
         shuffle([n, k]).forEach(function (x) {
@@ -3610,7 +3894,7 @@ var GAMES = {
   palmas: {
     icon: 'j-palmas',
     cor: ['#1E3050', '#162640', '#0B1628', '#FFD479'],
-    nv: 4,
+    nv: 5,
     round: function round(gs, level) {
       var m = P.m,
         u = P.ui,
@@ -3620,17 +3904,16 @@ var GAMES = {
         },
         ops = $('opcoes');
       ops.classList.add('palmasOps');
-      if (level >= 4 && G.round % 2 === 0) {
-        var a = pick(bank),
-          b = pick(bank.filter(function (w) {
-            return nSyl(w) !== nSyl(a);
-          }));
-        var mais = nSyl(a) > nSyl(b) ? a : b;
-        G.key = mais.p;
-        G.last = mais.p;
+      if (level === 5) {
+        var par = pick(P.CMP5),
+          a = bank[par[0]],
+          b = bank[par[1]];
+        var menos = nSyl(a) < nSyl(b) ? a : b;
+        G.key = menos.p;
+        G.last = menos.p;
         var ordem = shuffle([a, b]);
         ordem.forEach(function (w) {
-          var c = card('<span class="emoji" aria-hidden="true">' + w.e + '</span><span class="palavra-p">' + w.p + '</span>', w === mais, w === mais ? m.palmasCmpOk(w, nSyl(w)) : m.palmasCmpNo(w, nSyl(w)), w.p);
+          var c = card('<span class="emoji" aria-hidden="true">' + w.e + '</span><span class="palavra-p">' + w.p + '</span>', w === menos, w === menos ? m.palmasCmpOk(w, nSyl(w)) : m.palmasCmpMenosNo(w, nSyl(w)), w.p);
           c.classList.add('palmaOpt');
           c.dataset.palavra = w.p;
           c.dataset.silabas = String(nSyl(w));
@@ -3644,6 +3927,39 @@ var GAMES = {
             b.textContent = w.p;
             p.append(b);
             if (nSyl(w) > 1) {
+              var sp = el('span');
+              sp.textContent = w.s.join(' · ');
+              p.append(sp);
+            }
+            box.append(p);
+          });
+          $('cena').append(box);
+        };
+        G.prompt = m.palmasCmpMenos(ordem[0].p, ordem[1].p);
+      } else if (level >= 4 && G.round % 2 === 0) {
+        var _a = pick(bank),
+          _b = pick(bank.filter(function (w) {
+            return nSyl(w) !== nSyl(_a);
+          }));
+        var mais = nSyl(_a) > nSyl(_b) ? _a : _b;
+        G.key = mais.p;
+        G.last = mais.p;
+        var _ordem = shuffle([_a, _b]);
+        _ordem.forEach(function (w) {
+          var c = card('<span class="emoji" aria-hidden="true">' + w.e + '</span><span class="palavra-p">' + w.p + '</span>', w === mais, w === mais ? m.palmasCmpOk(w, nSyl(w)) : m.palmasCmpNo(w, nSyl(w)), w.p);
+          c.classList.add('palmaOpt');
+          c.dataset.palavra = w.p;
+          c.dataset.silabas = String(nSyl(w));
+          ops.append(c);
+        });
+        G.onOk = function () {
+          var box = el('div', 'palmasSplit');
+          _ordem.forEach(function (w) {
+            var p = el('p'),
+              b = el('b');
+            b.textContent = w.p;
+            p.append(b);
+            if (nSyl(w) > 1) {
               var s = el('span');
               s.textContent = w.s.join(' · ');
               p.append(s);
@@ -3652,7 +3968,7 @@ var GAMES = {
           });
           $('cena').append(box);
         };
-        G.prompt = m.palmasCmp(ordem[0].p, ordem[1].p);
+        G.prompt = m.palmasCmp(_ordem[0].p, _ordem[1].p);
       } else {
         var pool = level === 1 ? bank.filter(function (w) {
           return nSyl(w) <= 2;
@@ -3690,7 +4006,7 @@ var GAMES = {
   comeca: {
     icon: 'j-comeca',
     cor: ['#1D2F4E', '#15253E', '#0B1628', '#FFD479'],
-    nv: 3,
+    nv: 4,
     round: function round(gs, level) {
       var m = P.m,
         pool = somPool(level),
@@ -3707,7 +4023,7 @@ var GAMES = {
         }));
       var outras = sample(pool.filter(function (s) {
         return s.l !== k;
-      }), level === 3 ? 3 : 2);
+      }), level === 4 ? 4 : level === 3 ? 3 : 2);
       var itens = shuffle([{
         s: alvo,
         p: alvoP
@@ -3795,7 +4111,7 @@ var GAMES = {
   ler: {
     icon: 'j-ler',
     cor: ['#1F2E4E', '#172540', '#0C172A', '#8FD8FF'],
-    nv: 4,
+    nv: 5,
     round: function round(gs, level) {
       var m = P.m,
         u = P.ui,
@@ -3921,6 +4237,118 @@ var GAMES = {
         if (!$('cena').querySelector('.faltaDica')) $('cena').append(faltaDicaEl(antes, depois));
       };
       G.prompt = m.faltaPrompt(faltaFrase(nums, miss));
+    }
+  },
+  diferente: {
+    icon: 'j-diferente',
+    cor: ['#2A2440', '#221D33', '#15121F', '#FFD479'],
+    nv: DIF_NIVEIS.length,
+    round: function round(gs, level) {
+      var m = P.m,
+        N = DIF_NIVEIS[level - 1],
+        banco = N.facil ? DIF_FACIL : DIF_PAREJOS;
+      var i = Math.floor(Math.random() * banco.length);
+      if (banco[i] === G.last) i = (i + 1) % banco.length;
+      G.last = banco[i];
+      var base = banco[i],
+        _ref2 = Math.random() < .5 ? [base[0], base[1]] : [base[1], base[0]],
+        _ref3 = _slicedToArray(_ref2, 2),
+        a = _ref3[0],
+        b = _ref3[1];
+      var ops = $('opcoes'),
+        alvo = Math.floor(Math.random() * N.n);
+      G.key = base.join('|');
+      ops.classList.add('difOps');
+      ops.style.setProperty('--cols', String(N.n === 4 ? 2 : N.n === 12 ? 4 : 3));
+      for (var k = 0; k < N.n; k++) {
+        var c = card('<span class="emoji" aria-hidden="true">' + (k === alvo ? b : a) + '</span>', k === alvo, k === alvo ? m.difOk : m.difNo, P.ui.difCarta(k + 1));
+        c.classList.add('difCarta');
+        c.dataset.dif = k === alvo ? '1' : '0';
+        ops.append(c);
+      }
+      G.prompt = m.difPrompt;
+    }
+  },
+  cores: {
+    icon: 'j-cores',
+    cor: ['#1E2E4E', '#172540', '#0C172A', '#FF9ECF'],
+    nv: CORES_NIVEIS.length,
+    round: function round(gs, level) {
+      var m = P.m,
+        C = P.CORES,
+        N = CORES_NIVEIS[level - 1],
+        ativas = C.slice(0, N.cores),
+        alvo = pick(ativas);
+      G.key = alvo[0];
+      var outras = sample(ativas.filter(function (x) {
+        return x !== alvo;
+      }), N.op - 1);
+      shuffle([alvo].concat(outras)).forEach(function (c) {
+        var b = card('<span class="corBlob" style="background:' + c[2] + ';--cor:' + c[2] + '"><i class="corPad ' + c[3] + '" aria-hidden="true"></i><b class="corSym" aria-hidden="true">' + c[4] + '</b></span>', c === alvo, c === alvo ? m.coresOk(alvo[1]) : m.coresNo(c[1], alvo[1]), c[1]);
+        b.classList.add('corCarta');
+        b.dataset.cor = c[0];
+        $('opcoes').append(b);
+      });
+      G.prompt = m.coresPrompt(alvo[1]);
+    }
+  },
+  sequencia: {
+    icon: 'j-sequencia',
+    cor: ['#22304E', '#1B2740', '#0F1728', '#8FD8FF'],
+    nv: SEQ_NIVEIS.length,
+    round: function round(gs, level) {
+      var m = P.m,
+        N = SEQ_NIVEIS[level - 1],
+        p = N.p,
+        k = Math.max.apply(Math, _toConsumableArray(p)) + 1;
+      var itens = shuffle(P.MEM.slice()).slice(0, k),
+        seq = [];
+      for (var i = 0; i < N.n; i++) seq.push(itens[p[i % p.length]]);
+      var resp = itens[p[N.n % p.length]];
+      G.key = resp[1];
+      var fila = el('div', 'seqFila');
+      seq.forEach(function (it, i) {
+        var c = el('span', 'seqCasa');
+        c.dataset.seq = String(i);
+        c.setAttribute('aria-hidden', 'true');
+        c.textContent = it[0];
+        fila.append(c);
+      });
+      var q = el('span', 'seqCasa seqQ');
+      q.textContent = '?';
+      q.setAttribute('aria-hidden', 'true');
+      fila.append(q);
+      $('cena').append(fila);
+      shuffle([resp].concat(sample(P.MEM.filter(function (x) {
+        return x !== resp;
+      }), 2))).forEach(function (it) {
+        var b = card('<span class="emoji" aria-hidden="true">' + it[0] + '</span>', it === resp, it === resp ? m.seqOk : m.seqNo, it[1]);
+        b.classList.add('seqOpt');
+        b.dataset.seqResp = it === resp ? '1' : '0';
+        $('opcoes').append(b);
+      });
+      G.prompt = m.seqPrompt;
+    }
+  },
+  sombra: {
+    icon: 'j-sombra',
+    cor: ['#1F2A46', '#18213A', '#0C1324', '#C4A7FF'],
+    nv: SOMBRA_NIVEIS.length,
+    round: function round(gs, level) {
+      var m = P.m,
+        N = SOMBRA_NIVEIS[level - 1],
+        alvo = pick(P.MEM);
+      G.key = alvo[1];
+      lupa('<span class="emoji sombraAlvo' + (N.rot ? ' rot' + N.rot : '') + '" aria-hidden="true">' + alvo[0] + '</span>');
+      shuffle([alvo].concat(sample(P.MEM.filter(function (x) {
+        return x !== alvo;
+      }), N.op - 1))).forEach(function (it) {
+        var b = card('<span class="emoji sombraOp" aria-hidden="true">' + it[0] + '</span>', it === alvo, it === alvo ? m.sombraOk : m.sombraNo, it[1]);
+        b.classList.add('sombraCarta');
+        b.dataset.sombra = it === alvo ? '1' : '0';
+        $('opcoes').append(b);
+      });
+      G.prompt = m.sombraPrompt;
     }
   }
 };
@@ -5723,7 +6151,7 @@ var DEMOS = {
       return _regenerator().w(function (_context2) {
         while (1) switch (_context2.n) {
           case 0:
-            m = P.m, N = [5, 10, 20][level - 1], o = pick(OBJ);
+            m = P.m, N = [5, 10, 20, 20][level - 1], o = pick(OBJ);
             g = grupo(N, o, 5, N, true), num = el('div', 'total'), box = el('div', 'pilha');
             num.textContent = N;
             box.append(g, num);
@@ -5760,7 +6188,7 @@ var DEMOS = {
       return _regenerator().w(function (_context3) {
         while (1) switch (_context3.n) {
           case 0:
-            m = P.m, lim = [[1, 5], [1, 10], [1, 10], [11, 20]][level - 1], o = pick(OBJ);
+            m = P.m, lim = [[1, 5], [1, 10], [1, 10], [11, 20], [11, 20]][level - 1], o = pick(OBJ);
             tira = el('div', 'tira'), box = el('div', 'pilha');
             range(lim[0], lim[1]).forEach(function (n) {
               var s = el('span');
@@ -5778,7 +6206,7 @@ var DEMOS = {
             }
             cena.append(box);
             _context3.n = 1;
-            return step(level === 3 ? m.dn3 : m.dn1(lim[0], lim[1]));
+            return step(level === 3 || level === 5 ? m.dn3 : m.dn1(lim[0], lim[1]));
           case 1:
             n = lim[0];
           case 2:
@@ -5810,7 +6238,7 @@ var DEMOS = {
       return _regenerator().w(function (_context4) {
         while (1) switch (_context4.n) {
           case 0:
-            m = P.m, ab = [[4, 1], [3, 2], [6, 4]][level - 1], a = ab[0], b = ab[1], sum = a + b, o = pick(OBJ);
+            m = P.m, ab = [[4, 1], [3, 2], [6, 4], [7, 5]][level - 1], a = ab[0], b = ab[1], sum = a + b, o = pick(OBJ);
             box = el('div', 'soma'), mais = el('span', 'mais'), conta = el('div', 'conta');
             mais.textContent = '+';
             conta.textContent = a + ' + ' + b + ' = ' + sum;
@@ -5854,7 +6282,7 @@ var DEMOS = {
   },
   mais: function mais(level, step, cena) {
     return _asyncToGenerator(_regenerator().m(function _callee5() {
-      var m, hi, a, b, tira, o, _a, _b, box, mk, ta, tb;
+      var m, hi, a, b, tira, o, _a2, _b2, box, mk, ta, tb;
       return _regenerator().w(function (_context5) {
         while (1) switch (_context5.n) {
           case 0:
@@ -5887,7 +6315,7 @@ var DEMOS = {
             _context5.n = 9;
             break;
           case 5:
-            o = pick(OBJ), _a = level === 1 ? 2 : 6, _b = level === 1 ? 5 : 9, box = el('div', 'soma');
+            o = pick(OBJ), _a2 = level === 1 ? 2 : 6, _b2 = level === 1 ? 5 : 9, box = el('div', 'soma');
             mk = function mk(n) {
               var p = el('div', 'pilha'),
                 t = el('div', 'total');
@@ -5896,25 +6324,25 @@ var DEMOS = {
               box.append(p);
               return t;
             };
-            ta = mk(_a), tb = mk(_b);
+            ta = mk(_a2), tb = mk(_b2);
             cena.append(box);
             ta.classList.add('ver');
             _context5.n = 6;
-            return step(m.dg1(_a, o));
+            return step(m.dg1(_a2, o));
           case 6:
             tb.classList.add('ver');
             _context5.n = 7;
-            return step(m.dg1(_b, o));
+            return step(m.dg1(_b2, o));
           case 7:
             _context5.n = 8;
-            return step(m.dg2(_b, _a, o));
+            return step(m.dg2(_b2, _a2, o));
           case 8:
             if (!(level === 2)) {
               _context5.n = 9;
               break;
             }
             _context5.n = 9;
-            return step(m.dg3(_a, _b, o));
+            return step(m.dg3(_a2, _b2, o));
           case 9:
             return _context5.a(2);
         }
@@ -6055,7 +6483,7 @@ var DEMOS = {
   },
   palmas: function palmas(level, step, cena) {
     return _asyncToGenerator(_regenerator().m(function _callee9() {
-      var m, palN, a, b, mais, menos, _ops, mk, cartas, ordem, cMais, cMenos, pool, w, box, ops, row, i, h;
+      var m, palN, querMenos, a, b, mais, menos, certa, errada, _ops, mk, cartas, ordem, cBoa, cMau, pool, w, box, ops, row, i, h;
       return _regenerator().w(function (_context9) {
         while (1) switch (_context9.n) {
           case 0:
@@ -6064,10 +6492,12 @@ var DEMOS = {
               _context9.n = 4;
               break;
             }
+            querMenos = level === 5;
             a = pick(P.PAL), b = pick(P.PAL.filter(function (w) {
               return w.s.length !== a.s.length;
             }));
             mais = a.s.length > b.s.length ? a : b, menos = mais === a ? b : a;
+            certa = querMenos ? menos : mais, errada = querMenos ? mais : menos;
             _ops = el('div', 'opcoes palmasOps');
             _ops.dataset.n = '2';
             mk = function mk(w) {
@@ -6085,23 +6515,23 @@ var DEMOS = {
               return c.dataset.palavra;
             });
             _context9.n = 1;
-            return step(m.palmasCmp(ordem[0], ordem[1]));
+            return step(querMenos ? m.palmasCmpMenos(ordem[0], ordem[1]) : m.palmasCmp(ordem[0], ordem[1]));
           case 1:
-            cMais = cartas.find(function (c) {
-              return c.dataset.palavra === mais.p;
-            }), cMenos = cartas.find(function (c) {
-              return c.dataset.palavra === menos.p;
+            cBoa = cartas.find(function (c) {
+              return c.dataset.palavra === certa.p;
+            }), cMau = cartas.find(function (c) {
+              return c.dataset.palavra === errada.p;
             });
-            cMenos.classList.add('vista', 'no');
+            cMau.classList.add('vista', 'no');
             _context9.n = 2;
-            return step(m.palmasCmpNo(menos, menos.s.length));
+            return step(querMenos ? m.palmasCmpMenosNo(errada, errada.s.length) : m.palmasCmpNo(errada, errada.s.length));
           case 2:
-            cMais.classList.add('vista', 'ok');
-            [cMais, cMenos].forEach(function (c) {
+            cBoa.classList.add('vista', 'ok');
+            [cBoa, cMau].forEach(function (c) {
               return c.querySelector('.silabas').classList.add('ver');
             });
             _context9.n = 3;
-            return step(m.palmasCmpOk(mais, mais.s.length));
+            return step(m.palmasCmpOk(certa, certa.s.length));
           case 3:
             return _context9.a(2);
           case 4:
@@ -6397,22 +6827,195 @@ var DEMOS = {
         }
       }, _callee12);
     }))();
+  },
+  diferente: function diferente(level, step, cena) {
+    return _asyncToGenerator(_regenerator().m(function _callee13() {
+      var m, N, base, ops, cartas, i, c;
+      return _regenerator().w(function (_context13) {
+        while (1) switch (_context13.n) {
+          case 0:
+            m = P.m, N = DIF_NIVEIS[level - 1], base = N.facil ? DIF_FACIL[0] : DIF_PAREJOS[0];
+            ops = el('div', 'opcoes difOps');
+            ops.style.setProperty('--cols', String(N.n === 4 ? 2 : N.n === 12 ? 4 : 3));
+            ops.dataset.n = String(N.n);
+            cartas = [];
+            for (i = 0; i < N.n; i++) {
+              c = el('div', 'carta difCarta');
+              c.innerHTML = '<span class="emoji" aria-hidden="true">' + (i === N.n - 1 ? base[1] : base[0]) + '</span>';
+              ops.append(c);
+              cartas.push(c);
+            }
+            cena.append(ops);
+            _context13.n = 1;
+            return step(m.difPrompt);
+          case 1:
+            cartas[0].classList.add('vista', 'no');
+            _context13.n = 2;
+            return step(m.difNo);
+          case 2:
+            cartas[N.n - 1].classList.add('vista', 'ok');
+            _context13.n = 3;
+            return step(m.difOk);
+          case 3:
+            return _context13.a(2);
+        }
+      }, _callee13);
+    }))();
+  },
+  cores: function cores(level, step, cena) {
+    return _asyncToGenerator(_regenerator().m(function _callee14() {
+      var m, C, N, ativas, alvo, ops, outras, cartas, cMau, cBom, mau;
+      return _regenerator().w(function (_context14) {
+        while (1) switch (_context14.n) {
+          case 0:
+            m = P.m, C = P.CORES, N = CORES_NIVEIS[level - 1], ativas = C.slice(0, N.cores), alvo = ativas[0];
+            ops = el('div', 'opcoes');
+            ops.dataset.n = String(N.op);
+            outras = sample(ativas.slice(1), Math.min(N.op - 1, ativas.length - 1));
+            cartas = shuffle([alvo].concat(outras)).map(function (c) {
+              var b = el('div', 'carta corCarta');
+              b.dataset.cor = c[0];
+              b.innerHTML = '<span class="corBlob" style="background:' + c[2] + ';--cor:' + c[2] + '"><i class="corPad ' + c[3] + '" aria-hidden="true"></i><b class="corSym" aria-hidden="true">' + c[4] + '</b></span>';
+              ops.append(b);
+              return b;
+            });
+            cena.append(ops);
+            _context14.n = 1;
+            return step(m.coresPrompt(alvo[1]));
+          case 1:
+            cMau = cartas.filter(function (c) {
+              return c.dataset.cor !== alvo[0];
+            })[0], cBom = cartas.filter(function (c) {
+              return c.dataset.cor === alvo[0];
+            })[0];
+            mau = C.filter(function (c) {
+              return c[0] === cMau.dataset.cor;
+            })[0];
+            cMau.classList.add('vista', 'no');
+            _context14.n = 2;
+            return step(m.coresNo(mau[1], alvo[1]));
+          case 2:
+            cBom.classList.add('vista', 'ok');
+            _context14.n = 3;
+            return step(m.coresOk(alvo[1]));
+          case 3:
+            return _context14.a(2);
+        }
+      }, _callee14);
+    }))();
+  },
+  sequencia: function sequencia(level, step, cena) {
+    return _asyncToGenerator(_regenerator().m(function _callee15() {
+      var m, N, p, k, itens, fila, i, c, q, resp, ops, cartas, mau, bom;
+      return _regenerator().w(function (_context15) {
+        while (1) switch (_context15.n) {
+          case 0:
+            m = P.m, N = SEQ_NIVEIS[level - 1], p = N.p, k = Math.max.apply(Math, _toConsumableArray(p)) + 1, itens = P.MEM.slice(0, k);
+            fila = el('div', 'seqFila');
+            for (i = 0; i < N.n; i++) {
+              c = el('span', 'seqCasa');
+              c.setAttribute('aria-hidden', 'true');
+              c.textContent = itens[p[i % p.length]][0];
+              fila.append(c);
+            }
+            q = el('span', 'seqCasa seqQ');
+            q.textContent = '?';
+            q.setAttribute('aria-hidden', 'true');
+            fila.append(q);
+            resp = itens[p[N.n % p.length]];
+            ops = el('div', 'opcoes');
+            ops.dataset.n = '3';
+            cartas = shuffle([resp].concat(P.MEM.filter(function (x) {
+              return x !== resp;
+            }).slice(0, 2))).map(function (it) {
+              var c = el('div', 'carta');
+              c.innerHTML = '<span class="emoji" aria-hidden="true">' + it[0] + '</span>';
+              ops.append(c);
+              return {
+                c: c,
+                it: it
+              };
+            });
+            cena.append(fila, ops);
+            _context15.n = 1;
+            return step(m.seqPrompt);
+          case 1:
+            mau = cartas.filter(function (x) {
+              return x.it !== resp;
+            })[0], bom = cartas.filter(function (x) {
+              return x.it === resp;
+            })[0];
+            mau.c.classList.add('vista', 'no');
+            _context15.n = 2;
+            return step(m.seqNo);
+          case 2:
+            bom.c.classList.add('vista', 'ok');
+            _context15.n = 3;
+            return step(m.seqOk);
+          case 3:
+            return _context15.a(2);
+        }
+      }, _callee15);
+    }))();
+  },
+  sombra: function sombra(level, step, cena) {
+    return _asyncToGenerator(_regenerator().m(function _callee16() {
+      var m, N, alvo, lp, ops, cartas, mau, bom;
+      return _regenerator().w(function (_context16) {
+        while (1) switch (_context16.n) {
+          case 0:
+            m = P.m, N = SOMBRA_NIVEIS[level - 1], alvo = P.MEM[0];
+            lp = el('div');
+            lp.innerHTML = lupaHTML('<span class="emoji sombraAlvo" aria-hidden="true">' + alvo[0] + '</span>');
+            if (lp.firstChild) cena.append(lp.firstChild);
+            ops = el('div', 'opcoes');
+            ops.dataset.n = String(N.op);
+            cartas = shuffle([alvo].concat(P.MEM.slice(1, N.op))).map(function (it) {
+              var c = el('div', 'carta sombraCarta');
+              c.innerHTML = '<span class="emoji sombraOp" aria-hidden="true">' + it[0] + '</span>';
+              ops.append(c);
+              return {
+                c: c,
+                it: it
+              };
+            });
+            cena.append(ops);
+            _context16.n = 1;
+            return step(m.sombraPrompt);
+          case 1:
+            mau = cartas.filter(function (x) {
+              return x.it !== alvo;
+            })[0], bom = cartas.filter(function (x) {
+              return x.it === alvo;
+            })[0];
+            mau.c.classList.add('vista', 'no');
+            _context16.n = 2;
+            return step(m.sombraNo);
+          case 2:
+            bom.c.classList.add('vista', 'ok');
+            _context16.n = 3;
+            return step(m.sombraOk);
+          case 3:
+            return _context16.a(2);
+        }
+      }, _callee16);
+    }))();
   }
 };
 function runDemo() {
   return _runDemo.apply(this, arguments);
 }
 function _runDemo() {
-  _runDemo = _asyncToGenerator(_regenerator().m(function _callee14() {
+  _runDemo = _asyncToGenerator(_regenerator().m(function _callee18() {
     var t, cena, gs, step, _t;
-    return _regenerator().w(function (_context14) {
-      while (1) switch (_context14.p = _context14.n) {
+    return _regenerator().w(function (_context18) {
+      while (1) switch (_context18.p = _context18.n) {
         case 0:
           if (!(!G || G.locked)) {
-            _context14.n = 1;
+            _context18.n = 1;
             break;
           }
-          return _context14.a(2);
+          return _context18.a(2);
         case 1:
           t = ++DT, cena = $('demoCena'), gs = gsAtual();
           disarm();
@@ -6420,49 +7023,49 @@ function _runDemo() {
           $('demo').hidden = false;
           abrirModal($('demo'), $('ajuda'));
           step = function () {
-            var _ref8 = _asyncToGenerator(_regenerator().m(function _callee13(msg, min) {
-              return _regenerator().w(function (_context13) {
-                while (1) switch (_context13.n) {
+            var _ref0 = _asyncToGenerator(_regenerator().m(function _callee17(msg, min) {
+              return _regenerator().w(function (_context17) {
+                while (1) switch (_context17.n) {
                   case 0:
-                    _context13.n = 1;
+                    _context17.n = 1;
                     return say(msg, min);
                   case 1:
                     if (!(t !== DT)) {
-                      _context13.n = 2;
+                      _context17.n = 2;
                       break;
                     }
                     throw 0;
                   case 2:
-                    return _context13.a(2);
+                    return _context17.a(2);
                 }
-              }, _callee13);
+              }, _callee17);
             }));
             return function step(_x0, _x1) {
-              return _ref8.apply(this, arguments);
+              return _ref0.apply(this, arguments);
             };
           }();
-          _context14.p = 2;
-          _context14.n = 3;
+          _context18.p = 2;
+          _context18.n = 3;
           return DEMOS[G.game](gs.fixed || gs.level, step, cena);
         case 3:
-          _context14.n = 4;
+          _context18.n = 4;
           return step(P.m.agora);
         case 4:
           closeDemo();
-          _context14.n = 6;
+          _context18.n = 6;
           break;
         case 5:
-          _context14.p = 5;
-          _t = _context14.v;
+          _context18.p = 5;
+          _t = _context18.v;
           if (!(_t !== 0)) {
-            _context14.n = 6;
+            _context18.n = 6;
             break;
           }
           throw _t;
         case 6:
-          return _context14.a(2);
+          return _context18.a(2);
       }
-    }, _callee14, null, [[2, 5]]);
+    }, _callee18, null, [[2, 5]]);
   }));
   return _runDemo.apply(this, arguments);
 }
@@ -6569,10 +7172,10 @@ function api(_x, _x2) {
   return _api.apply(this, arguments);
 }
 function _api() {
-  _api = _asyncToGenerator(_regenerator().m(function _callee15(rota, opt) {
+  _api = _asyncToGenerator(_regenerator().m(function _callee19(rota, opt) {
     var ctl, to, headers, res, data, _t2, _t3;
-    return _regenerator().w(function (_context15) {
-      while (1) switch (_context15.p = _context15.n) {
+    return _regenerator().w(function (_context19) {
+      while (1) switch (_context19.p = _context19.n) {
         case 0:
           opt = opt || {};
           ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -6586,8 +7189,8 @@ function _api() {
           };
           if (opt.body !== undefined) headers['Content-Type'] = 'application/json';
           if (opt.token) headers['Authorization'] = 'Bearer ' + opt.token;
-          _context15.p = 1;
-          _context15.n = 2;
+          _context19.p = 1;
+          _context19.n = 2;
           return fetch(API + rota, {
             method: opt.method || 'GET',
             headers: headers,
@@ -6595,40 +7198,40 @@ function _api() {
             signal: ctl ? ctl.signal : undefined
           });
         case 2:
-          res = _context15.v;
+          res = _context19.v;
           clearTimeout(to);
           data = null;
           if (!(res.status !== 204)) {
-            _context15.n = 6;
+            _context19.n = 6;
             break;
           }
-          _context15.p = 3;
-          _context15.n = 4;
+          _context19.p = 3;
+          _context19.n = 4;
           return res.json();
         case 4:
-          data = _context15.v;
-          _context15.n = 6;
+          data = _context19.v;
+          _context19.n = 6;
           break;
         case 5:
-          _context15.p = 5;
-          _t2 = _context15.v;
+          _context19.p = 5;
+          _t2 = _context19.v;
         case 6:
-          return _context15.a(2, {
+          return _context19.a(2, {
             ok: res.ok,
             status: res.status,
             data: data
           });
         case 7:
-          _context15.p = 7;
-          _t3 = _context15.v;
+          _context19.p = 7;
+          _t3 = _context19.v;
           clearTimeout(to);
-          return _context15.a(2, {
+          return _context19.a(2, {
             ok: false,
             status: 0,
             data: null
           });
       }
-    }, _callee15, null, [[3, 5], [1, 7]]);
+    }, _callee19, null, [[3, 5], [1, 7]]);
   }));
   return _api.apply(this, arguments);
 }
@@ -6782,25 +7385,25 @@ function enviarPontuacoes(_x3) {
   return _enviarPontuacoes.apply(this, arguments);
 }
 function _enviarPontuacoes() {
-  _enviarPontuacoes = _asyncToGenerator(_regenerator().m(function _callee16(p) {
+  _enviarPontuacoes = _asyncToGenerator(_regenerator().m(function _callee20(p) {
     var tok, body, key, r;
-    return _regenerator().w(function (_context16) {
-      while (1) switch (_context16.n) {
+    return _regenerator().w(function (_context20) {
+      while (1) switch (_context20.n) {
         case 0:
           if (!(!p || !p.online)) {
-            _context16.n = 1;
+            _context20.n = 1;
             break;
           }
-          return _context16.a(2, false);
+          return _context20.a(2, false);
         case 1:
           tok = p.online.token, body = pontuacoesDe(p), key = JSON.stringify(body);
           if (!(ENVIADOS[tok] === key)) {
-            _context16.n = 2;
+            _context20.n = 2;
             break;
           }
-          return _context16.a(2, true);
+          return _context20.a(2, true);
         case 2:
-          _context16.n = 3;
+          _context20.n = 3;
           return api('/api/pontuacao', {
             method: 'POST',
             token: tok,
@@ -6809,30 +7412,30 @@ function _enviarPontuacoes() {
             }
           });
         case 3:
-          r = _context16.v;
+          r = _context20.v;
           if (!(!p.online || p.online.token !== tok)) {
-            _context16.n = 4;
+            _context20.n = 4;
             break;
           }
-          return _context16.a(2, false);
+          return _context20.a(2, false);
         case 4:
           if (!(r.status === 401)) {
-            _context16.n = 5;
+            _context20.n = 5;
             break;
           }
           sessaoTerminou(p);
-          return _context16.a(2, false);
+          return _context20.a(2, false);
         case 5:
           if (r.ok) {
-            _context16.n = 6;
+            _context20.n = 6;
             break;
           }
-          return _context16.a(2, false);
+          return _context20.a(2, false);
         case 6:
           ENVIADOS[tok] = key;
-          return _context16.a(2, true);
+          return _context20.a(2, true);
       }
-    }, _callee16);
+    }, _callee20);
   }));
   return _enviarPontuacoes.apply(this, arguments);
 }
@@ -6854,19 +7457,19 @@ function sincronizarAposConta(_x4) {
   return _sincronizarAposConta.apply(this, arguments);
 }
 function _sincronizarAposConta() {
-  _sincronizarAposConta = _asyncToGenerator(_regenerator().m(function _callee17(p) {
+  _sincronizarAposConta = _asyncToGenerator(_regenerator().m(function _callee21(p) {
     var tok, local, env, r;
-    return _regenerator().w(function (_context17) {
-      while (1) switch (_context17.n) {
+    return _regenerator().w(function (_context21) {
+      while (1) switch (_context21.n) {
         case 0:
           if (!(!p || !p.online)) {
-            _context17.n = 1;
+            _context21.n = 1;
             break;
           }
-          return _context17.a(2, false);
+          return _context21.a(2, false);
         case 1:
           tok = p.online.token, local = pontuacoesDe(p);
-          _context17.n = 2;
+          _context21.n = 2;
           return api('/api/pontuacao', {
             method: 'POST',
             token: tok,
@@ -6875,47 +7478,47 @@ function _sincronizarAposConta() {
             }
           });
         case 2:
-          env = _context17.v;
+          env = _context21.v;
           if (!(env.status === 401)) {
-            _context17.n = 3;
+            _context21.n = 3;
             break;
           }
           sessaoTerminou(p);
-          return _context17.a(2, false);
+          return _context21.a(2, false);
         case 3:
           if (env.ok) ENVIADOS[tok] = JSON.stringify(local);
-          _context17.n = 4;
+          _context21.n = 4;
           return api('/api/conta', {
             token: tok
           });
         case 4:
-          r = _context17.v;
+          r = _context21.v;
           if (!(!p.online || p.online.token !== tok)) {
-            _context17.n = 5;
+            _context21.n = 5;
             break;
           }
-          return _context17.a(2, false);
+          return _context21.a(2, false);
         case 5:
           if (!(r.status === 401)) {
-            _context17.n = 6;
+            _context21.n = 6;
             break;
           }
           sessaoTerminou(p);
-          return _context17.a(2, false);
+          return _context21.a(2, false);
         case 6:
           if (!(!r.ok || !r.data)) {
-            _context17.n = 7;
+            _context21.n = 7;
             break;
           }
-          return _context17.a(2, false);
+          return _context21.a(2, false);
         case 7:
           aplicarContaServidor(p, r.data);
           fundirPont(p, r.data.pontuacoes);
           ENVIADOS[tok] = JSON.stringify(pontuacoesDe(p));
           guarda();
-          return _context17.a(2, true);
+          return _context21.a(2, true);
       }
-    }, _callee17);
+    }, _callee21);
   }));
   return _sincronizarAposConta.apply(this, arguments);
 }
@@ -6923,17 +7526,17 @@ function ligarConta(_x5, _x6) {
   return _ligarConta.apply(this, arguments);
 }
 function _ligarConta() {
-  _ligarConta = _asyncToGenerator(_regenerator().m(function _callee18(i, data) {
+  _ligarConta = _asyncToGenerator(_regenerator().m(function _callee22(i, data) {
     var p, conta;
-    return _regenerator().w(function (_context18) {
-      while (1) switch (_context18.p = _context18.n) {
+    return _regenerator().w(function (_context22) {
+      while (1) switch (_context22.p = _context22.n) {
         case 0:
           p = S.players[i];
           if (!(!p || !data || typeof data.token !== 'string' || !data.token)) {
-            _context18.n = 1;
+            _context22.n = 1;
             break;
           }
-          return _context18.a(2, false);
+          return _context22.a(2, false);
         case 1:
           conta = data.conta && _typeof(data.conta) === 'object' ? data.conta : {};
           p.online = {
@@ -6945,18 +7548,18 @@ function _ligarConta() {
           EM_SINCRONIA.add(data.token);
           save();
           if (!$('pais').hidden) renderPais('.contaRow[data-jogador="' + i + '"] button');
-          _context18.p = 2;
-          _context18.n = 3;
+          _context22.p = 2;
+          _context22.n = 3;
           return sincronizarAposConta(p);
         case 3:
-          _context18.p = 3;
+          _context22.p = 3;
           EM_SINCRONIA.delete(data.token);
-          return _context18.f(3);
+          return _context22.f(3);
         case 4:
           if (!$('pais').hidden) renderPais('.contaRow[data-jogador="' + i + '"] button');
-          return _context18.a(2, true);
+          return _context22.a(2, true);
       }
-    }, _callee18, null, [[2,, 3, 4]]);
+    }, _callee22, null, [[2,, 3, 4]]);
   }));
   return _ligarConta.apply(this, arguments);
 }
@@ -6969,44 +7572,44 @@ function sincronizaArranque(_x7) {
   return _sincronizaArranque.apply(this, arguments);
 }
 function _sincronizaArranque() {
-  _sincronizaArranque = _asyncToGenerator(_regenerator().m(function _callee19(p) {
+  _sincronizaArranque = _asyncToGenerator(_regenerator().m(function _callee23(p) {
     var tok, r, local, srv, maior, env;
-    return _regenerator().w(function (_context19) {
-      while (1) switch (_context19.p = _context19.n) {
+    return _regenerator().w(function (_context23) {
+      while (1) switch (_context23.p = _context23.n) {
         case 0:
           if (!(!p || !p.online)) {
-            _context19.n = 1;
+            _context23.n = 1;
             break;
           }
-          return _context19.a(2);
+          return _context23.a(2);
         case 1:
           tok = p.online.token;
           EM_SINCRONIA.add(tok);
-          _context19.p = 2;
-          _context19.n = 3;
+          _context23.p = 2;
+          _context23.n = 3;
           return api('/api/conta', {
             token: tok
           });
         case 3:
-          r = _context19.v;
+          r = _context23.v;
           if (!(!p.online || p.online.token !== tok)) {
-            _context19.n = 4;
+            _context23.n = 4;
             break;
           }
-          return _context19.a(2);
+          return _context23.a(2);
         case 4:
           if (!(r.status === 401)) {
-            _context19.n = 5;
+            _context23.n = 5;
             break;
           }
           sessaoTerminou(p);
-          return _context19.a(2);
+          return _context23.a(2);
         case 5:
           if (!(!r.ok || !r.data)) {
-            _context19.n = 6;
+            _context23.n = 6;
             break;
           }
-          return _context19.a(2);
+          return _context23.a(2);
         case 6:
           aplicarContaServidor(p, r.data);
           local = pontuacoesDe(p), srv = r.data.pontuacoes && _typeof(r.data.pontuacoes) === 'object' ? r.data.pontuacoes : {};
@@ -7016,10 +7619,10 @@ function _sincronizaArranque() {
           });
           fundirPont(p, srv);
           if (!maior) {
-            _context19.n = 10;
+            _context23.n = 10;
             break;
           }
-          _context19.n = 7;
+          _context23.n = 7;
           return api('/api/pontuacao', {
             method: 'POST',
             token: tok,
@@ -7028,22 +7631,22 @@ function _sincronizaArranque() {
             }
           });
         case 7:
-          env = _context19.v;
+          env = _context23.v;
           if (!(!p.online || p.online.token !== tok)) {
-            _context19.n = 8;
+            _context23.n = 8;
             break;
           }
-          return _context19.a(2);
+          return _context23.a(2);
         case 8:
           if (!(env.status === 401)) {
-            _context19.n = 9;
+            _context23.n = 9;
             break;
           }
           sessaoTerminou(p);
-          return _context19.a(2);
+          return _context23.a(2);
         case 9:
           if (env.ok) ENVIADOS[tok] = JSON.stringify(pontuacoesDe(p));
-          _context19.n = 11;
+          _context23.n = 11;
           break;
         case 10:
           ENVIADOS[tok] = JSON.stringify(pontuacoesDe(p));
@@ -7051,13 +7654,13 @@ function _sincronizaArranque() {
           guarda();
           if (!$('pais').hidden) renderPais();
         case 12:
-          _context19.p = 12;
+          _context23.p = 12;
           EM_SINCRONIA.delete(tok);
-          return _context19.f(12);
+          return _context23.f(12);
         case 13:
-          return _context19.a(2);
+          return _context23.a(2);
       }
-    }, _callee19, null, [[2,, 12, 13]]);
+    }, _callee23, null, [[2,, 12, 13]]);
   }));
   return _sincronizaArranque.apply(this, arguments);
 }
@@ -7065,17 +7668,17 @@ function sairConta(_x8) {
   return _sairConta.apply(this, arguments);
 }
 function _sairConta() {
-  _sairConta = _asyncToGenerator(_regenerator().m(function _callee20(i) {
+  _sairConta = _asyncToGenerator(_regenerator().m(function _callee24(i) {
     var p, tok;
-    return _regenerator().w(function (_context20) {
-      while (1) switch (_context20.n) {
+    return _regenerator().w(function (_context24) {
+      while (1) switch (_context24.n) {
         case 0:
           p = S.players[i];
           if (!(!p || !p.online)) {
-            _context20.n = 1;
+            _context24.n = 1;
             break;
           }
-          return _context20.a(2);
+          return _context24.a(2);
         case 1:
           tok = p.online.token;
           if (envioAlvo && envioAlvo.tok === tok) {
@@ -7088,15 +7691,15 @@ function _sairConta() {
           CONTA_AVISO = false;
           save();
           if (!$('pais').hidden) renderPais('.contaRow[data-jogador="' + i + '"] button');
-          _context20.n = 2;
+          _context24.n = 2;
           return api('/api/sair', {
             method: 'POST',
             token: tok
           });
         case 2:
-          return _context20.a(2);
+          return _context24.a(2);
       }
-    }, _callee20);
+    }, _callee24);
   }));
   return _sairConta.apply(this, arguments);
 }
@@ -7104,26 +7707,26 @@ function apagarConta(_x9) {
   return _apagarConta.apply(this, arguments);
 }
 function _apagarConta() {
-  _apagarConta = _asyncToGenerator(_regenerator().m(function _callee21(i) {
+  _apagarConta = _asyncToGenerator(_regenerator().m(function _callee25(i) {
     var p, tok, r;
-    return _regenerator().w(function (_context21) {
-      while (1) switch (_context21.n) {
+    return _regenerator().w(function (_context25) {
+      while (1) switch (_context25.n) {
         case 0:
           p = S.players[i];
           if (!(!p || !p.online)) {
-            _context21.n = 1;
+            _context25.n = 1;
             break;
           }
-          return _context21.a(2);
+          return _context25.a(2);
         case 1:
           tok = p.online.token;
-          _context21.n = 2;
+          _context25.n = 2;
           return api('/api/conta', {
             method: 'DELETE',
             token: tok
           });
         case 2:
-          r = _context21.v;
+          r = _context25.v;
           if (r.status === 204 || r.status === 200 || r.status === 401) {
             if (envioAlvo && envioAlvo.tok === tok) {
               if (envioT) clearTimeout(envioT);
@@ -7139,9 +7742,9 @@ function _apagarConta() {
             $('contaAviso').textContent = P.ui.contaErroSemLigacao;
           }
         case 3:
-          return _context21.a(2);
+          return _context25.a(2);
       }
-    }, _callee21);
+    }, _callee25);
   }));
   return _apagarConta.apply(this, arguments);
 }
@@ -7261,50 +7864,50 @@ function criarConta() {
   return _criarConta.apply(this, arguments);
 }
 function _criarConta() {
-  _criarConta = _asyncToGenerator(_regenerator().m(function _callee22() {
+  _criarConta = _asyncToGenerator(_regenerator().m(function _callee26() {
     var i, p, err, nome, pin, pin2, btn, r, _t4;
-    return _regenerator().w(function (_context22) {
-      while (1) switch (_context22.p = _context22.n) {
+    return _regenerator().w(function (_context26) {
+      while (1) switch (_context26.p = _context26.n) {
         case 0:
           i = DLG.i, p = S.players[i], err = $('criarErro');
           if (p) {
-            _context22.n = 1;
+            _context26.n = 1;
             break;
           }
-          return _context22.a(2);
+          return _context26.a(2);
         case 1:
           nome = $('criarNome').value.trim(), pin = $('criarPin').value.trim(), pin2 = $('criarPin2').value.trim();
           if (!(nome.length < 3 || nome.length > NOME_MAX)) {
-            _context22.n = 2;
+            _context26.n = 2;
             break;
           }
           err.textContent = P.ui.contaErroNome;
-          return _context22.a(2);
+          return _context26.a(2);
         case 2:
           if (/^\d{4}$/.test(pin)) {
-            _context22.n = 3;
+            _context26.n = 3;
             break;
           }
           err.textContent = P.ui.contaErroPinFormato;
-          return _context22.a(2);
+          return _context26.a(2);
         case 3:
           if (!(pin !== pin2)) {
-            _context22.n = 4;
+            _context26.n = 4;
             break;
           }
           err.textContent = P.ui.contaErroPins;
-          return _context22.a(2);
+          return _context26.a(2);
         case 4:
           btn = $('criarOk');
           if (!btn.disabled) {
-            _context22.n = 5;
+            _context26.n = 5;
             break;
           }
-          return _context22.a(2);
+          return _context26.a(2);
         case 5:
           btn.disabled = true;
-          _context22.p = 6;
-          _context22.n = 7;
+          _context26.p = 6;
+          _context26.n = 7;
           return api('/api/conta', {
             method: 'POST',
             body: {
@@ -7314,32 +7917,32 @@ function _criarConta() {
             }
           });
         case 7:
-          r = _context22.v;
+          r = _context26.v;
           if (!(!r.ok || !r.data || typeof r.data.token !== 'string')) {
-            _context22.n = 8;
+            _context26.n = 8;
             break;
           }
           err.textContent = erroApi(r);
-          return _context22.a(2);
+          return _context26.a(2);
         case 8:
           fecharDlg('criar');
-          _context22.n = 9;
+          _context26.n = 9;
           return ligarConta(i, r.data);
         case 9:
-          _context22.n = 11;
+          _context26.n = 11;
           break;
         case 10:
-          _context22.p = 10;
-          _t4 = _context22.v;
+          _context26.p = 10;
+          _t4 = _context26.v;
           err.textContent = P.ui.contaErroSemLigacao;
         case 11:
-          _context22.p = 11;
+          _context26.p = 11;
           btn.disabled = false;
-          return _context22.f(11);
+          return _context26.f(11);
         case 12:
-          return _context22.a(2);
+          return _context26.a(2);
       }
-    }, _callee22, null, [[6, 10, 11, 12]]);
+    }, _callee26, null, [[6, 10, 11, 12]]);
   }));
   return _criarConta.apply(this, arguments);
 }
@@ -7347,43 +7950,43 @@ function entrarConta() {
   return _entrarConta.apply(this, arguments);
 }
 function _entrarConta() {
-  _entrarConta = _asyncToGenerator(_regenerator().m(function _callee23() {
+  _entrarConta = _asyncToGenerator(_regenerator().m(function _callee27() {
     var i, p, err, nome, pin, btn, r, _t5;
-    return _regenerator().w(function (_context23) {
-      while (1) switch (_context23.p = _context23.n) {
+    return _regenerator().w(function (_context27) {
+      while (1) switch (_context27.p = _context27.n) {
         case 0:
           i = DLG.i, p = S.players[i], err = $('entrarErro');
           if (p) {
-            _context23.n = 1;
+            _context27.n = 1;
             break;
           }
-          return _context23.a(2);
+          return _context27.a(2);
         case 1:
           nome = $('entrarNome').value.trim(), pin = $('entrarPin').value.trim();
           if (!(nome.length < 3 || nome.length > NOME_MAX)) {
-            _context23.n = 2;
+            _context27.n = 2;
             break;
           }
           err.textContent = P.ui.contaErroNome;
-          return _context23.a(2);
+          return _context27.a(2);
         case 2:
           if (/^\d{4}$/.test(pin)) {
-            _context23.n = 3;
+            _context27.n = 3;
             break;
           }
           err.textContent = P.ui.contaErroPinFormato;
-          return _context23.a(2);
+          return _context27.a(2);
         case 3:
           btn = $('entrarOk');
           if (!btn.disabled) {
-            _context23.n = 4;
+            _context27.n = 4;
             break;
           }
-          return _context23.a(2);
+          return _context27.a(2);
         case 4:
           btn.disabled = true;
-          _context23.p = 5;
-          _context23.n = 6;
+          _context27.p = 5;
+          _context27.n = 6;
           return api('/api/entrar', {
             method: 'POST',
             body: {
@@ -7392,32 +7995,32 @@ function _entrarConta() {
             }
           });
         case 6:
-          r = _context23.v;
+          r = _context27.v;
           if (!(!r.ok || !r.data || typeof r.data.token !== 'string')) {
-            _context23.n = 7;
+            _context27.n = 7;
             break;
           }
           err.textContent = erroApi(r);
-          return _context23.a(2);
+          return _context27.a(2);
         case 7:
           fecharDlg('entrar');
-          _context23.n = 8;
+          _context27.n = 8;
           return ligarConta(i, r.data);
         case 8:
-          _context23.n = 10;
+          _context27.n = 10;
           break;
         case 9:
-          _context23.p = 9;
-          _t5 = _context23.v;
+          _context27.p = 9;
+          _t5 = _context27.v;
           err.textContent = P.ui.contaErroSemLigacao;
         case 10:
-          _context23.p = 10;
+          _context27.p = 10;
           btn.disabled = false;
-          return _context23.f(10);
+          return _context27.f(10);
         case 11:
-          return _context23.a(2);
+          return _context27.a(2);
       }
-    }, _callee23, null, [[5, 9, 10, 11]]);
+    }, _callee27, null, [[5, 9, 10, 11]]);
   }));
   return _entrarConta.apply(this, arguments);
 }
@@ -7457,20 +8060,20 @@ $('criarCancelar').addEventListener('click', function () {
 $('entrarCancelar').addEventListener('click', function () {
   return fecharDlg('entrar');
 });
-[['criarPin', 'criarErro'], ['criarPin2', 'criarErro'], ['entrarPin', 'entrarErro']].forEach(function (_ref2) {
-  var _ref3 = _slicedToArray(_ref2, 2),
-    id = _ref3[0],
-    er = _ref3[1];
+[['criarPin', 'criarErro'], ['criarPin2', 'criarErro'], ['entrarPin', 'entrarErro']].forEach(function (_ref4) {
+  var _ref5 = _slicedToArray(_ref4, 2),
+    id = _ref5[0],
+    er = _ref5[1];
   $(id).addEventListener('input', function () {
     var x = $(id);
     x.value = x.value.replace(/\D/g, '').slice(0, 4);
     $(er).textContent = '';
   });
 });
-[['criarNome', 'criarErro'], ['entrarNome', 'entrarErro']].forEach(function (_ref4) {
-  var _ref5 = _slicedToArray(_ref4, 2),
-    id = _ref5[0],
-    er = _ref5[1];
+[['criarNome', 'criarErro'], ['entrarNome', 'entrarErro']].forEach(function (_ref6) {
+  var _ref7 = _slicedToArray(_ref6, 2),
+    id = _ref7[0],
+    er = _ref7[1];
   $(id).addEventListener('input', function () {
     $(er).textContent = '';
   });
@@ -7544,10 +8147,10 @@ function renderPais(foco) {
     var sx = el('select');
     sx.id = 'sexo' + i;
     sx.setAttribute('aria-label', u.sexoAria(i + 1));
-    [['m', u.sexoM], ['f', u.sexoF]].forEach(function (_ref6) {
-      var _ref7 = _slicedToArray(_ref6, 2),
-        v = _ref7[0],
-        t = _ref7[1];
+    [['m', u.sexoM], ['f', u.sexoF]].forEach(function (_ref8) {
+      var _ref9 = _slicedToArray(_ref8, 2),
+        v = _ref9[0],
+        t = _ref9[1];
       var o = el('option');
       o.value = v;
       o.textContent = t;

@@ -1,4 +1,4 @@
-// Verificação do site em produção: sabichão no ar, catorze jogos, apresentação, modo e companhia.
+// Verificação do site em produção: sabichão no ar, dezoito jogos, apresentação, modo e companhia.
 // Uso: node scripts/live-check.mjs [URL] [pasta-de-saída]
 // Falha (exit 1) se houver erros de consola, pedidos falhados ou contagens erradas.
 import { chromium } from '@playwright/test'
@@ -10,9 +10,9 @@ const SIZES = [
   [390, 844],
   [1440, 900],
 ]
-const JOGOS = 14
+const JOGOS = 18
 /** Os seis jogos novos da Fase 1, cada um aberto em produção à procura de uma ronda. */
-const NOVOS = ['palmas', 'comeca', 'rimar', 'ler', 'pontinhos', 'falta']
+const NOVOS = ['palmas', 'comeca', 'rimar', 'ler', 'pontinhos', 'falta', 'diferente', 'cores', 'sequencia', 'sombra']
 mkdirSync(OUT, { recursive: true })
 
 const browser = await chromium.launch()
@@ -38,7 +38,7 @@ for (const [w, h] of SIZES) {
   await page.screenshot({ path: `${OUT}/live-sabichao-onboarding-${tag}.png` })
   await page.locator('#onbComecar').click()
 
-  // 2. página inicial com os catorze jogos
+  // 2. página inicial com os dezoito jogos
   await page.locator('#inicio').waitFor({ state: 'visible' })
   const cartoes = await page.locator('#entrada a[data-jogo]').count()
   if (cartoes !== JOGOS) problemas.push(`${tag} esperava ${JOGOS} jogos, encontrei ${cartoes}`)
@@ -113,5 +113,5 @@ if (problemas.length) {
   process.exit(1)
 }
 console.log(
-  `OK ${BASE} — ${SIZES.length} viewports, catorze jogos (${JOGOS}), memória, 6 jogos novos, modo e companhia, 0 erros de consola`,
+  `OK ${BASE} — ${SIZES.length} viewports, dezoito jogos (${JOGOS}), memória, 10 jogos novos, modo e companhia, 0 erros de consola`,
 )

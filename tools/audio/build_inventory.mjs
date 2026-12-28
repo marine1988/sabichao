@@ -37,7 +37,7 @@ function loadPacks() {
   const fim = src.indexOf('const PACKS={pt:packPT(),en:packEN()}');
   if (ini < 0 || fim < 0) throw new Error('não encontrei packPT()/packEN() em ' + APP);
   const memIni = src.indexOf('const MEMPT=');
-  const memFim = src.indexOf('];', src.indexOf('const MEMPARS=')) + 2;
+  const memFim = src.indexOf('/* ===== Idiomas');
   if (memIni < 0 || memFim < 2) throw new Error('não encontrei MEMPT/MEMPARS em ' + APP);
   const sandbox = {
     APP_TAGLINE: 'Jogos para miúdos curiosos',
@@ -153,7 +153,7 @@ function buildInventory(lang, packs) {
     arr.push(m.dn1(1, 5), m.dn1(1, 10), m.dn1(11, 20), m.dn3);
     for (const o of OBJ) for (let n = 1; n <= 20; n++) arr.push(m.nqOk(n, o), m.nqPrompt(n, o));
     for (const o of OBJ) {
-      for (const n of rng(1, 10)) for (let k = Math.max(1, n - 3); k <= Math.min(10, n + 3); k++) if (k !== n) arr.push(m.nqNo(k, n, o));
+      for (const g of [rng(1, 10), rng(11, 20)]) for (const n of g) for (let k = Math.max(g[0], n - 3); k <= Math.min(g[g.length - 1], n + 3); k++) if (k !== n) arr.push(m.nqNo(k, n, o));
     }
     inv.E_numeros = uniq(arr);
   }
@@ -162,11 +162,11 @@ function buildInventory(lang, packs) {
   // concordâncias) e o que a demonstração diz (ds1 a=4,3,6; ds2 b=1,2,4; ds3)
   {
     const arr = [];
-    for (let a = 1; a <= 9; a++) for (let b = 1; b <= 9; b++) if (a + b <= 10) {
+    for (let a = 1; a <= 9; a++) for (let b = 1; b <= 9; b++) if (a + b <= 18) {
       arr.push(m.sFim(a, b, a + b));
       for (const o of OBJ) arr.push(m.sPrompt(a, b, o));
     }
-    for (let x = 1; x <= 10; x++) for (const o of OBJ) arr.push(m.sNo(x, o));
+    for (let x = 1; x <= 18; x++) for (const o of OBJ) arr.push(m.sNo(x, o));
     for (const o of OBJ) {
       for (const a of [4, 3, 6]) arr.push(m.ds1(a, o));
       for (const b of [1, 2, 4]) arr.push(m.ds2(b, o));
@@ -226,6 +226,10 @@ function buildInventory(lang, packs) {
     }
     for (const a of PAL) for (const b of PAL) if (a !== b && a.s.length !== b.s.length) arr.push(m.palmasCmp(a.p, b.p));
     for (let i = 1; i <= 4; i++) arr.push(p.PALN[i]);
+    for (const [i, j] of p.CMP5) {
+      arr.push(m.palmasCmpMenos(PAL[i].p, PAL[j].p), m.palmasCmpMenos(PAL[j].p, PAL[i].p));
+      arr.push(m.palmasCmpMenosNo(PAL[i], PAL[i].s.length), m.palmasCmpMenosNo(PAL[j], PAL[j].s.length));
+    }
     inv.J_palmas = uniq(arr);
   }
 
@@ -314,6 +318,23 @@ function buildInventory(lang, packs) {
     ]) add(seq);
     inv.O_falta = uniq(arr);
   }
+
+  // P_diferente: Qual é diferente? (pergunta, certo, errado)
+  inv.P_diferente = uniq([m.difPrompt, m.difOk, m.difNo]);
+
+  // Q_cores: por cor, a pergunta e o «muito bem»; errados de cada cor para a certa
+  {
+    const arr = [];
+    for (const c of p.CORES) {
+      arr.push(m.coresPrompt(c[1]), m.coresOk(c[1]));
+      for (const x of p.CORES) if (x[0] !== c[0]) arr.push(m.coresNo(x[1], c[1]));
+    }
+    inv.Q_cores = uniq(arr);
+  }
+
+  // R_sequencia e S_sombra: pergunta, certo e errado
+  inv.R_sequencia = uniq([m.seqPrompt, m.seqOk, m.seqNo]);
+  inv.S_sombra = uniq([m.sombraPrompt, m.sombraOk, m.sombraNo]);
 
   // Z_numeros: números 1..20 escritos por extenso com maiúscula
   inv.Z_numeros = uniq(p.NUM.slice(1, 21).map(cap));

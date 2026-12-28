@@ -55,7 +55,7 @@ test.describe('Revisão geral: textos, idiomas, endereços e demonstrações', (
       jogosEN: [],
       niveisDiferentes: [],
       nomesVazios: [],
-      numJogos: 14,
+      numJogos: 18,
       jogosSemNiveis: [],
     })
   })

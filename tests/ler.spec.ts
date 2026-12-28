@@ -67,10 +67,10 @@ async function acertarEProxima(page: Page, alvo: string): Promise<void> {
 }
 
 /** Abre o painel rápido do nível (toque longo nas bolinhas) e escolhe um dos quatro níveis. */
-async function abrirNivel(page: Page, nivel: 1 | 2 | 3 | 4): Promise<void> {
+async function abrirNivel(page: Page, nivel: 1 | 2 | 3 | 4 | 5): Promise<void> {
   await longPress(page, page.locator('#nivel'))
   await expect(page.locator('#nivelPainel')).toBeVisible()
-  await expect(page.locator('#nivelLista button')).toHaveCount(4)
+  await expect(page.locator('#nivelLista button')).toHaveCount(5)
   await page.locator('#nivelLista button').nth(nivel - 1).click()
   await expect(page.locator('#nivelPainel')).toBeHidden()
 }
@@ -85,7 +85,7 @@ test.describe('Lê e Escolhe', () => {
     await startGame(page, 'ler')
 
     await expect(page.locator('#jogoTitulo')).toHaveText('Lê e Escolhe')
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 1 de 4/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 1 de 5/)
 
     // nível 1: duas opções muito diferentes
     await expect(page.locator('#opcoes .lerOpt')).toHaveCount(2)
@@ -273,8 +273,15 @@ test.describe('Lê e Escolhe', () => {
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296
       }
     }, 8)
+    test.setTimeout(120_000)
     await stubVoz(page)
     await gotoHome(page)
+    // 10 rondas por sessão: chega para os cinco níveis sem chegar ao ecrã final
+    await page.evaluate(() => {
+      const S = (0, eval)('S') as { rounds: number }
+      S.rounds = 10
+      ;(0, eval)('save()')
+    })
     await startGame(page, 'ler')
 
     const banco = await lerBanco(page, 'pt')
@@ -282,7 +289,7 @@ test.describe('Lê e Escolhe', () => {
       banco.find((b) => b.n === n && b.ok === alvo)
 
     // nível 1: 2 opções e a voz diz a palavra
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 1 de 4/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 1 de 5/)
     const n1 = await lerRonda(page)
     await expect(page.locator('#opcoes .lerOpt')).toHaveCount(2)
     expect(doBanco(n1.alvo, 1), `${n1.alvo} é do nível 1`).toBeTruthy()
@@ -290,7 +297,7 @@ test.describe('Lê e Escolhe', () => {
 
     // nível 2: 3 opções, sem ouvir a palavra (legenda/#vivo/voz sem a palavra-alvo)
     await abrirNivel(page, 2)
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 2 de 4/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 2 de 5/)
     for (let i = 0; i < 3; i++) {
       const r = await lerRonda(page)
       expect(r.nivel, 'data-nivel da ronda').toBe('2')
@@ -314,7 +321,7 @@ test.describe('Lê e Escolhe', () => {
     // o cartão e o doc dão como exemplo gato/pato/rato e bola/bolo/bala
     const hamming = (a: string, b: string) => [...a].filter((c, j) => c !== b[j]).length
     await abrirNivel(page, 3)
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 3 de 4/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 3 de 5/)
     for (let i = 0; i < 3; i++) {
       const r = await lerRonda(page)
       expect(r.nivel).toBe('3')
@@ -346,7 +353,7 @@ test.describe('Lê e Escolhe', () => {
 
     // nível 4: 4 opções, palavras com dígrafos e 5–6 letras
     await abrirNivel(page, 4)
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 4 de 4/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 4 de 5/)
     for (let i = 0; i < 2; i++) {
       const r = await lerRonda(page)
       expect(r.nivel).toBe('4')
@@ -361,12 +368,27 @@ test.describe('Lê e Escolhe', () => {
       if (i === 0) await acertarEProxima(page, r.alvo)
     }
 
-    // o banco cumpre o contrato dos quatro níveis
+    // nível 5: palavras compridas, com dígrafos e quatro opções
+    await abrirNivel(page, 5)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 5 de 5/)
+    for (let i = 0; i < 2; i++) {
+      const r = await lerRonda(page)
+      expect(r.nivel).toBe('5')
+      expect(doBanco(r.alvo, 5), `${r.alvo} é do nível 5`).toBeTruthy()
+      await expect(page.locator('#opcoes .lerOpt')).toHaveCount(4)
+      expect(new Set(nomes(r)).size, `ronda ${i + 1}: quatro palavras distintas`).toBe(4)
+      expect(certa(r)).toBe(r.alvo)
+      expect(r.alvo.length, `${r.alvo}: pelo menos 6 letras`).toBeGreaterThanOrEqual(6)
+      await expect(page.locator('#legenda')).toHaveText(PERGUNTA_PT)
+      if (i === 0) await acertarEProxima(page, r.alvo)
+    }
+
+    // o banco cumpre o contrato dos cinco níveis
     for (const b of banco) {
       expect(b.ok, `palavra-alvo "${b.ok}" em minúsculas`).toBe(b.ok.toLowerCase())
       expect(b.ops, `${b.ok}: a opção certa está nas opções`).toContain(b.ok)
       expect(new Set(b.ops).size, `${b.ok}: opções distintas`).toBe(b.ops.length)
-      expect(b.ops, `${b.ok}: só uma opção certa`).toHaveLength(b.n === 1 ? 2 : b.n === 4 ? 4 : 3)
+      expect(b.ops, `${b.ok}: só uma opção certa`).toHaveLength(b.n === 1 ? 2 : b.n >= 4 ? 4 : 3)
     }
   })
 
@@ -435,7 +457,7 @@ test.describe('Lê e Escolhe', () => {
 
     await startGame(page, 'ler')
     await expect(page.locator('#jogoTitulo')).toHaveText('Read and Choose')
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Level 1 of 4/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Level 1 of 5/)
 
     const r = await lerRonda(page)
     expect(r.ops).toHaveLength(2)
@@ -476,7 +498,7 @@ test.describe('Lê e Escolhe', () => {
     await longPress(page, page.locator('#nivel'))
     await expect(page.locator('#nivelPainel')).toBeVisible()
     await expect(page.locator('#nivelJogo')).toContainText('Read and Choose')
-    await expect(page.locator('#nivelLista button')).toHaveCount(4)
+    await expect(page.locator('#nivelLista button')).toHaveCount(5)
     await expect(page.locator('#nivelLista button').first()).toContainText(
       '2 very different words, with the word spoken',
     )

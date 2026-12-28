@@ -2,10 +2,10 @@ import { expect, test, type Page } from '@playwright/test'
 import { falado, gotoHome, longPress, startGame, stubVoz } from './helpers'
 
 /** Abre o painel rápido do nível (toque longo nas bolinhas) e escolhe um dos quatro níveis. */
-async function abrirNivel(page: Page, nivel: 1 | 2 | 3 | 4): Promise<void> {
+async function abrirNivel(page: Page, nivel: 1 | 2 | 3 | 4 | 5): Promise<void> {
   await longPress(page, page.locator('#nivel'))
   await expect(page.locator('#nivelPainel')).toBeVisible()
-  await expect(page.locator('#nivelLista button')).toHaveCount(4)
+  await expect(page.locator('#nivelLista button')).toHaveCount(5)
   await page.locator('#nivelLista button').nth(nivel - 1).click()
   await expect(page.locator('#nivelPainel')).toBeHidden()
 }
@@ -161,7 +161,7 @@ test.describe('Bater Palmas', () => {
     await expect(page.locator('#legenda')).toContainText('Quantas palmas tem ')
   })
 
-  test('quatro níveis: 1–2, 3, 4 sílabas e no nível 4 a comparação «qual tem mais?»', async ({
+  test('cinco níveis: 1–2, 3, 4 sílabas, «qual tem mais?» no 4 e «qual tem menos?» no 5', async ({
     page,
   }) => {
     await stubVoz(page)
@@ -169,26 +169,26 @@ test.describe('Bater Palmas', () => {
     await startGame(page, 'palmas')
 
     const palavra = page.locator('#cena .palmasPalavra')
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 1 de 4/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 1 de 5/)
 
     // nível 1: palavras de 1 e 2 sílabas
     expect(['1', '2']).toContain(await silabasDaRonda(page))
 
     // nível 2: só palavras de 3 sílabas
     await abrirNivel(page, 2)
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 2 de 4/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 2 de 5/)
     await expect(palavra).toHaveAttribute('data-silabas', '3')
     await expect(page.locator('#opcoes .palmaNum')).toHaveCount(4)
 
     // nível 3: só palavras de 4 sílabas
     await abrirNivel(page, 3)
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 3 de 4/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 3 de 5/)
     await expect(palavra).toHaveAttribute('data-silabas', '4')
     await expect(page.locator('#opcoes .palmaNum')).toHaveCount(4)
 
     // nível 4: primeira ronda é normal (1 a 4 sílabas)
     await abrirNivel(page, 4)
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 4 de 4/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 4 de 5/)
     await expect(page.locator('#opcoes .palmaNum')).toHaveCount(4)
     expect(Number(await silabasDaRonda(page))).toBeGreaterThanOrEqual(1)
     const silabas = await silabasDaRonda(page)
@@ -258,6 +258,28 @@ test.describe('Bater Palmas', () => {
     }: `
     await expect(page.locator('#legenda')).toContainText(falaOk)
     expect((await falado(page)).join(' | ')).toContain(falaOk)
+
+    // nível 5: «Qual tem menos sílabas?» — a certa é a mais curta
+    await abrirNivel(page, 5)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Nível 5 de 5/)
+    const ops5 = page.locator('#opcoes .palmaOpt')
+    await expect(ops5).toHaveCount(2, { timeout: 15_000 })
+    const c5 = await ops5.evaluateAll((els) =>
+      els.map((e) => ({
+        p: e.getAttribute('data-palavra') ?? '',
+        s: Number(e.getAttribute('data-silabas')),
+      })),
+    )
+    expect(c5[0].s, 'as duas palavras têm números de sílabas diferentes').not.toBe(c5[1].s)
+    await expect(page.locator('#legenda')).toHaveText(
+      `Qual tem menos sílabas: ${c5[0].p} ou ${c5[1].p}?`,
+    )
+    const curta = c5[0].s < c5[1].s ? c5[0] : c5[1]
+    const longa = curta === c5[0] ? c5[1] : c5[0]
+    await page.locator(`#opcoes .palmaOpt[data-palavra="${longa.p}"]`).click()
+    await expect(page.locator('#legenda')).toContainText('Procura a que tem menos.')
+    await page.locator(`#opcoes .palmaOpt[data-palavra="${curta.p}"]`).click()
+    await expect(page.locator('#cena .palmasSplit')).toHaveCount(1)
   })
 
   test('demonstração: #ajuda abre #demo com conteúdo e fecha (níveis 1 e 4)', async ({ page }) => {
@@ -324,11 +346,11 @@ test.describe('Bater Palmas', () => {
     for (const o of lidos) expect(o.label, `nome acessível da opção ${o.n}`).toBe(nomes[o.n])
 
     // instruções dos níveis em inglês no painel do nível
-    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Level 1 of 4/)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /^Level 1 of 5/)
     await longPress(page, page.locator('#nivel'))
     await expect(page.locator('#nivelPainel')).toBeVisible()
     await expect(page.locator('#nivelJogo')).toContainText('Clap the Syllables')
-    await expect(page.locator('#nivelLista button')).toHaveCount(4)
+    await expect(page.locator('#nivelLista button')).toHaveCount(5)
     await expect(page.locator('#nivelLista button').first()).toContainText('Words with 1 and 2 syllables')
     await expect(page.locator('#nivelLista button').nth(3)).toContainText('which has more?')
     await page.keyboard.press('Escape')

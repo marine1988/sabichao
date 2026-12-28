@@ -65,7 +65,7 @@ test.describe('Ranking público', () => {
     expect(await page.evaluate(() => location.hash)).toBe('#ranking')
     await expect(page.locator('#rankH')).toHaveText('Ranking')
     const opcoes = page.locator('#rankJogo option')
-    await expect(opcoes).toHaveCount(15)
+    await expect(opcoes).toHaveCount(19)
     await expect(opcoes.first()).toHaveText('Geral')
     for (const g of GAMES) {
       await expect(page.locator(`#rankJogo option[value="${g.id}"]`)).toHaveText(g.pt)
@@ -116,7 +116,7 @@ test.describe('Ranking público', () => {
     await expect(page.locator('#rankLista .rankItem')).toHaveCount(2)
     const top = page.locator('#rankLista .rankItem').first()
     await expect(top.locator('.rankNome')).toHaveText('Lia')
-    await expect(top.locator('.rankVal')).toHaveText('Nível 4 de 4')
+    await expect(top.locator('.rankVal')).toHaveText('Nível 4 de 5')
     expect(
       api.chamadas.filter((c) => c.rota === 'ranking').map((c) => c.corpo),
       'pedidos ao ranking',
@@ -174,7 +174,7 @@ test.describe('Ranking público', () => {
     )
     await page.locator('#rankJogo').selectOption('letras')
     await expect(page.locator('#rankLista .rankItem').first().locator('.rankVal')).toHaveText(
-      'Level 4 of 4',
+      'Level 4 of 5',
     )
     // volta ao português pelo seletor das definições: o ranking segue o idioma
     await page.goto('/?lang=en', { waitUntil: 'load' })
@@ -269,7 +269,7 @@ test.describe('Ranking — teclado, service worker e offline', () => {
       })
       .toBe(2)
     await expect(page.locator('#rankLista .rankItem').first().locator('.rankVal')).toHaveText(
-      'Nível 4 de 4',
+      'Nível 4 de 5',
     )
 
     // Tab até «Voltar» e Enter fecha, limpa o hash e volta ao início

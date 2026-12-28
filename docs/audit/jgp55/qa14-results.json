@@ -1,0 +1,265 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/home/roger/projetos/jogos-pequenoes/node_modules/.bin/playwright",
+      "test",
+      "--config=playwright.qa.config.ts"
+    ],
+    "configFile": "/home/roger/projetos/jogos-pequenoes/playwright.qa.config.ts",
+    "rootDir": "/home/roger/projetos/jogos-pequenoes/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/roger/projetos/jogos-pequenoes/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/roger/projetos/jogos-pequenoes/qa",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 3600000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/roger/projetos/jogos-pequenoes/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "",
+        "testDir": "/home/roger/projetos/jogos-pequenoes/qa",
+        "snapshotDir": "/home/roger/projetos/jogos-pequenoes/qa",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 3600000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "locale": "pt-PT",
+          "actionTimeout": 60000,
+          "trace": "off",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "docs/audit/jgp55/qa14-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 4,
+    "webServer": {
+      "command": "python3 -m http.server 4173",
+      "url": "http://localhost:4173",
+      "reuseExistingServer": true,
+      "timeout": 20000
+    }
+  },
+  "suites": [
+    {
+      "title": "qa14.spec.ts",
+      "file": "qa14.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "QA completo JGP-55: 18 jogos × 4 modos × 4 ecrãs",
+          "file": "qa14.spec.ts",
+          "line": 257,
+          "column": 6,
+          "specs": [
+            {
+              "title": "telemovel-390x844: 18 jogos, modos 1/2/3/4, sem scroll nem cortes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 3600000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 243839,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-28T01:35:10.870Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3b92dcc596dcbd16283a-77390f2afcc42b2d6bb4",
+              "file": "qa14.spec.ts",
+              "line": 259,
+              "column": 5
+            },
+            {
+              "title": "tablet-768x1024: 18 jogos, modos 1/2/3/4, sem scroll nem cortes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 3600000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 244300,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-28T01:35:10.876Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3b92dcc596dcbd16283a-755b90a942d37734d6b1",
+              "file": "qa14.spec.ts",
+              "line": 259,
+              "column": 5
+            },
+            {
+              "title": "desktop-1440x900: 18 jogos, modos 1/2/3/4, sem scroll nem cortes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 3600000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 244060,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-28T01:35:11.005Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3b92dcc596dcbd16283a-ceaa3ad66538eed2c554",
+              "file": "qa14.spec.ts",
+              "line": 259,
+              "column": 5
+            },
+            {
+              "title": "tv-1920x1080: 18 jogos, modos 1/2/3/4, sem scroll nem cortes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 3600000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 260017,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-28T01:35:10.923Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3b92dcc596dcbd16283a-4e36c61be8afc90fd7ed",
+              "file": "qa14.spec.ts",
+              "line": 259,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-28T01:35:10.456Z",
+    "duration": 260602.14599999998,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

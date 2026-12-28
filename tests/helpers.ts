@@ -18,6 +18,10 @@ export const GAMES = [
   { id: 'ler', pt: 'Lê e Escolhe', en: 'Read and Choose' },
   { id: 'pontinhos', pt: 'Pontinhos', en: 'Dots' },
   { id: 'falta', pt: 'Qual Falta?', en: "What's Missing?" },
+  { id: 'diferente', pt: 'Qual é diferente?', en: 'Which is different?' },
+  { id: 'cores', pt: 'Cores', en: 'Colours' },
+  { id: 'sequencia', pt: 'Qual vem a seguir?', en: 'What comes next?' },
+  { id: 'sombra', pt: 'Sombras', en: 'Shadows' },
 ] as const
 
 export type GameId = (typeof GAMES)[number]['id']
@@ -402,6 +406,18 @@ export async function responderCompanhia(
         case 'pontinhos':
         case 'falta':
           i = ops.findIndex((b) => b.dataset.certo === '1')
+          break
+        case 'diferente':
+          i = ops.findIndex((b) => b.dataset.dif === '1')
+          break
+        case 'cores':
+          i = ops.findIndex((b) => (b.dataset.cor ?? '') === key)
+          break
+        case 'sequencia':
+          i = ops.findIndex((b) => b.dataset.seqResp === '1')
+          break
+        case 'sombra':
+          i = ops.findIndex((b) => b.dataset.sombra === '1')
           break
       }
       return { idx: i, n: ops.length, key }

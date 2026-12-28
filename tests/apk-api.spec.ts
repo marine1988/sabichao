@@ -106,7 +106,7 @@ test.describe('APK Android — API de produção via shim de fetch', () => {
     )
     await page.locator('#rankJogo').selectOption('letras')
     await expect(page.locator('#rankLista .rankItem').first().locator('.rankVal')).toHaveText(
-      'Nível 4 de 4',
+      'Nível 4 de 5',
     )
     await page.locator('#rankVoltar').click()
     await expect(page.locator('#inicio')).toBeVisible()

@@ -1,6 +1,6 @@
 # Sabichão
 
-**Jogos para miúdos curiosos.** Catorze minijogos educativos em português para crianças
+**Jogos para miúdos curiosos.** Dezoito minijogos educativos em português para crianças
 dos **3 aos 7 anos**. Corre no browser, funciona **offline** e instala-se como app
 (PWA) no telemóvel ou no tablet.
 
@@ -63,7 +63,7 @@ noutro aparelho basta abrir `…/?tv=1` (`?tv=0` desliga).
 
 O que muda:
 
-- **Início**: os catorze cartões ficam em **duas linhas de sete**, maiores, e a lista para
+- **Início**: os dezoito cartões ficam em **duas linhas de sete**, maiores, e a lista para
   pais sai do ecrã inicial (vive no painel dos pais); por baixo aparece uma dica curta do
   comando («Usa as setas do comando para escolher, OK para entrar e Voltar para sair.»).
 - **Letras, cartas e botões maiores** em todos os jogos (títulos, perguntas, cartas de
@@ -104,7 +104,7 @@ npx playwright test tests/tv.spec.ts --project=desktop --reporter=list
 ```
 
 Cobrem: deteção (`?tv=1`, `?tv=0`, UA de TV em ecrã grande e em ecrã pequeno); o início em
-duas linhas de sete sem scroll e com foco visível a 1920×1080 e 1280×720; os 14 jogos sem
+duas linhas de sete sem scroll e com foco visível a 1920×1080 e 1280×720; os 18 jogos sem
 scroll nem corte nos dois tamanhos; setas + OK do início até à 1.ª resposta; uma ronda
 inteira só com o comando (Formas) com a ronda seguinte já focada; as teclas Voltar
 (BrowserBack 461, Tizen 10009, Escape) e os diálogos; e todos os controlos de cada ecrã
@@ -130,7 +130,7 @@ O browser da LG 55UJ620V-ZA (webOS 3.5, firmware 06.10.75) é de 2014: **Chromiu
   compilado para regenerator).
 - `?legado=1` força o legado e `?legado=0` força o moderno (usados nos testes).
 
-O que o legado tem: os 14 jogos com toda a lógica (é o mesmo código transpilado), PT/EN,
+O que o legado tem: os 18 jogos com toda a lógica (é o mesmo código transpilado), PT/EN,
 progresso no `localStorage`, voz pela biblioteca de MP3 (os *manifests* chegam pelo
 `fetch` poliffilled; confirmado na TV: `manifest.juntar.json` e MP3 a 200), navegação
 espacial e foco do `tv.js`, e o mesmo `voltarEcra`. O `shim.js` (ES5, escrito à mão) repõe
@@ -156,7 +156,7 @@ npx playwright test tests/legado.spec.ts --project=desktop --reporter=list
 ```
 
 Cobrem: o carregador (`?legado=1` vs `?legado=0`); o início em 2 linhas de 7 sem scroll a
-1920×909 (janela útil da LG) e 1280×720; os 14 jogos + ecrãs sem scroll nem elementos
+1920×909 (janela útil da LG) e 1280×720; os 18 jogos + ecrãs sem scroll nem elementos
 fora; uma ronda inteira de Formas com setas+OK no app transpilado; uma **simulação Chrome
 38** (apaga `Promise`/`Symbol`/`Map`/`Set`/`fetch`/`Array.from`/`Object.assign`/`append`/
 `closest`/`NodeList.forEach`/`includes`/`key` antes da página e confirma que os polyfills
@@ -181,7 +181,7 @@ por engano. As contas online e o ranking usam a API de produção por HTTPS (um 
 no WebView reescreve `/api/…` para `https://sabichao-jogos.vercel.app`); sem rede mostram o erro
 habitual e o jogo continua. O código está em [`android-app/`](android-app/); decisões, build,
 instalação, assinatura e limitações em [`docs/android-app.md`](docs/android-app.md). O APK de
-sideload fica em `dist/sabichao-android-1.0.5.apk` (fora do git; ~298 MB com as bibliotecas de
+sideload fica em `dist/sabichao-android-1.0.6.apk` (fora do git; ~340 MB com as bibliotecas de
 áudio PT-PT e EN). Os testes Playwright da web continuam a ser a fonte de verdade dos jogos.
 
 Depois de alterar ficheiros do site, sincronizar a cópia embutida na app Android:
@@ -205,7 +205,7 @@ npm test
 
 A suite cobre: fumo (nome, lema, cartões sem idade e sem Duelo, consola limpa), identidade visual
 (`--noite`, mocho, tipos de letra carregados), ausência do nome antigo na
-interface, os 14 jogos, **entrada** (`tests/onboarding.spec.ts`: apresentação breve sem
+interface, os 18 jogos, **entrada** (`tests/onboarding.spec.ts`: apresentação breve sem
 perguntas nem nomes, marca `sabichao-onb-v2`, migração de `v1` sem repetir a apresentação,
 escolha de quem joga ao abrir o jogo — sozinho e com companhia —, nomes até 12 letras com
 acentos e HTML como texto, teclado, PT/EN e painel dos pais com «Jogador N»),
@@ -222,7 +222,7 @@ demonstração da lâmpada), os seis jogos de apoio à aprendizagem
 `tests/ler.spec.ts`, `tests/pontinhos.spec.ts`, `tests/falta.spec.ts`: regras,
 níveis, resposta errada e certa, demonstração, PT/EN e teclado), **fluxo jogo → modo
 e modo companhia** (`tests/companhia.spec.ts`: ecrã inicial sem etiquetas de idade nem
-cartão de Duelo, ecrã de modo só com «Sozinho» e «Com companhia» nos 14 jogos (PT/EN),
+cartão de Duelo, ecrã de modo só com «Sozinho» e «Com companhia» nos 18 jogos (PT/EN),
 «Sozinho» como antes e escolha de quem joga (1 dos guardados ou um novo), companhia 2–4 jogadores por turnos,
 arranque com 4 jogadores em cada um dos 13 jogos (cada um ao seu nível, progresso intacto),
 jogos completos a 2, 3 e 4 jogadores com ranking e «Jogar outra vez»,
@@ -291,13 +291,13 @@ BASE=http://127.0.0.1:4173 node scripts/shots.mjs docs/audit
 Ficam em `docs/audit/sabichao-*.png`; o script também falha se houver erros de
 consola ou pedidos falhados.
 
-Para confirmar o site publicado (questionário, os catorze jogos, a Memória, os seis
+Para confirmar o site publicado (questionário, os dezoito jogos, a Memória, os seis
 jogos novos, o ecrã de modo e a companhia a 390x844 e 1440x900, sem erros de consola),
 há um segundo script:
 
 ```bash
 node scripts/live-check.mjs https://sabichao-jogos.vercel.app docs/audit
-# → OK ... 2 viewports, catorze jogos (14), memória, 6 jogos novos, modo e companhia, 0 erros de consola
+# → OK ... 2 viewports, dezoito jogos (18), memória, 6 jogos novos, modo e companhia, 0 erros de consola
 # capturas: docs/audit/live-sabichao-*.png
 ```
 
@@ -323,7 +323,7 @@ scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
   shots-legado.mjs      capturas do caminho legado (1920×909 e 1280×720) em docs/audit
-  live-check.mjs        verifica o site publicado (14 jogos, onboarding, modo, companhia, consola)
+  live-check.mjs        verifica o site publicado (18 jogos, onboarding, modo, companhia, consola)
 tests/                  suite Playwright (smoke, onboarding, companhia, jogos, novos-jogos, palmas, comeca, rimar, ler, pontinhos, falta, pais, ranking, idiomas, PWA, axe, tv, legado)
 tools/ranking/          schema.sql, migrate.mjs e testes node:test do backend do ranking — docs/ranking.md
 tools/legacy/           build do caminho legado (Babel → ES5, core-js, fetch, regenerator) + verify ES5/CSS
@@ -361,7 +361,7 @@ sistema** do painel dos pais (até 4; ver «Jogadores de sistema e extras» abai
 
 ## Escolher o jogo, o modo e quem joga
 
-O ecrã inicial tem **catorze cartões**, só com o ícone e o nome. Tocar num jogo abre o
+O ecrã inicial tem **dezoito cartões**, só com o ícone e o nome. Tocar num jogo abre o
 ecrã **«Quem vai jogar?»** com dois botões:
 
 - **Sozinho** — abre o ecrã **«Quem joga sozinho?»** com os jogadores do elenco (sistema +
@@ -593,6 +593,26 @@ contagem para trás, de 10 a 1; **5)** **saltos de 2, 5 e 10** (`2, 4, ?, 8, 10`
 sai a mesma sequência em duas rondas seguidas. A lâmpada mostra uma demonstração adaptada
 ao nível, com uma resposta errada e a certa.
 
+## Jogos novos: diferenças, cores, sequências e sombras
+
+Quatro jogos juntam-se aos catorze, todos com **5 níveis** e voz PT/EN:
+
+- **Qual é diferente?** (`#diferente`): uma grelha de 4 a 12 emojis com **um** diferente — o difícil
+  é escolher par parecido (🍎/🍓, 🐶/🐺) nos níveis 3–5; os níveis 1–2 usam pares muito diferentes.
+- **Cores** (`#cores`): «Onde está o azul?» com 3 a 8 cores. Cada cor traz **padrão e símbolo**
+  próprios (bolinhas, riscas, xadrez…) para que uma criança que não distinga bem os tons possa
+  jogar pela forma — o jogo nunca depende só da cor. Nível 5 tem 5 opções.
+- **Qual vem a seguir?** (`#sequencia`): padrões `A,B,A,B…`, `A,A,B…`, `A,B,C…` e `A,A,B,B…`;
+  a criança escolhe a carta que continua a fila.
+- **Sombras** (`#sombra`): o objeto aparece no palco e as opções são silhuetas pretas; nos
+  níveis 4–5 há 5 opções e a sombra aparece rodada (`rot1`/`rot2`).
+
+Os jogos antigos ganharam níveis no topo (todos com 5 níveis exceto `contar`/`somar`/`comeca` com
+4 e `pontinhos` com 4): `letras` 5 (5 imagens, com letras que se confundem), `contar` 4 (4
+opções até 20), `numeros` 5 (quantidade até 20), `somar` 4 (somas de 11 a 18), `mais` 5
+(números 11–20 um a um), `palmas` 5 («qual tem menos sílabas?»), `comeca` 4 (5 imagens),
+`ler` 5 (palavras compridas, 4 opções), além de `rimar` 5 e `formas`/`memoria` 5.
+
 ## Painel dos pais: roda dentada e conta de adulto
 
 O painel dos pais deixou de se abrir pelo botão do fundo do ecrã inicial: agora há uma
@@ -741,7 +761,7 @@ Schema, endpoints, exemplos `curl`, segurança e testes estão em
 testar: `node --test tools/ranking/test-api.mjs`.
 
 No jogo, o troféu no topo do ecrã inicial (`#rankBtn`) abre o ecrã **Ranking** (`#ranking`,
-também acessível pelo hash): seletor «Geral» + os 14 jogos, top 20 com posição, avatar, nome
+também acessível pelo hash): seletor «Geral» + os 18 jogos, top 20 com posição, avatar, nome
 e valor legível («Nível X de Y» por jogo, «X pontos» no geral), linha de estado
 `role="status"` (a carregar), estado vazio, estado de erro com «Tentar outra vez» e Voltar
 para o início. O service worker **nunca guarda `/api/`**: esses pedidos vão direitos à rede.

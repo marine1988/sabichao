@@ -107,7 +107,7 @@ test.describe('Idiomas PT/EN', () => {
     // o jogo (ecrã inicial) muda na hora
     await expect(page.locator('#inicio .sub')).toContainText('Games for curious kids')
     await expect(page.locator('#entrada a[href="#letras"]')).toContainText('Letter Hunt')
-    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(14)
+    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(18)
     // guardado neste aparelho
     expect(await page.evaluate(() => localStorage.getItem('sabichao-lingua'))).toBe('en')
     // o foco volta ao botão escolhido e o scroll do painel não salta para o topo

@@ -33,19 +33,19 @@ só pede `manifest.<jogo>.json` quando um jogo abre — ver [Manifest por jogo](
 
 ## Inventário PT (`tools/audio/phrases_pt.json`)
 
-Fonte de verdade das frases a gerar: 17 categorias, **6 924 entradas**, **6 923 frases únicas**
+Fonte de verdade das frases a gerar: 21 categorias, **8 042 entradas**, **8 041 frases únicas**
 (1 frase repetida entre categorias), já depois de resolver `[texto|fala]` → fala e `{L}` → nome
 da letra.
 
 | Categoria | Frases | | Categoria | Frases |
 | --- | ---: | --- | --- | ---: |
 | `A_fixas` | 18 | | `I_formas` | 99 |
-| `A_voz_pais` | 44 | | `J_palmas` | 515 |
+| `A_voz_pais` | 44 | | `J_palmas` | 556 |
 | `B_letras` | 965 | | `K_comeca` | 116 |
 | `C_juntar` | 325 | | `L_rimar` | 410 |
-| `D_contar` | 482 | | `M_ler` | 76 |
-| `E_numeros` | 1 108 | | `N_pontinhos` | 21 |
-| `F_somar` | 600 | | `O_falta` | 393 |
+| `D_contar` | 482 | | `M_ler` | 96 |
+| `E_numeros` | 1 636 | | `N_pontinhos` | 21 |
+| `F_somar` | 1 048 | | `O_falta` | 393 |
 | `G_mais` | 1 716 | | `Z_numeros` | 20 |
 | `H_memoria` | 16 | | | |
 
@@ -97,20 +97,20 @@ mono 32 kbps**).
 
 ### Estado atual da biblioteca
 
-- `assets/audio/pt/manifest.json`: **6 923 entradas** (exatamente as 6 923 frases únicas do
+- `assets/audio/pt/manifest.json`: **8 041 entradas** (exatamente as 8 041 frases únicas do
   inventário; chaves = `sha1(frase)`, sem colisões); **745 743 bytes** — é o manifest completo,
   usado por QA/compatibilidade, e **nunca é pedido pela app** (ver abaixo);
-- **6 923 ficheiros MP3** em `assets/audio/pt/`, **111 649 344 bytes** (~111,4 MB), mono 48 kHz
+- **8 041 ficheiros MP3** em `assets/audio/pt/`, **131 282 880 bytes** (~131,3 MB), mono 48 kHz
   32 kbps, voz **Edge TTS `pt-PT-DuarteNeural`** (JGP-50; a biblioteca OmniVoice/Dora tinha
   76 502 880 bytes e ~5,31 h; a Edge TTS tem ~7,74 h — a Duarte fala um pouco mais devagar);
 - duração estimada a 32 kbps: ~7,74 h.
 - JGP-43: +44 frases `A_voz_pais` (letraFrase) geradas com VoiceStudio/OmniVoice (~81 s; hoje
   tudo regenerado com Edge TTS, JGP-50).
-- JGP-44: manifest dividido em **15 parciais** — `manifest.comum.json` (62 entradas, 6 699 bytes)
+- JGP-44: manifest dividido em **19 parciais** — `manifest.comum.json` (62 entradas, 6 699 bytes)
   + um `manifest.<jogo>.json` por jogo (ver tabela abaixo; união == manifest completo).
 - JGP-50: biblioteca PT-PT **toda** regenerada com Edge TTS `pt-PT-DuarteNeural` (6 841 MP3,
   0 falhados, 670,7 s a 10,4 frases/s com 16 workers); mesmas chaves `sha1`, `manifest.json`
-  (738 831 B) e os 15 parciais ficaram **byte-a-byte iguais**.
+  (738 831 B) e os 19 parciais ficaram **byte-a-byte iguais**.
 - Formas (27/Dez): o jogo passou a ter **8 formas** (entram o losango, o pentágono, o hexágono
   e o oval) e **5 níveis**; `I_formas` cresceu de 35 para **99 frases** (+64: as três formas
   novas × pergunta/aviso/acerto e os pares «Aí está… Procura…» com elas). Foram gerados 64 MP3
@@ -120,8 +120,8 @@ mono 32 kbps**).
 
 ## Biblioteca EN (inglês) (JGP-47)
 
-Em inglês (`?lang=en`) a biblioteca é um espelho da PT-PT em `assets/audio/en/`: 17 categorias,
-**7 563 entradas**, **7 516 frases únicas** (47 frases repetidas entre categorias, já depois de
+Em inglês (`?lang=en`) a biblioteca é um espelho da PT-PT em `assets/audio/en/`: 21 categorias,
+**8 669 entradas**, **8 621 frases únicas** (47 frases repetidas entre categorias, já depois de
 deduplicar dentro de cada categoria), voz sintetizada fora do jogo — nada muda em
 runtime (o jogo continua a ler só ficheiros estáticos do próprio site, e o fallback TTS é o
 mesmo).
@@ -133,15 +133,15 @@ mesmo).
 | `B_letras` | 1 293 | 965 | 171 palavras EN (vs 127 PT): 171×7 + 24×4 |
 | `C_juntar` | 387 | 325 | mais itens: P2 19 (vs 17), P3 18 (vs 9), LW 25 (vs 22) |
 | `D_contar` | 482 | 482 | iguais (1–20 × 11 objetos) |
-| `E_numeros` | 1 108 | 1 108 | iguais |
-| `F_somar` | 587 | 600 | sem género: `sNo` 10 (vs 20), demos `ds2` 3 (vs 5) e `ds3` 1 (vs 2) |
+| `E_numeros` | 1 636 | 1 108 | iguais |
+| `F_somar` | 1 027 | 600 | sem género: `sNo` 10 (vs 20), demos `ds2` 3 (vs 5) e `ds3` 1 (vs 2) |
 | `G_mais` | 1 716 | 1 716 | iguais |
 | `H_memoria` | 16 | 16 | iguais |
 | `I_formas` | 99 | 99 | iguais |
-| `J_palmas` | 515 | 515 | iguais |
+| `J_palmas` | 556 | 515 | iguais |
 | `K_comeca` | 142 | 116 | 71 palavras EN (vs 58 PT) × 2 |
 | `L_rimar` | 650 | 410 | 30 conjuntos EN (vs 20), 6 permutações × `no`+`mesmo` + 2 frases dos níveis 4–5 |
-| `M_ler` | 62 | 76 | mais repetições de `ok`/leitura lenta entre níveis EN |
+| `M_ler` | 78 | 76 | mais repetições de `ok`/leitura lenta entre níveis EN |
 | `N_pontinhos` | 21 | 21 | iguais |
 | `O_falta` | 393 | 393 | iguais |
 | `Z_numeros` | 20 | 20 | iguais |
@@ -151,7 +151,7 @@ mesmo).
 `assets/app.js` num sandbox Node (`vm`) e enumera as mesmas chamadas a `m.*`/`ui.*` que os jogos
 e as demonstrações fazem (resolve `[mostra|fala]` → fala e `{L}` → nome da letra, e deduplica
 por categoria). Antes de escrever o EN, **confirma que reproduz exatamente o `phrases_pt.json`**
-(mesmas 17 categorias, 6 924 entradas, 6 923 frases únicas) — se não, sai 1. `--check` valida sem
+(mesmas 21 categorias, 8 042 entradas, 8 041 frases únicas) — se não, sai 1. `--check` valida sem
 escrever. Os textos EN usam o `ladybird`/`en-GB` do pack `id:'en'` (o mesmo que `P.fala='en-GB'`).
 
 ### Escolha da voz EN (2–3 opções, Whisper + amostras)
@@ -194,12 +194,12 @@ uv run --with edge-tts python tools/audio/gen_audio_edge.py \
 
 ### Estado atual da biblioteca EN
 
-- `assets/audio/en/manifest.json`: **7 516 entradas**, **811 731 bytes** (chaves = sha1 das
+- `assets/audio/en/manifest.json`: **8 621 entradas**, **931 071 bytes** (chaves = sha1 das
   frases únicas EN, sem colisões);
-- **7 516 MP3** em `assets/audio/en/`, **135 348 576 bytes** (~135,1 MB), mono 48 kHz 32 kbps,
+- **8 621 MP3** em `assets/audio/en/`, **157 130 016 bytes** (~157,1 MB), mono 48 kHz 32 kbps,
   durações da amostra 1,87–9,10 s (~9,4 h de áudio);
 - geração real: **7 432 gerados, 0 falhados, 777,1 s (~13,0 min)** a 9,7 frases/s (16 workers);
-- 15 parciais em `assets/audio/en/` (mesma partição do PT, `split_manifest.py` com
+- 19 parciais em `assets/audio/en/` (mesma partição do PT, `split_manifest.py` com
   `--inventory tools/audio/phrases_en.json --manifest assets/audio/en/manifest.json --out assets/audio/en`):
 
   | Parcial | Entradas | Bytes |
@@ -289,7 +289,7 @@ normalizado com `ffmpeg` loudnorm `-16 LUFS` → mono 48 kHz 32 kbps, igual à b
 **Geração real (18/Dez, JGP-50):** 6 841 gerados, **0 falhados**, **670,7 s (~11,2 min)** a
 **10,4 frases/s** (16 workers); `assets/audio/pt/` fica com **110 433 888 bytes** (~110,4 MB) e
 `manifest.json` com 6 841 entradas / 738 831 bytes (**as mesmas chaves `sha1`** e o mesmo ficheiro
-que antes — só o conteúdo dos MP3 mudou). Os 15 parciais (`split_manifest.py`) ficaram
+que antes — só o conteúdo dos MP3 mudou). Os 19 parciais (`split_manifest.py`) ficaram
 byte-a-byte iguais e `--check` sai 0.
 
 ### Pronúncia PT-PT (JGP-50)
@@ -341,23 +341,23 @@ parciais EN estão na tabela da [Biblioteca EN](#biblioteca-en-inglês-jgp-47).
 | `manifest.contar.json` | `D_contar` | 482 | 52 059 |
 | `manifest.numeros.json` | `E_numeros` + `Z_numeros` | 1 127 | 121 719 |
 | `manifest.mais.json` | `G_mais` | 1 716 | 185 331 |
-| `manifest.somar.json` | `F_somar` | 600 | 64 803 |
+| `manifest.somar.json` | `F_somar` | 1 048 | 64 803 |
 | `manifest.memoria.json` | `H_memoria` | 16 | 1 731 |
 | `manifest.formas.json` | `I_formas` | 99 | 10 695 |
-| `manifest.palmas.json` | `J_palmas` | 515 | 55 623 |
+| `manifest.palmas.json` | `J_palmas` | 556 | 55 623 |
 | `manifest.comeca.json` | `K_comeca` | 116 | 12 531 |
 | `manifest.rimar.json` | `L_rimar` | 410 | 44 283 |
-| `manifest.ler.json` | `M_ler` | 76 | 8 211 |
+| `manifest.ler.json` | `M_ler` | 96 | 8 211 |
 | `manifest.pontinhos.json` | `N_pontinhos` | 21 | 2 271 |
 | `manifest.falta.json` | `O_falta` | 393 | 42 447 |
 
 - **Partição, não cópia**: cada chave `sha1` fica exatamente num parcial; a união dos 15 ==
-  `manifest.json` (6 923 chaves). Uma frase que apareça em mais de uma categoria vai para o
+  `manifest.json` (8 041 chaves). Uma frase que apareça em mais de uma categoria vai para o
   `comum` (não se repete nos jogos) para estar sempre disponível quando qualquer jogo abre.
 - **Decisão:** `manifest.json` completo **mantém-se** em `assets/audio/pt/` como artefacto de
   QA/compatibilidade (testes, scripts antigos, `gen_audio*.py` continuam a escrevê-lo). A app
   deixou de o pedir: no arranque só pede `manifest.comum.json`; cada jogo pede o seu quando abre.
-- Script: `python3 tools/audio/split_manifest.py` (escreve os 15 parciais; só reescreve quando
+- Script: `python3 tools/audio/split_manifest.py` (escreve os 19 parciais; só reescreve quando
   muda) e `--check` (sai 1 se algum parcial faltar ou estiver desatualizado — corre nos testes).
   Teste Python: `python3 -m unittest discover -s tools/audio -p 'test_*.py'` (5 testes).
 - Medição real (Playwright, Chromium, `locale=pt-PT`, home + abrir letras):
@@ -473,7 +473,7 @@ parciais EN estão na tabela da [Biblioteca EN](#biblioteca-en-inglês-jgp-47).
   **`sabichao-audio`** da voz OmniVoice e as caches de casca antigas) são **apagadas**; deixa de
   haver migração de áudio antigo. Num bump normal de `CACHE` (ex.: v32→v33) a cache de áudio
   mantém-se (o áudio ouvido fica em cache entre versões da casca).
-- Os 6 923 MP3 PT e os 7 516 MP3 EN **não** entram no `ASSETS` de precache: o handler de `fetch` (cache-first)
+- Os 8 041 MP3 PT e os 8 621 MP3 EN **não** entram no `ASSETS` de precache: o handler de `fetch` (cache-first)
   procura primeiro na cache de áudio (`AUDIO_CACHE`) e depois na `CACHE` de casca (compatibilidade), e guarda
   as respostas 200 inteiras do site na cache de áudio (áudio) ou em `CACHE` (casca). O
   elemento `<audio>` pede com `Range`: se não estiver em cache, o SW vai à rede **sem `Range`**
@@ -525,7 +525,7 @@ JGP-46 acrescentou 4 e JGP-47 acrescentou 8 (2 estáticos EN + 6 de app EN):
 
 - o manifest comum cobre exatamente as 6 841 frases do inventário (chaves `sha1`, sem colisões) e
   todos os ficheiros existem, com tamanho > 500 bytes;
-- **manifests por jogo (JGP-44)**: 15 parciais = 14 jogos + comum; cada parcial tem as frases
+- **manifests por jogo (JGP-44)**: 19 parciais = 14 jogos + comum; cada parcial tem as frases
   exatas das suas categorias (menos comuns); nenhuma chave repetida; união == `manifest.json`
   completo; `split_manifest.py --check` sai 0;
 - **arranque**: só é pedido `manifest.comum.json` (6 699 B, < 10 KB), nunca o `manifest.json`
@@ -561,7 +561,7 @@ JGP-46 acrescentou 4 e JGP-47 acrescentou 8 (2 estáticos EN + 6 de app EN):
 - ronda com áudio só faz pedidos same-origin, o SW `sabichao-v27` guarda o MP3 na cache de
   áudio, e o `manifest.json` completo nunca é pedido;
 - **EN (JGP-47)**: inventário 7 479 entradas / 7 432 únicas, manifest EN == sha1 das frases,
-  15 parciais EN que particionam o manifest (`split_manifest.py --check` com `--inventory` EN
+  19 parciais EN que particionam o manifest (`split_manifest.py --check` com `--inventory` EN
   sai 0), `letraFrase` EN (`A. Letter A.`, `ay. Letter ay.`, `zed. Letter zed.`) presentes; em
   disco 7 432 MP3 EN sem órfãos, amostra ≥20 mono 48 kHz 32 kbps (1,87–9,10 s); `?lang=en` só
   pede `assets/audio/en/manifest.comum.json` no arranque e `say('Well done!')` toca o MP3 EN

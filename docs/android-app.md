@@ -1,15 +1,15 @@
 # App Android (Flutter) — Sabichão
 
-Embrulho Android do Sabichão: a **mesma app web** (os 14 jogos, menu, painel dos pais,
+Embrulho Android do Sabichão: a **mesma app web** (os 18 jogos, menu, painel dos pais,
 PT/EN, biblioteca de áudio PT-PT, contas online e ranking) corre dentro de um WebView, com os
 ficheiros embutidos no APK e **sem rede** para jogar. Só Android — iPhone fica para depois.
 Contas e ranking (opcionais) usam a API de produção por HTTPS.
 
 - **Package:** `pt.sabichao.app`
-- **Versão:** `1.0.5` (versionCode `6`)
+- **Versão:** `1.0.6` (versionCode `7`)
 - **Nome no launcher:** Sabichão
 - **Código:** [`android-app/`](../android-app)
-- **APK:** `dist/sabichao-android-1.0.5.apk` (298 105 856 bytes / ~298,1 MB, fora do git — ver [Instalar](#instalar) e [APK entregue](#apk-entregue))
+- **APK:** `dist/sabichao-android-1.0.6.apk` (340 303 167 bytes / ~340,3 MB, fora do git — ver [Instalar](#instalar) e [APK entregue](#apk-entregue))
 
 ## Decisões
 
@@ -17,8 +17,8 @@ Contas e ranking (opcionais) usam a API de produção por HTTPS.
 | --- | --- |
 | **Flutter + WebView** (`flutter_inappwebview` 6.1.5) | Não se reescrevem os jogos: o site é a fonte de verdade. Um WebView sobre os assets do próprio APK garante o mesmo comportamento dos testes Playwright. |
 | **Servidor HTTP local** (`HttpServer` em `127.0.0.1`, porta aleatória) | O `file://` dá origem opaca (sem `localStorage` fiável, caminhos e `fetch` diferentes). Com `http://127.0.0.1:<porta>/` os caminhos relativos, o `localStorage` (`caca-letras-v1`) e o service worker funcionam como no site, e nada sai do aparelho. O servidor só escuta no loopback e serve exclusivamente os ficheiros embutidos em `assets/web/` (sem travessia de diretórios; testado). |
-| **Cópia dos assets em `android-app/assets/web/`** | O `pubspec` do Flutter só embute ficheiros dentro do pacote. `tool/sync_web_assets.py` copia `index.html`, `manifest.webmanifest`, `sw.js` e `assets/**` do site (incluindo os 6 923 MP3 PT e os 7 516 MP3 EN e os manifests por idioma/jogo) e tem modo `--check` (usado num teste) para apanhar cópias dessincronizadas. |
-| **Biblioteca de áudio embutida** | `pubspec.yaml` lista também `assets/web/assets/audio/pt/` e `assets/web/assets/audio/en/` — o Flutter não desce a subdiretórios automaticamente, por isso cada pasta de assets é declarada à parte. Os 6 923 MP3 PT (~111,6 MB, Edge TTS `pt-PT-DuarteNeural`) + 7 516 MP3 EN (~135,3 MB, Edge TTS `en-GB-SoniaNeural`) e os seus manifests entram no APK: o jogo fala com as vozes gravadas PT-PT e EN mesmo sem rede; fora do inventário (nomes de jogadores, Começa Por) cai no TTS nativo. |
+| **Cópia dos assets em `android-app/assets/web/`** | O `pubspec` do Flutter só embute ficheiros dentro do pacote. `tool/sync_web_assets.py` copia `index.html`, `manifest.webmanifest`, `sw.js` e `assets/**` do site (incluindo os 8 041 MP3 PT e os 8 621 MP3 EN e os manifests por idioma/jogo) e tem modo `--check` (usado num teste) para apanhar cópias dessincronizadas. |
+| **Biblioteca de áudio embutida** | `pubspec.yaml` lista também `assets/web/assets/audio/pt/` e `assets/web/assets/audio/en/` — o Flutter não desce a subdiretórios automaticamente, por isso cada pasta de assets é declarada à parte. Os 8 041 MP3 PT (~111,6 MB, Edge TTS `pt-PT-DuarteNeural`) + 8 621 MP3 EN (~135,3 MB, Edge TTS `en-GB-SoniaNeural`) e os seus manifests entram no APK: o jogo fala com as vozes gravadas PT-PT e EN mesmo sem rede; fora do inventário (nomes de jogadores, Começa Por) cai no TTS nativo. |
 | **API de produção no APK (`assets/api_shim.js`)** | Como o WebView serve o site de `http://127.0.0.1:<porta>/`, os pedidos relativos `/api/…` de contas/ranking bateriam no `HttpServer` local (que só serve assets). Um shim de `fetch` injetado em `AT_DOCUMENT_START` (antes do `app.js`, ao lado do shim de TTS) reescreve só os pedidos `/api/…` da própria origem para `https://sabichao-jogos.vercel.app/api/…` (o backend responde com CORS `*` e `no-store`). Tudo o resto continua local; sem rede os pedidos falham e a app mostra «Sem ligação…» sem bloquear o jogo. O site publicado não leva o shim (continua relativo). |
 | **Shim de TTS em JS** (`assets/tts_shim.js`) injetado com `AT_DOCUMENT_START` | O Android System WebView não tem `window.speechSynthesis`. O shim (antes do `app.js`) define `SpeechSynthesisUtterance` e `speechSynthesis` (`speak`, `cancel`, `getVoices`, `addEventListener('voiceschanged')`), encaminha `speak` por JSON para `callHandler('sabichaoTTS')` e recebe `window.__sabichaoTTS.onEnd(id, ok)` do Dart, que dispara `onend`/`onerror` para o `say()` de `app.js` resolver e as rondas avançarem. Sem bridge, termina com `onerror` de imediato (o jogo nunca fica à espera). |
 | **Voz nativa** (`flutter_tts` 4.2.5) | Fala com o motor TTS do Android; `pt-PT` por omissão e `en-GB` no pack inglês, com cadeia de fallback (`pt-PT → pt-BR → pt`; `en-GB → en-US → en`) verificado com `isLanguageAvailable`. A taxa 0,85 do Web Speech é convertida para a escala do plugin (`× 0,5` → 0,425, onde 0,5 é o normal). Cada `id` é confirmado exatamente uma vez (fim, erro, cancelamento ou substituição). |
@@ -88,7 +88,7 @@ flutter build apk --release
 # -> build/app/outputs/flutter-apk/app-release.apk
 
 # 5. copiar para dist/ (fora do git)
-mkdir -p ../dist && cp build/app/outputs/flutter-apk/app-release.apk ../dist/sabichao-android-1.0.5.apk
+mkdir -p ../dist && cp build/app/outputs/flutter-apk/app-release.apk ../dist/sabichao-android-1.0.6.apk
 ```
 
 A variável de ambiente usada localmente para o toolchain (não é preciso install global):
@@ -129,10 +129,10 @@ O APK **não é commitado** (está em `dist/`, ignorado pelo git). Com `adb` e o
 em depuração USB:
 
 ```bash
-adb install -r dist/sabichao-android-1.0.5.apk
+adb install -r dist/sabichao-android-1.0.6.apk
 ```
 
-Sem computador: copiar `dist/sabichao-android-1.0.5.apk` para o aparelho (cabo USB, Drive,
+Sem computador: copiar `dist/sabichao-android-1.0.6.apk` para o aparelho (cabo USB, Drive,
 Telegram para si próprio…) e abrir; o Android pede para permitir «instalar aplicações
 desconhecidas» para essa app (Definições → Segurança → Instalar origens desconhecidas).
 
@@ -146,12 +146,26 @@ ligação à internet; sem rede mostram «Sem ligação…» e os jogos continua
 
 ## APK entregue
 
-Versão **1.0.5** (versionCode 6, 2026-12-28): rebuild com o site de `sabichao-v34` /
+Versão **1.0.6** (versionCode 7, 2026-12-28): rebuild com o site de `sabichao-v35` /
+`sabichao-audio-v5` — 18 jogos (os 4 novos: Qual é diferente?, Cores com padrão+símbolo,
+Qual vem a seguir?, Sombras), níveis novos em 9 jogos (até 5 níveis), Rimar 5 níveis,
+Formas com aviso uma só vez, Memória 5 níveis. Biblioteca PT 8 041 MP3 (131 282 880 B) e EN
+8 621 MP3 (157 130 016 B); 16 721 ficheiros web (293 212 719 B).
+
+| Campo | Valor |
+| --- | --- |
+| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.6.apk` |
+| Tamanho | 340 303 167 bytes (aprox. 340,3 MB) |
+| `sha256` | `43148e459853444227a599ad72e03727eb70b6fbd0b63e63b7df176ec7b5cd0b` |
+| Package / versão | `pt.sabichao.app` / `1.0.6` (versionCode `7`) |
+| Conteúdo web | 16 721 ficheiros idênticos ao site; `sw.js` com `CACHE` `sabichao-v35` e `AUDIO_CACHE` `sabichao-audio-v5`; áudio PT: 8 041 MP3 (131 282 880 B) + 20 JSON; áudio EN: 8 621 MP3 (157 130 016 B) + 20 JSON |
+
+Versão anterior **1.0.5** (versionCode 6, 2026-12-28): rebuild com o site de `sabichao-v34` /
 `sabichao-audio-v4` — **Formas** com 5 níveis e 8 formas (o aviso de rodadas fica só no
 texto, uma vez por nível, e nunca é dito a cada pergunta), **Memória** com 5 níveis
 (4/6/8/9/10 pares), **Rimar** com 5 níveis (níveis 4 e 5 com quatro opções e a voz só a dizer
-a palavra-alvo), «Quantos jogadores?» 1–4, modo TV com o comando. Biblioteca PT 6 923 MP3
-(111 649 344 B) e EN 7 516 MP3 (135 348 576 B); 14 490 ficheiros web.
+a palavra-alvo), «Quantos jogadores?» 1–4, modo TV com o comando. Biblioteca PT 8 041 MP3
+(131 282 880 B) e EN 8 621 MP3 (157 130 016 B); 16 721 ficheiros web.
 
 | Campo | Valor |
 | --- | --- |
@@ -159,7 +173,7 @@ a palavra-alvo), «Quantos jogadores?» 1–4, modo TV com o comando. Biblioteca
 | Tamanho | 298 105 856 bytes (aprox. 298,1 MB) |
 | `sha256` | `0c89d68116991ea4e0cf9b3485669dc869aabb179915ab0c92d7e6449561cde3` |
 | Package / versão | `pt.sabichao.app` / `1.0.5` (versionCode `6`) |
-| Conteúdo web | 14 490 ficheiros idênticos ao site; `sw.js` com `CACHE` `sabichao-v34` e `AUDIO_CACHE` `sabichao-audio-v4`; áudio PT: 6 923 MP3 (111 649 344 B) + 16 JSON; áudio EN: 7 516 MP3 (135 348 576 B) + 16 JSON |
+| Conteúdo web | 16 721 ficheiros idênticos ao site; `sw.js` com `CACHE` `sabichao-v34` e `AUDIO_CACHE` `sabichao-audio-v4`; áudio PT: 8 041 MP3 (131 282 880 B) + 16 JSON; áudio EN: 8 621 MP3 (157 130 016 B) + 16 JSON |
 
 Versão anterior **1.0.4** (versionCode 5, 2026-12-18): primeiro rebuild com as **duas bibliotecas de áudio
 atuais** — PT-PT OmniVoice (**6 905 MP3** + `manifest.json` + 15 parciais, 111 427 104 B) e EN Edge
@@ -169,7 +183,7 @@ jogo, `S.velocidade`/`S.mudo`). Frente à 1.0.3 (6 797 MP3 PT, nenhum EN, `sabic
 passa de ~124 MB para ~261 MB (quase todo o crescimento é a biblioteca EN, guardada sem compressão
 no zip). Resto igual à 1.0.3/1.0.2: roda dentada no topo com conta de adulto, opção de **áudio**
 (biblioteca vs voz do aparelho), **idioma** nas definições (bandeiras PT/EN), **contas online**,
-**pontuações na nuvem**, ecrã de **ranking** («Geral» + 14 jogos, top 20) e `/api/…` reescritos
+**pontuações na nuvem**, ecrã de **ranking** («Geral» + 18 jogos, top 20) e `/api/…` reescritos
 para produção pelo `api_shim.js`. Inclui tudo o que já vinha na 1.0.1 (fluxo jogo → modo,
 onboarding 1–4 crianças, textos revistos).
 
@@ -218,7 +232,7 @@ A chave nunca vai para o repositório.
 - **Não foi instalado num dispositivo nem emulador** nesta entrega (não há telemóvel ligado e
   o emulador não foi instalado por falta de disco). A verificação foi estática + Dart/Node
   (39 testes `flutter test`, 22 testes Node dos shims: 13 do TTS + 9 da API) + inspeção do APK
-  (`aapt2 dump badging`, `apksigner verify`, 14 490 ficheiros web, 6 923 MP3 PT e 7 516 MP3 EN
+  (`aapt2 dump badging`, `apksigner verify`, 16 721 ficheiros web, 8 041 MP3 PT e 8 621 MP3 EN
   comparados por CRC32/MD5/SHA-256 com o site) + emulação do WebView em Playwright
   (`tests/apk-api.spec.ts`, com o shim de API real injetado). Os testes Playwright da web
   continuam a ser a fonte de verdade dos jogos.
@@ -242,5 +256,5 @@ A chave nunca vai para o repositório.
 
 Comandos e resultados desta entrega em [`docs/audit/android-app-qa.md`](audit/android-app-qa.md)
 (análise, 39 testes Dart/Flutter, 22 testes Node dos shims, `aapt2 dump badging`, conteúdo do
-APK, tamanho/sha256, verificação de hashes dos 14 490 ficheiros web e dos 6 923 MP3 PT + 7 516 MP3
+APK, tamanho/sha256, verificação de hashes dos 16 721 ficheiros web e dos 8 041 MP3 PT + 8 621 MP3
 EN).

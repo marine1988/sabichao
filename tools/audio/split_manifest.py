@@ -49,6 +49,10 @@ GAME_CATS: dict[str, list[str]] = {
     "ler": ["M_ler"],
     "pontinhos": ["N_pontinhos"],
     "falta": ["O_falta"],
+    "diferente": ["P_diferente"],
+    "cores": ["Q_cores"],
+    "sequencia": ["R_sequencia"],
+    "sombra": ["S_sombra"],
 }
 COMUM_CATS: list[str] = ["A_fixas", "A_voz_pais"]
 SIDE = "comum"
