@@ -252,7 +252,9 @@ button.obj{min-width:44px;min-height:44px}
 .opcoes[data-n="5"] .carta{grid-column:span 2}
 .opcoes[data-n="5"] .carta:nth-child(4){grid-column:2/span 2}
 .opcoes[data-n="5"] .carta:nth-child(5){grid-column:4/span 2}
-@media (min-aspect-ratio:5/4){.opcoes,.opcoes[data-n="3"],.opcoes[data-n="5"]{width:min(46vw,74vh,520px)}}
+/* deitado com pouca altura (tablet com a barra do browser, telemóvel de lado): as grades de
+   duas filas têm de caber entre a barra de cima e o «Ouvir outra vez» — 62vh deixa margem */
+@media (min-aspect-ratio:5/4){.opcoes,.opcoes[data-n="3"],.opcoes[data-n="5"]{width:min(46vw,62vh,520px)}}
 /* cartões de resposta: papel claro com um canto cortado, o oposto do cartão de menu */
 .carta{
   aspect-ratio:1;min-width:0;background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);border:0;border-radius:26px 8px 26px 8px;
@@ -296,7 +298,7 @@ button.obj{min-width:44px;min-height:44px}
   border:solid var(--certo);border-width:0 .14em .14em 0;transform:rotate(45deg);font-size:clamp(18px,4.6vmin,30px)}
 /* deitado manda a altura: com 46vh as cartas ficavam abaixo dos 44 px mínimos.
    A 58vh as quatro filas cabem e o rodapé continua à vista. */
-@media (min-aspect-ratio:5/4){.opcoes.memoria{width:min(100%,58vh)}}
+@media (min-aspect-ratio:5/4){.opcoes.memoria{width:min(100%,46vh)}}
 
 /* Formas: SVG desenhado em casa (cor por forma até ao nível 2; do 3 em diante todas as
    formas da ronda têm a mesma cor). O certo e o errado ganham uma marca desenhada (visto e
@@ -355,7 +357,7 @@ button.obj{min-width:44px;min-height:44px}
 .palmasSplit b{color:var(--tinta)}
 .palmasSplit span{color:var(--tecla);white-space:nowrap}
 /* deitado: as quatro respostas em 2x2 continuam a caber na altura do palco */
-@media (min-aspect-ratio:5/4){.opcoes.palmasOps{width:min(46vw,60vh,470px)}}
+@media (min-aspect-ratio:5/4){.opcoes.palmasOps{width:min(46vw,56vh,470px)}}
 
 /* Começa Por…: as cartas mostram só a imagem; a palavra com a primeira letra destacada
    aparece ao responder. Certo e errado ganham marcas desenhadas (visto e cruz). */
@@ -942,6 +944,7 @@ body.tv #rankEstado{font-size:20px}
 /* ===== Jogos novos: Qual é diferente?, Cores, Qual vem a seguir?, Sombras ===== */
 /* Qual é diferente?: grelha de cartões, 2 a 4 colunas */
 .opcoes.difOps{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));width:min(100%,520px);gap:clamp(6px,1.4vmin,12px)}
+@media (min-aspect-ratio:5/4){.opcoes.difOps{width:min(46vw,56vh,520px)}}
 .opcoes.difOps .carta{padding:4px;border-radius:20px 6px 20px 6px}
 .difCarta .emoji{font-size:clamp(22px,8vmin,52px);font-size:min(44cqw,64px);line-height:1}
 /* Cores: cada cor traz um padrão e um símbolo (para quem não distingue bem os tons) */
