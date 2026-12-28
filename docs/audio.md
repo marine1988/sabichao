@@ -47,7 +47,9 @@ da letra.
 | `E_numeros` | 1 636 | | `N_pontinhos` | 21 |
 | `F_somar` | 1 048 | | `O_falta` | 393 |
 | `G_mais` | 1 716 | | `Z_numeros` | 20 |
-| `H_memoria` | 16 | | | |
+| `H_memoria` | 16 | | `P_diferente` | 3 |
+| `Q_cores` | 72 | | `R_sequencia` | 3 |
+| `S_sombra` | 3 | | | |
 
 `A_voz_pais` (44 frases, JGP-43): `letraFrase(v)` = «`<v>. Letra <v>.`» para cada forma falada
 de `NAMES` e `ALT` em `assets/app.js` (á, ah, a, bê, bé, …, vê, vé). É o que o botão «ouvir
