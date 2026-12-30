@@ -1,0 +1,3164 @@
+{
+ "vista": "1440x900-desktop",
+ "total": 172,
+ "violacoes": [],
+ "registo": [
+  {
+   "id": "letras",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "letras",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    253
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 2,
+   "violacoes": 0
+  },
+  {
+   "id": "letras",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "letras",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "letras",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "letras",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "letras",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "letras",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "letras",
+   "modo": 1,
+   "nivel": 5,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    342
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 5,
+   "violacoes": 0
+  },
+  {
+   "id": "letras",
+   "modo": 4,
+   "nivel": 5,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    342
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 5,
+   "violacoes": 0
+  },
+  {
+   "id": "juntar",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    216,
+    226
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "juntar",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    253
+   ],
+   "cena": [
+    216,
+    226
+   ],
+   "nCartas": 2,
+   "violacoes": 0
+  },
+  {
+   "id": "juntar",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    216,
+    226
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "juntar",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    216,
+    226
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "juntar",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    216,
+    226
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "juntar",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    216,
+    226
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "juntar",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    330,
+    226
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "juntar",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    330,
+    226
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "juntar",
+   "modo": 1,
+   "nivel": 5,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    330,
+    226
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "juntar",
+   "modo": 4,
+   "nivel": 5,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    444,
+    226
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "contar",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    312,
+    116
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "contar",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    392,
+    116
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "contar",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    152,
+    116
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "contar",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    410,
+    182
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "contar",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    410,
+    182
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "contar",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    322,
+    269
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "contar",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    322,
+    269
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "contar",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    410,
+    182
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "numeros",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "numeros",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "numeros",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "numeros",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "numeros",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "numeros",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "numeros",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "numeros",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "numeros",
+   "modo": 1,
+   "nivel": 5,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "numeros",
+   "modo": 4,
+   "nivel": 5,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "mais",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    253
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 2,
+   "violacoes": 0
+  },
+  {
+   "id": "mais",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    253
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 2,
+   "violacoes": 0
+  },
+  {
+   "id": "mais",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    253
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 2,
+   "violacoes": 0
+  },
+  {
+   "id": "mais",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    253
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 2,
+   "violacoes": 0
+  },
+  {
+   "id": "mais",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    253
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 2,
+   "violacoes": 0
+  },
+  {
+   "id": "mais",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    253
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 2,
+   "violacoes": 0
+  },
+  {
+   "id": "mais",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    253
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 2,
+   "violacoes": 0
+  },
+  {
+   "id": "mais",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    253
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 2,
+   "violacoes": 0
+  },
+  {
+   "id": "mais",
+   "modo": 1,
+   "nivel": 5,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    253
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 2,
+   "violacoes": 0
+  },
+  {
+   "id": "mais",
+   "modo": 4,
+   "nivel": 5,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    253
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 2,
+   "violacoes": 0
+  },
+  {
+   "id": "somar",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    541,
+    188
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "somar",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    721,
+    188
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "somar",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    721,
+    188
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "somar",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    811,
+    188
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "somar",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    516,
+    163
+   ],
+   "cena": [
+    820,
+    254
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "somar",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    516,
+    163
+   ],
+   "cena": [
+    820,
+    254
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "somar",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    459,
+    144
+   ],
+   "cena": [
+    877,
+    218
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "somar",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    815,
+    218
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "memoria",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    512,
+    381
+   ],
+   "cena": null,
+   "nCartas": 12,
+   "violacoes": 0
+  },
+  {
+   "id": "memoria",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    473,
+    230
+   ],
+   "cena": null,
+   "nCartas": 8,
+   "violacoes": 0
+  },
+  {
+   "id": "memoria",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    512,
+    381
+   ],
+   "cena": null,
+   "nCartas": 12,
+   "violacoes": 0
+  },
+  {
+   "id": "memoria",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    473,
+    351
+   ],
+   "cena": null,
+   "nCartas": 12,
+   "violacoes": 0
+  },
+  {
+   "id": "memoria",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    512,
+    512
+   ],
+   "cena": null,
+   "nCartas": 16,
+   "violacoes": 0
+  },
+  {
+   "id": "memoria",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    473,
+    473
+   ],
+   "cena": null,
+   "nCartas": 16,
+   "violacoes": 0
+  },
+  {
+   "id": "memoria",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    512,
+    644
+   ],
+   "cena": null,
+   "nCartas": 18,
+   "violacoes": 0
+  },
+  {
+   "id": "memoria",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    473,
+    595
+   ],
+   "cena": null,
+   "nCartas": 18,
+   "violacoes": 0
+  },
+  {
+   "id": "memoria",
+   "modo": 1,
+   "nivel": 5,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    512,
+    644
+   ],
+   "cena": null,
+   "nCartas": 20,
+   "violacoes": 0
+  },
+  {
+   "id": "memoria",
+   "modo": 4,
+   "nivel": 5,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    473,
+    595
+   ],
+   "cena": null,
+   "nCartas": 20,
+   "violacoes": 0
+  },
+  {
+   "id": "formas",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": null,
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "formas",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": null,
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "formas",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": null,
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "formas",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": null,
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "formas",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    340,
+    43
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "formas",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    340,
+    43
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "formas",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    340,
+    43
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "formas",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    340,
+    43
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "formas",
+   "modo": 1,
+   "nivel": 5,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    342
+   ],
+   "cena": [
+    340,
+    43
+   ],
+   "nCartas": 5,
+   "violacoes": 0
+  },
+  {
+   "id": "formas",
+   "modo": 4,
+   "nivel": 5,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    342
+   ],
+   "cena": [
+    340,
+    43
+   ],
+   "nCartas": 5,
+   "violacoes": 0
+  },
+  {
+   "id": "palmas",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    470,
+    470
+   ],
+   "cena": [
+    259,
+    209
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "palmas",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    470,
+    470
+   ],
+   "cena": [
+    194,
+    209
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "palmas",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    470,
+    470
+   ],
+   "cena": [
+    224,
+    209
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "palmas",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    470,
+    470
+   ],
+   "cena": [
+    213,
+    209
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "palmas",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    470,
+    470
+   ],
+   "cena": [
+    303,
+    209
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "palmas",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    470,
+    470
+   ],
+   "cena": [
+    278,
+    209
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "palmas",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    470,
+    470
+   ],
+   "cena": [
+    194,
+    209
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "palmas",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    470,
+    470
+   ],
+   "cena": [
+    213,
+    209
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "palmas",
+   "modo": 1,
+   "nivel": 5,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    470,
+    228
+   ],
+   "cena": null,
+   "nCartas": 2,
+   "violacoes": 0
+  },
+  {
+   "id": "palmas",
+   "modo": 4,
+   "nivel": 5,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    470,
+    228
+   ],
+   "cena": null,
+   "nCartas": 2,
+   "violacoes": 0
+  },
+  {
+   "id": "comeca",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    707
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "comeca",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": null,
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "comeca",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "comeca",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    651
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "comeca",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    707
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "comeca",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    651
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "comeca",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    707
+   ],
+   "opcoes": [
+    520,
+    342
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 5,
+   "violacoes": 0
+  },
+  {
+   "id": "comeca",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    651
+   ],
+   "opcoes": [
+    520,
+    342
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 5,
+   "violacoes": 0
+  },
+  {
+   "id": "rimar",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    103,
+    120
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "rimar",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    103,
+    120
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "rimar",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    113,
+    120
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "rimar",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    102,
+    120
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "rimar",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    138,
+    120
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "rimar",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    103,
+    120
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "rimar",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    187,
+    120
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "rimar",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    187,
+    120
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "rimar",
+   "modo": 1,
+   "nivel": 5,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    162,
+    120
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "rimar",
+   "modo": 4,
+   "nivel": 5,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    187,
+    120
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "ler",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    154,
+    135
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "ler",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    440,
+    213
+   ],
+   "cena": [
+    171,
+    135
+   ],
+   "nCartas": 2,
+   "violacoes": 0
+  },
+  {
+   "id": "ler",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    171,
+    135
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "ler",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    154,
+    135
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "ler",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    166,
+    135
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "ler",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    154,
+    135
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "ler",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    440,
+    440
+   ],
+   "cena": [
+    171,
+    135
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "ler",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    440,
+    440
+   ],
+   "cena": [
+    171,
+    135
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "ler",
+   "modo": 1,
+   "nivel": 5,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    440,
+    440
+   ],
+   "cena": [
+    171,
+    135
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "ler",
+   "modo": 4,
+   "nivel": 5,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    440,
+    440
+   ],
+   "cena": [
+    171,
+    135
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "pontinhos",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    217,
+    217
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "pontinhos",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    217,
+    217
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "pontinhos",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    217,
+    217
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "pontinhos",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    217,
+    217
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "pontinhos",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    217,
+    217
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "pontinhos",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    217,
+    217
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "pontinhos",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    299,
+    140
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "pontinhos",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    299,
+    140
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "falta",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    360,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "falta",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    360,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "falta",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    286,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "falta",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    360,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "falta",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    408,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "falta",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    408,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "falta",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    298,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "falta",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    360,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "falta",
+   "modo": 1,
+   "nivel": 5,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    396,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "falta",
+   "modo": 4,
+   "nivel": 5,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    298,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "diferente",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    343
+   ],
+   "cena": null,
+   "nCartas": 6,
+   "violacoes": 0
+  },
+  {
+   "id": "diferente",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": null,
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "diferente",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    343
+   ],
+   "cena": null,
+   "nCartas": 6,
+   "violacoes": 0
+  },
+  {
+   "id": "diferente",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    343
+   ],
+   "cena": null,
+   "nCartas": 6,
+   "violacoes": 0
+  },
+  {
+   "id": "diferente",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    343
+   ],
+   "cena": null,
+   "nCartas": 6,
+   "violacoes": 0
+  },
+  {
+   "id": "diferente",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    343
+   ],
+   "cena": null,
+   "nCartas": 6,
+   "violacoes": 0
+  },
+  {
+   "id": "diferente",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": null,
+   "nCartas": 9,
+   "violacoes": 0
+  },
+  {
+   "id": "diferente",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": null,
+   "nCartas": 9,
+   "violacoes": 0
+  },
+  {
+   "id": "diferente",
+   "modo": 1,
+   "nivel": 5,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    387
+   ],
+   "cena": null,
+   "nCartas": 12,
+   "violacoes": 0
+  },
+  {
+   "id": "diferente",
+   "modo": 4,
+   "nivel": 5,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    387
+   ],
+   "cena": null,
+   "nCartas": 12,
+   "violacoes": 0
+  },
+  {
+   "id": "cores",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": null,
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "cores",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": null,
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "cores",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": null,
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "cores",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": null,
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "cores",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": null,
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "cores",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": null,
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "cores",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": null,
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "cores",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": null,
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "cores",
+   "modo": 1,
+   "nivel": 5,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    342
+   ],
+   "cena": null,
+   "nCartas": 5,
+   "violacoes": 0
+  },
+  {
+   "id": "cores",
+   "modo": 4,
+   "nivel": 5,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    342
+   ],
+   "cena": null,
+   "nCartas": 5,
+   "violacoes": 0
+  },
+  {
+   "id": "sequencia",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    446,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "sequencia",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    370,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "sequencia",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    446,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "sequencia",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    446,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "sequencia",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    446,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "sequencia",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    446,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "sequencia",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    446,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "sequencia",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    446,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "sequencia",
+   "modo": 1,
+   "nivel": 5,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    522,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "sequencia",
+   "modo": 4,
+   "nivel": 5,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    522,
+    66
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "sombra",
+   "modo": 1,
+   "nivel": 1,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "sombra",
+   "modo": 4,
+   "nivel": 1,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    164
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 3,
+   "violacoes": 0
+  },
+  {
+   "id": "sombra",
+   "modo": 1,
+   "nivel": 2,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "sombra",
+   "modo": 4,
+   "nivel": 2,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "sombra",
+   "modo": 1,
+   "nivel": 3,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "sombra",
+   "modo": 4,
+   "nivel": 3,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    520
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 4,
+   "violacoes": 0
+  },
+  {
+   "id": "sombra",
+   "modo": 1,
+   "nivel": 4,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    342
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 5,
+   "violacoes": 0
+  },
+  {
+   "id": "sombra",
+   "modo": 4,
+   "nivel": 4,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    342
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 5,
+   "violacoes": 0
+  },
+  {
+   "id": "sombra",
+   "modo": 1,
+   "nivel": 5,
+   "palco": [
+    1408,
+    732
+   ],
+   "opcoes": [
+    520,
+    342
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 5,
+   "violacoes": 0
+  },
+  {
+   "id": "sombra",
+   "modo": 4,
+   "nivel": 5,
+   "palco": [
+    1408,
+    676
+   ],
+   "opcoes": [
+    520,
+    342
+   ],
+   "cena": [
+    270,
+    270
+   ],
+   "nCartas": 5,
+   "violacoes": 0
+  }
+ ]
+}

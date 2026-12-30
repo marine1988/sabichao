@@ -211,7 +211,8 @@ a.jogador{text-decoration:none}
 .estrelas span{color:rgba(237,242,255,.26)}
 .estrelas .cheia{color:var(--estrela)}
 .estrelas .meia{color:rgba(255,212,121,.55)}
-.palco{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:18px}
+.palco{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:18px;
+  container-type:size} /* cqh = altura real do palco: conta com a barra do browser e o placar */
 @media (min-aspect-ratio:5/4){.palco{flex-direction:row;justify-content:center;gap:5vw}}
 .cena{display:grid;place-items:center;min-width:0;max-width:100%}
 /* jogos sem nada no palco (a memória usa só as cartas): sem isto o gap empurrava o tabuleiro
@@ -254,7 +255,7 @@ button.obj{min-width:44px;min-height:44px}
 .opcoes[data-n="5"] .carta:nth-child(5){grid-column:4/span 2}
 /* deitado com pouca altura (tablet com a barra do browser, telemóvel de lado): as grades de
    duas filas têm de caber entre a barra de cima e o «Ouvir outra vez» — 62vh deixa margem */
-@media (min-aspect-ratio:5/4){.opcoes,.opcoes[data-n="3"],.opcoes[data-n="5"]{width:min(46vw,62vh,520px)}}
+@media (min-aspect-ratio:5/4){.opcoes,.opcoes[data-n="3"],.opcoes[data-n="5"]{width:min(46vw,62vh,520px);width:min(46vw,84cqh,520px)}}
 /* cartões de resposta: papel claro com um canto cortado, o oposto do cartão de menu */
 .carta{
   aspect-ratio:1;min-width:0;background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);border:0;border-radius:26px 8px 26px 8px;
@@ -267,6 +268,10 @@ button.obj{min-width:44px;min-height:44px}
 .opcoes .carta{animation:chega .38s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i,0)*.09s)}
 .opcoes .carta:nth-child(2){--i:1}.opcoes .carta:nth-child(3){--i:2}.opcoes .carta:nth-child(4){--i:3}.opcoes .carta:nth-child(5){--i:4}
 .carta .letra{font-size:clamp(30px,8vmin,56px);font-size:min(40cqw,96px)}
+/* dentro das cartas o emoji e a palavra também crescem com a largura da carta: em cartas
+   pequenas (muitas opções em ecrãs baixos) nada fica maior do que a própria carta */
+.carta .emoji{font-size:min(46cqw,92px)}
+.carta .palavra{font-size:min(15cqw,24px)}
 .mini{display:grid;grid-template-columns:repeat(var(--c,5),auto);gap:2px;justify-content:center;font-size:clamp(11px,2.4vmin,17px);line-height:1.2}
 @supports (width:1cqw){.mini{grid-template-columns:repeat(var(--c,5),17cqw);gap:1cqw;font-size:13cqw}}
 .mini span{text-align:center}
@@ -298,7 +303,7 @@ button.obj{min-width:44px;min-height:44px}
   border:solid var(--certo);border-width:0 .14em .14em 0;transform:rotate(45deg);font-size:clamp(18px,4.6vmin,30px)}
 /* deitado manda a altura: com 46vh as cartas ficavam abaixo dos 44 px mínimos.
    A 58vh as quatro filas cabem e o rodapé continua à vista. */
-@media (min-aspect-ratio:5/4){.opcoes.memoria{width:min(100%,46vh)}}
+@media (min-aspect-ratio:5/4){.opcoes.memoria{width:min(100%,46vh);width:min(100%,70cqh)}}
 
 /* Formas: SVG desenhado em casa (cor por forma até ao nível 2; do 3 em diante todas as
    formas da ronda têm a mesma cor). O certo e o errado ganham uma marca desenhada (visto e
@@ -357,7 +362,7 @@ button.obj{min-width:44px;min-height:44px}
 .palmasSplit b{color:var(--tinta)}
 .palmasSplit span{color:var(--tecla);white-space:nowrap}
 /* deitado: as quatro respostas em 2x2 continuam a caber na altura do palco */
-@media (min-aspect-ratio:5/4){.opcoes.palmasOps{width:min(46vw,56vh,470px)}}
+@media (min-aspect-ratio:5/4){.opcoes.palmasOps{width:min(46vw,56vh,470px);width:min(46vw,84cqh,470px)}}
 
 /* Começa Por…: as cartas mostram só a imagem; a palavra com a primeira letra destacada
    aparece ao responder. Certo e errado ganham marcas desenhadas (visto e cruz). */
@@ -442,7 +447,7 @@ button.obj{min-width:44px;min-height:44px}
 /* deitado: as quatro palavras do nível 4 em 2x2 continuam a caber na altura do palco */
 @media (min-aspect-ratio:5/4){
   .lerAlvo .emoji{font-size:clamp(44px,13vmin,86px)}
-  .opcoes.lerOps{width:min(42vw,52vh,440px)}
+  .opcoes.lerOps{width:min(42vw,52vh,440px);width:min(42vw,84cqh,440px)}
   .opcoes.lerOps[data-n="3"]{width:min(46vw,74vh,520px)}
 }
 
@@ -944,7 +949,7 @@ body.tv #rankEstado{font-size:20px}
 /* ===== Jogos novos: Qual é diferente?, Cores, Qual vem a seguir?, Sombras ===== */
 /* Qual é diferente?: grelha de cartões, 2 a 4 colunas */
 .opcoes.difOps{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));width:min(100%,520px);gap:clamp(6px,1.4vmin,12px)}
-@media (min-aspect-ratio:5/4){.opcoes.difOps{width:min(46vw,56vh,520px)}}
+@media (min-aspect-ratio:5/4){.opcoes.difOps{width:min(46vw,56vh,520px);width:min(46vw,84cqh,520px)}}
 .opcoes.difOps .carta{padding:4px;border-radius:20px 6px 20px 6px}
 .difCarta .emoji{font-size:clamp(22px,8vmin,52px);font-size:min(44cqw,64px);line-height:1}
 /* Cores: cada cor traz um padrão e um símbolo (para quem não distingue bem os tons) */

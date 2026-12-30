@@ -181,7 +181,7 @@ por engano. As contas online e o ranking usam a API de produção por HTTPS (um 
 no WebView reescreve `/api/…` para `https://sabichao-jogos.vercel.app`); sem rede mostram o erro
 habitual e o jogo continua. O código está em [`android-app/`](android-app/); decisões, build,
 instalação, assinatura e limitações em [`docs/android-app.md`](docs/android-app.md). O APK de
-sideload fica em `dist/sabichao-android-1.0.8.apk` (fora do git; ~340 MB com as bibliotecas de
+sideload fica em `dist/sabichao-android-1.0.9.apk` (fora do git; ~340 MB com as bibliotecas de
 áudio PT-PT e EN). Os testes Playwright da web continuam a ser a fonte de verdade dos jogos.
 
 Depois de alterar ficheiros do site, sincronizar a cópia embutida na app Android:
@@ -201,6 +201,18 @@ por isso os testes correm contra os ficheiros reais, sem build.
 npm install
 npx playwright install chromium
 npm test
+```
+
+**Auditoria de layout** (todos os jogos × todos os níveis × vistas): percorre os 18 jogos, todos
+os níveis, em sozinho e a 4 jogadores, em 12 vistas — telemóvel 390×844 e deitado 844×390,
+tablet deitado 960×480, 1024×500, 1024×540, 1024×600 e 1280×600, tablet retrato 768×1024 e
+768×900, portátil 1366×768, desktop 1440×900 e TV 1920×1080 — e exige que as opções e a cena
+caibam no palco, sem sobreposições nem cortes, e botões com alvo ≥ 44 px. Relatório em
+`docs/audit/layout/<vista>.json`.
+
+```bash
+npx playwright test --config=playwright.qa.config.ts qa/auditoria-layout.spec.ts --reporter=line
+# filtros: AUD_JOGOS=letras,ler  AUD_VISTOS=1024x500
 ```
 
 A suite cobre: fumo (nome, lema, cartões sem idade e sem Duelo, consola limpa), identidade visual

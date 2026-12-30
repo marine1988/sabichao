@@ -4,7 +4,9 @@
       "/usr/bin/node",
       "/home/roger/projetos/jogos-pequenoes/node_modules/.bin/playwright",
       "test",
-      "--config=playwright.qa.config.ts"
+      "--config=playwright.qa.config.ts",
+      "qa/auditoria-layout.spec.ts",
+      "--list"
     ],
     "configFile": "/home/roger/projetos/jogos-pequenoes/playwright.qa.config.ts",
     "rootDir": "/home/roger/projetos/jogos-pequenoes/qa",
@@ -17,18 +19,14 @@
     "grep": {},
     "grepInvert": null,
     "maxFailures": 0,
-    "metadata": {
-      "actualWorkers": 4
-    },
+    "metadata": {},
     "preserveOutput": "always",
     "projects": [
       {
         "outputDir": "/home/roger/projetos/jogos-pequenoes/test-results",
         "repeatEach": 1,
         "retries": 0,
-        "metadata": {
-          "actualWorkers": 4
-        },
+        "metadata": {},
         "id": "",
         "name": "",
         "testDir": "/home/roger/projetos/jogos-pequenoes/qa",
@@ -46,9 +44,7 @@
         "outputDir": "/home/roger/projetos/jogos-pequenoes/test-results",
         "repeatEach": 1,
         "retries": 0,
-        "metadata": {
-          "actualWorkers": 4
-        },
+        "metadata": {},
         "name": "",
         "testDir": "/home/roger/projetos/jogos-pequenoes/qa",
         "snapshotDir": "/home/roger/projetos/jogos-pequenoes/qa",
@@ -100,152 +96,176 @@
   },
   "suites": [
     {
-      "title": "qa14.spec.ts",
-      "file": "qa14.spec.ts",
+      "title": "auditoria-layout.spec.ts",
+      "file": "auditoria-layout.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [],
       "suites": [
         {
-          "title": "QA completo JGP-55: 18 jogos × 4 modos × 4 ecrãs",
-          "file": "qa14.spec.ts",
-          "line": 257,
+          "title": "Auditoria de layout: todos os jogos × todos os níveis",
+          "file": "auditoria-layout.spec.ts",
+          "line": 192,
           "column": 6,
           "specs": [
             {
-              "title": "telemovel-390x844: 18 jogos, modos 1/2/3/4, sem scroll nem cortes",
+              "title": "960x480-tablet-baixo: jogos × níveis (1 jogador e 4 jogadores)",
               "ok": true,
               "tags": [],
               "tests": [
                 {
-                  "timeout": 3600000,
+                  "timeout": 2700000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "",
                   "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1184473,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-28T21:36:50.276Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
+                  "results": [],
+                  "status": "skipped"
                 }
               ],
-              "id": "3b92dcc596dcbd16283a-77390f2afcc42b2d6bb4",
-              "file": "qa14.spec.ts",
-              "line": 259,
+              "id": "bdcad1344e7de965dc75-c44b0d4154191cf2a1e5",
+              "file": "auditoria-layout.spec.ts",
+              "line": 196,
               "column": 5
             },
             {
-              "title": "tablet-768x1024: 18 jogos, modos 1/2/3/4, sem scroll nem cortes",
+              "title": "1024x500-tablet-baixo: jogos × níveis (1 jogador e 4 jogadores)",
               "ok": true,
               "tags": [],
               "tests": [
                 {
-                  "timeout": 3600000,
+                  "timeout": 2700000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "",
                   "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 1195400,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-28T21:36:50.254Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
+                  "results": [],
+                  "status": "skipped"
                 }
               ],
-              "id": "3b92dcc596dcbd16283a-755b90a942d37734d6b1",
-              "file": "qa14.spec.ts",
-              "line": 259,
+              "id": "bdcad1344e7de965dc75-44306e4a0479993e1020",
+              "file": "auditoria-layout.spec.ts",
+              "line": 196,
               "column": 5
             },
             {
-              "title": "desktop-1440x900: 18 jogos, modos 1/2/3/4, sem scroll nem cortes",
+              "title": "1024x540-tablet: jogos × níveis (1 jogador e 4 jogadores)",
               "ok": true,
               "tags": [],
               "tests": [
                 {
-                  "timeout": 3600000,
+                  "timeout": 2700000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "",
                   "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
-                      "status": "passed",
-                      "duration": 1205180,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-28T21:36:50.273Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
+                  "results": [],
+                  "status": "skipped"
                 }
               ],
-              "id": "3b92dcc596dcbd16283a-ceaa3ad66538eed2c554",
-              "file": "qa14.spec.ts",
-              "line": 259,
+              "id": "bdcad1344e7de965dc75-b7c222922abd0b9ac7c8",
+              "file": "auditoria-layout.spec.ts",
+              "line": 196,
               "column": 5
             },
             {
-              "title": "tv-1920x1080: 18 jogos, modos 1/2/3/4, sem scroll nem cortes",
+              "title": "1024x600-tablet: jogos × níveis (1 jogador e 4 jogadores)",
               "ok": true,
               "tags": [],
               "tests": [
                 {
-                  "timeout": 3600000,
+                  "timeout": 2700000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "",
                   "projectName": "",
-                  "results": [
-                    {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
-                      "status": "passed",
-                      "duration": 1206732,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-28T21:36:50.285Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
+                  "results": [],
+                  "status": "skipped"
                 }
               ],
-              "id": "3b92dcc596dcbd16283a-4e36c61be8afc90fd7ed",
-              "file": "qa14.spec.ts",
-              "line": 259,
+              "id": "bdcad1344e7de965dc75-f6a510770c5f1b13b768",
+              "file": "auditoria-layout.spec.ts",
+              "line": 196,
+              "column": 5
+            },
+            {
+              "title": "1280x600-tablet: jogos × níveis (1 jogador e 4 jogadores)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 2700000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "bdcad1344e7de965dc75-c646d0109506208d97bc",
+              "file": "auditoria-layout.spec.ts",
+              "line": 196,
+              "column": 5
+            },
+            {
+              "title": "1366x768-portatil: jogos × níveis (1 jogador e 4 jogadores)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 2700000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "bdcad1344e7de965dc75-58f505ba02840abae670",
+              "file": "auditoria-layout.spec.ts",
+              "line": 196,
+              "column": 5
+            },
+            {
+              "title": "768x900-tablet-retrato: jogos × níveis (1 jogador e 4 jogadores)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 2700000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "bdcad1344e7de965dc75-faffdefa7253c1a861cc",
+              "file": "auditoria-layout.spec.ts",
+              "line": 196,
+              "column": 5
+            },
+            {
+              "title": "844x390-telemovel-deitado: jogos × níveis (1 jogador e 4 jogadores)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 2700000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "bdcad1344e7de965dc75-b41a301049a52e1f08eb",
+              "file": "auditoria-layout.spec.ts",
+              "line": 196,
               "column": 5
             }
           ]
@@ -255,10 +275,10 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-28T21:36:49.887Z",
-    "duration": 1207283.449,
-    "expected": 4,
-    "skipped": 0,
+    "startTime": "2026-12-30T09:55:16.512Z",
+    "duration": 114.082,
+    "expected": 0,
+    "skipped": 8,
     "unexpected": 0,
     "flaky": 0
   }

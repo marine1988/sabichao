@@ -3522,6 +3522,52 @@ function boot(){
 }
 boot();
 
+/* ---- O palco cabe sempre ----
+   O cabeçalho cresce (placar de companhia, barra do browser, letra do sistema maior) e o
+   palco fica mais baixo do que o previsto no CSS: o tabuleiro das opções encolhe até caber
+   no palco e as palavras compridas das opções (Lê e Escolhe) até caberem na carta. */
+function ajustaPalavras(){
+  document.querySelectorAll('#opcoes .lerPalavra').forEach(p=>{
+    p.style.fontSize='';
+    const c=p.closest('.carta');if(!c)return;
+    const cs=getComputedStyle(c);
+    const max=c.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0)-2;
+    let fs=parseFloat(getComputedStyle(p).fontSize)||24,n=0;
+    while(p.getBoundingClientRect().width>max&&n++<14&&fs>9){fs*=0.93;p.style.fontSize=fs.toFixed(2)+'px'}
+  });
+}
+function ajustaPalco(){
+  const ops=$('opcoes'),palco=ops&&ops.parentNode,jogo=$('jogo');
+  if(!ops||!palco||!jogo||jogo.hidden||!ops.children.length)return;
+  ops.style.width='';
+  for(let i=0;i<40;i++){
+    const pb=palco.getBoundingClientRect(),ob=ops.getBoundingClientRect();
+    const ex=Math.max(ob.bottom-pb.bottom,ob.right-pb.right,pb.top-ob.top,pb.left-ob.left);
+    if(ex<=1)break;
+    const w=ob.width;
+    if(w<=110)break;
+    ops.style.width=(w-ex-1).toFixed(1)+'px';
+  }
+}
+let AJUSTE=0;
+function agendaAjuste(){
+  if(AJUSTE)return;
+  AJUSTE=(window.requestAnimationFrame||setTimeout)(()=>{AJUSTE=0;ajustaPalco();ajustaPalavras()},0);
+}
+try{
+  if(typeof ResizeObserver==='function'){
+    const palco=document.querySelector('.palco');
+    if(palco)new ResizeObserver(agendaAjuste).observe(palco);
+    ['opcoes','cena','placarJogo'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el)new MutationObserver(agendaAjuste).observe(el,{childList:true,subtree:true});
+    });
+  }
+  window.addEventListener('resize',agendaAjuste);
+  window.addEventListener('orientationchange',agendaAjuste);
+  window.addEventListener('load',agendaAjuste);
+}catch(e){}
+
 /* PWA: service worker cache-first para abrir sem rede (ignorado em file://) */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});

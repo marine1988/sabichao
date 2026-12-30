@@ -6,10 +6,10 @@ ficheiros embutidos no APK e **sem rede** para jogar. Só Android — iPhone fic
 Contas e ranking (opcionais) usam a API de produção por HTTPS.
 
 - **Package:** `pt.sabichao.app`
-- **Versão:** `1.0.8` (versionCode `9`)
+- **Versão:** `1.0.9` (versionCode `10`)
 - **Nome no launcher:** Sabichão
 - **Código:** [`android-app/`](../android-app)
-- **APK:** `dist/sabichao-android-1.0.8.apk` (340 303 523 bytes / ~340,3 MB, fora do git — ver [Instalar](#instalar) e [APK entregue](#apk-entregue))
+- **APK:** `dist/sabichao-android-1.0.9.apk` (340 304 667 bytes / ~340,3 MB, fora do git — ver [Instalar](#instalar) e [APK entregue](#apk-entregue))
 
 ## Decisões
 
@@ -88,7 +88,7 @@ flutter build apk --release
 # -> build/app/outputs/flutter-apk/app-release.apk
 
 # 5. copiar para dist/ (fora do git)
-mkdir -p ../dist && cp build/app/outputs/flutter-apk/app-release.apk ../dist/sabichao-android-1.0.8.apk
+mkdir -p ../dist && cp build/app/outputs/flutter-apk/app-release.apk ../dist/sabichao-android-1.0.9.apk
 ```
 
 A variável de ambiente usada localmente para o toolchain (não é preciso install global):
@@ -129,10 +129,10 @@ O APK **não é commitado** (está em `dist/`, ignorado pelo git). Com `adb` e o
 em depuração USB:
 
 ```bash
-adb install -r dist/sabichao-android-1.0.8.apk
+adb install -r dist/sabichao-android-1.0.9.apk
 ```
 
-Sem computador: copiar `dist/sabichao-android-1.0.8.apk` para o aparelho (cabo USB, Drive,
+Sem computador: copiar `dist/sabichao-android-1.0.9.apk` para o aparelho (cabo USB, Drive,
 Telegram para si próprio…) e abrir; o Android pede para permitir «instalar aplicações
 desconhecidas» para essa app (Definições → Segurança → Instalar origens desconhecidas).
 
@@ -146,7 +146,25 @@ ligação à internet; sem rede mostram «Sem ligação…» e os jogos continua
 
 ## APK entregue
 
-Versão **1.0.8** (versionCode 9, 2026-12-28): jogos em tablet deitado com a barra do browser
+Versão **1.0.9** (versionCode 10, 2026-12-30): passe completo de layout a todos os jogos e
+níveis em 12 vistas (telemóvel retrato/deitado, tablet retrato e deitado com barra do browser,
+portátil, desktop e TV, modos 1 e 4 jogadores) — `qa/auditoria-layout.spec.ts`. Correções:
+(1) as grelhas de opções encaixam na altura real do palco (`container-type:size` + `cqh`, com
+recurso ao `ajustaPalco()` em JS para browsers sem content queries — encolhe o tabuleiro e
+refaz as palavras compridas do «Lê e Escolhe»); (2) nas cartas o emoji/palavra crescem com a
+largura da carta (`min(46cqw,92px)` / `min(15cqw,24px)`); (3) o service worker passa a
+recarregar as páginas abertas quando entra uma versão nova (o jogo usa rotas `#hash` e podia
+ficar com o CSS antigo durante dias). Inclui a 1.0.8 e a 1.0.7. `CACHE` → `sabichao-v38`.
+
+| Campo | Valor |
+| --- | --- |
+| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.9.apk` |
+| Tamanho | 340 304 667 bytes (aprox. 340,3 MB) |
+| `sha256` | `74e5ff4bfc38cae9067788c25f887e149fa16b78a7adfccb619b3a62a2fd4519` |
+| Package / versão | `pt.sabichao.app` / `1.0.9` (versionCode `10`) |
+| Conteúdo web | 16 721 ficheiros idênticos ao site; `sw.js` com `CACHE` `sabichao-v38` e `AUDIO_CACHE` `sabichao-audio-v5` |
+
+Versão anterior **1.0.8** (versionCode 9, 2026-12-28): jogos em tablet deitado com a barra do browser
 à vista (≈1024×500 CSS). As opções (2×2, 3+2, tabuleiro da memória) passam a ser limitadas por
 `62vh`/`56vh` para caberem entre a barra de cima e o «Ouvir outra vez» — antes a grelha de
 4 opções (ex.: Sombras) sobrepunha o botão e o texto da pergunta ficava escondido. Inclui a
@@ -154,7 +172,7 @@ Versão **1.0.8** (versionCode 9, 2026-12-28): jogos em tablet deitado com a bar
 
 | Campo | Valor |
 | --- | --- |
-| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.8.apk` |
+| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.9.apk` |
 | Tamanho | 340 303 523 bytes (aprox. 340,3 MB) |
 | `sha256` | `cba96da4b50adf8f2be1ce360f60050642d9763eb9b6f4d67f850ca59a5ca2fc` |
 | Package / versão | `pt.sabichao.app` / `1.0.8` (versionCode `9`) |
@@ -169,7 +187,7 @@ por engano num aparelho com toque (guarda `maxTouchPoints` em `tv.js`). `sw.js` 
 
 | Campo | Valor |
 | --- | --- |
-| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.8.apk` |
+| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.9.apk` |
 | Tamanho | 340 303 419 bytes (aprox. 340,3 MB) |
 | `sha256` | `42ba799e09c38550e4f358e79e3b7b758cfde5c1824848eb8c44c636538721df` |
 | Package / versão | `pt.sabichao.app` / `1.0.7` (versionCode `8`) |
@@ -183,7 +201,7 @@ Formas com aviso uma só vez, Memória 5 níveis. Biblioteca PT 8 041 MP3 (131 2
 
 | Campo | Valor |
 | --- | --- |
-| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.8.apk` |
+| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.9.apk` |
 | Tamanho | 340 303 167 bytes (aprox. 340,3 MB) |
 | `sha256` | `43148e459853444227a599ad72e03727eb70b6fbd0b63e63b7df176ec7b5cd0b` |
 | Package / versão | `pt.sabichao.app` / `1.0.6` (versionCode `7`) |

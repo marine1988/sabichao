@@ -12,7 +12,7 @@
      frases — os manifest.<jogo>.json são servidos cache-first, por isso a cache de áudio tem
      de mudar de nome para os clientes apanharem o manifest novo; v4: Rimar com 5 níveis e as
    frases «Qual rima com…?» sem as opções). */
-const CACHE = 'sabichao-v37';
+const CACHE = 'sabichao-v38';
 const AUDIO_CACHE = 'sabichao-audio-v5';
 const ASSETS = [
   './',
@@ -49,6 +49,7 @@ self.addEventListener('activate', event => {
     /* apaga as caches antigas (casca sabichao-vNN e a antiga cache de áudio 'sabichao-audio'
        da voz OmniVoice, JGP-50); a cache de áudio nova nunca é apagada num bump de CACHE. */
     const keys = await caches.keys();
+    const atualizacao = keys.some(k => k !== CACHE && k !== AUDIO_CACHE && /^sabichao-v\d/.test(k));
     for (const k of keys) {
       if (k === CACHE || k === AUDIO_CACHE) continue;
       await caches.delete(k);
@@ -58,6 +59,16 @@ self.addEventListener('activate', event => {
     const cache = await caches.open(CACHE);
     await Promise.all(ASSETS.map(url => cache.add(url).catch(() => {})));
     await self.clients.claim();
+    /* versão nova com páginas abertas: o jogo navega por #hash e podia ficar com o CSS/JS
+       antigo em cache indefinidamente; recarrega-as uma vez para apanharem a versão nova. */
+    if (atualizacao) {
+      try {
+        if (self.clients && self.clients.matchAll) {
+          const janelas = await self.clients.matchAll({ type: 'window' });
+          for (const j of janelas) { try { j.navigate(j.url); } catch (e) {} }
+        }
+      } catch (e) {}
+    }
   })());
 });
 
